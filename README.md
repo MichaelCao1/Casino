@@ -1,0 +1,2 @@
+# Casino
+AI game index
