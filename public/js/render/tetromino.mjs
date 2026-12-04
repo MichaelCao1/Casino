@@ -80,22 +80,23 @@ export function drawTetrisBoard(canvas, data, opts = {}) {
   if (!g) return;
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  // 背景与垃圾条槽
-  g.fillStyle = '#111113';
+  // 背景与垃圾条槽（自动适配深浅主题）
+  const isLight = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light';
+  g.fillStyle = isLight ? '#e8e8ed' : '#111113';
   g.fillRect(0, 0, w, hgt);
   if (garW > 0) {
-    g.fillStyle = '#1c1c1e';
+    g.fillStyle = isLight ? '#d1d1d6' : '#1c1c1e';
     g.fillRect(0, 0, garW - 1, hgt);
     const pending = Math.min(rows, data.pendingGarbage || 0);
     if (pending > 0) {
       const gh = pending * cell;
-      g.fillStyle = '#ff453a';
+      g.fillStyle = '#ff3b30';
       g.fillRect(1, hgt - gh, garW - 3, gh);
     }
   }
 
   // 网格线
-  g.strokeStyle = 'rgba(255,255,255,0.045)';
+  g.strokeStyle = isLight ? 'rgba(0,0,0,0.065)' : 'rgba(255,255,255,0.045)';
   g.lineWidth = 1;
   g.beginPath();
   for (let c = 0; c <= cols; c++) { g.moveTo(garW + c * cell + 0.5, 0); g.lineTo(garW + c * cell + 0.5, hgt); }
@@ -128,9 +129,9 @@ export function drawTetrisBoard(canvas, data, opts = {}) {
         const gx = act.x + dx;
         const gy = ghostY + dy;
         if (gy >= 0 && gy < rows) {
-          g.globalAlpha = 0.16;
+          g.globalAlpha = isLight ? 0.22 : 0.16;
           g.fillRect(garW + gx * cell + 2, gy * cell + 2, cell - 4, cell - 4);
-          g.globalAlpha = 0.55;
+          g.globalAlpha = isLight ? 0.72 : 0.55;
           g.strokeRect(garW + gx * cell + 2, gy * cell + 2, cell - 4, cell - 4);
         }
       }
@@ -154,9 +155,9 @@ export function drawTetrisBoard(canvas, data, opts = {}) {
   // 消行/T-Spin 浮标
   if (data.banner) {
     g.save();
-    g.fillStyle = 'rgba(14,20,27,0.82)';
+    g.fillStyle = isLight ? 'rgba(255,255,255,0.92)' : 'rgba(14,20,27,0.86)';
     g.fillRect(garW + 8, hgt * 0.42 - 16, cols * cell - 16, 30);
-    g.fillStyle = '#f3c24f';
+    g.fillStyle = isLight ? '#1d1d1f' : '#ffd60a';
     g.font = '700 13px system-ui, sans-serif';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
@@ -189,26 +190,24 @@ function render(el, ctx) {
     st.tetCanvas = h('canvas', { class: 'tet-canvas', role: 'img', 'aria-label': '俄罗斯方块棋盘' });
     st.nextBox = h('div', { class: 'tet-next-list' });
     st.statsBox = h('div', { class: 'tet-stats' });
-    const v2Banner = h('div', { class: 'tet-v2-tip' },
-      h('span', null, '当前为经典步进模式（用于逐帧 AI 复盘）。'),
-      h('a', { class: 'btn btn-sm btn-primary', href: '#/play/tetris' }, '切换 60Hz 即时下落 V2'));
     const layout = h('div', { class: 'tet-wrap' },
-      v2Banner,
       h('div', { class: 'tet-stage-row' },
         h('div', { class: 'tet-board-frame' }, st.tetCanvas),
         h('div', { class: 'tet-side-col' },
-          h('div', { class: 'tet-panel' }, h('div', { class: 'tet-panel-h' }, '下一个'), st.nextBox),
+          h('div', { class: 'tet-panel' }, h('div', { class: 'tet-panel-h' }, '下一方块'), st.nextBox),
           st.statsBox)));
     el.replaceChildren(layout);
   }
-  drawTetrisBoard(st.tetCanvas, m, { cell: 20 });
+  const vh = typeof window !== 'undefined' ? window.innerHeight : 712;
+  const cell = Math.max(18, Math.min(27, Math.floor((vh - 236) / 20)));
+  drawTetrisBoard(st.tetCanvas, m, { cell });
   setChildren(st.nextBox, ...m.next.slice(0, 5).map((type) => {
     const c = h('canvas', { width: 76, height: 38, class: 'tet-mini-canvas' });
     drawMiniPiece(c, type);
     return c;
   }));
   const ghostText = m.ghostBot && typeof m.ghostBot.score === 'number'
-    ? `幽灵对手：${fmtNum(m.ghostBot.score)} 分 · ${m.ghostBot.lines ?? 0} 行`
+    ? `对手：${fmtNum(m.ghostBot.score)} 分 · ${m.ghostBot.lines ?? 0} 行`
     : null;
   setChildren(st.statsBox,
     h('div', { class: 'tet-stat' }, h('span', null, '得分'), h('strong', null, fmtNum(m.score))),
@@ -220,10 +219,6 @@ function render(el, ctx) {
 
 function dock(el, ctx) {
   genericDock(el, ctx);
-  const note = el.querySelector('.dock-note');
-  if (note && ctx.legal && ctx.legal.length) {
-    note.textContent = '键盘操作：←/→ 移动 · ↑/X 顺时针旋转 · Z 逆时针旋转 · ↓ 软降 · 空格 硬降 · P 暂停';
-  }
 }
 
 function onKey(e, ctx) {

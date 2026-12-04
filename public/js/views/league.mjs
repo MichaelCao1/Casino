@@ -1,4 +1,4 @@
-import { h, download, setChildren } from '../dom.mjs';
+import { h, icon, download, setChildren, emptyState } from '../dom.mjs';
 import { createLibrary,templateFor } from '../strategy.mjs';
 import { authorBrief } from '../author-brief.mjs';
 import { rendererFor } from '../render/index.mjs';
@@ -18,13 +18,26 @@ const option=(value,text)=>h('option',{value},text);
 const panel=(...children)=>h('section',{class:'league-panel'},...children);
 let memory=null;
 function identity() {try{return JSON.parse(localStorage.getItem(tokenKey))??memory;}catch{return memory;}}
-async function api(path,{body,privateView=false,dev=null}={}) {
-  const response=await fetch('/api/league/'+path,{method:body===undefined?'GET':'POST',
-    headers:{...(body===undefined?{}:{'Content-Type':'application/json'}),...(privateView&&identity()?{Authorization:'Bearer '+identity().token}:{}),...(dev?{'X-Arena-Developer':dev}:{})},
-    body:body===undefined?undefined:JSON.stringify(body)});
-  const value=await response.json();if(!response.ok) throw Error(value.error??'请求失败');return value;
+function makeLeagueApi(app) {
+  return async function api(path,{body,privateView=false,dev=null}={}) {
+    const token=privateView&&identity()?identity().token:null;
+    if(app?.api?.league) return app.api.league(path,{body,token,dev});
+    const response=await fetch('/api/league/'+path,{method:body===undefined?'GET':'POST',
+      headers:{...(body===undefined?{}:{'Content-Type':'application/json'}),...(token?{Authorization:'Bearer '+token}:{}),...(dev?{'X-Arena-Developer':dev}:{})},
+      body:body===undefined?undefined:JSON.stringify(body)});
+    const text=await response.text();
+    let value=null;
+    try{value=text?JSON.parse(text):null;}catch{throw Error('排名联赛服务暂不可用，请确认本地服务已启动');}
+    if(!response.ok) throw Error(value?.error??'请求失败');
+    return value;
+  };
 }
-async function claim(name) {
+function friendlyError(err) {
+  const msg=err?.message||String(err||'');
+  if(/Unexpected token|JSON|<!DOCTYPE/i.test(msg)) return '排名联赛服务暂不可用，请在本地运行 npm start 体验完整功能';
+  return msg||'请求失败';
+}
+async function claim(api,name) {
   async function create() {
     if(identity()) return identity();
     memory=await api('visitors',{body:{...(name.trim()?{name:name.trim()}:{})}});
@@ -34,6 +47,7 @@ async function claim(name) {
   return navigator.locks?navigator.locks.request('arena-league-visitor',create):create();
 }
 function rankTable(rows,rules,onSelect) {
+  if(!rows.length) return emptyState('暂无符合条件的排名','切换玩法或放宽筛选条件查看公开排名。',null,{iconName:'chart',compact:true});
   const headings=['排名','参赛者 / 作者','实力评级','已结算','胜 / 和 / 负','胜率 · 95% 区间','平均收益 · 约 95%'];
   if(rules.metric==='net-bb') headings.push('总净筹码 / BB 每百手');
   return h('div',{class:'league-data'},h('table',{class:'data'},h('thead',null,h('tr',null,headings.map(x=>h('th',{scope:'col'},x)))),
@@ -50,16 +64,17 @@ function rankTable(rows,rules,onSelect) {
       h('td',null,num(e.mean)+' '+rules.unit,h('small',null,rules.metric==='match-points'?'固定棋局实绩':range(e.meanInterval,num))),
       rules.metric==='net-bb'?h('td',null,num(e.netChips)+' / '+num(e.bbPer100)):null)))));
 }
-function tableList(tables,app) {
+function tableList(tables,app,emptyText='暂时没有公开排名局。') {
   return tables.length?h('ul',{class:'table-list'},tables.map(t=>h('li',null,link('#/league/'+t.id,
-    (app.game(t.game)?.title??t.game)+' · '+(states[t.status]??t.status)+' · '+new Date(t.createdAt).toLocaleString('zh-CN')),' · '+t.seats.map(s=>s.name).join(' / ')))):h('p',{class:'muted'},'暂时没有排名局。');
+    (app.game(t.game)?.title??t.game)+' · '+(states[t.status]??t.status)+' · '+new Date(t.createdAt).toLocaleString('zh-CN')),' · '+t.seats.map(s=>s.name).join(' / ')))):h('p',{class:'muted'},emptyText);
 }
 export function mount(main,app,params) {
-  if(params.id) return tablePage(main,app,params.id);
+  const api=makeLeagueApi(app);
+  if(params.id) return tablePage(main,app,params.id,api);
   let alive=true,timer,pending=false,ticket=0,me=null,games=[];
   const root=h('section',{class:'league'}),notice=h('p',{role:'alert',class:'form-error'});
   const game=h('select',{class:'input','aria-label':'选择排名玩法'}),group=h('select',{class:'input'},option('version','参赛者与版本'),option('author','按作者汇总'),option('model','按生成模型'));
-  const rule=h('select',{class:'input'}),author=h('select',{class:'input'}),strength=link('/strength/index.html','内置 Bot 能力与盲测');
+  const rule=h('select',{class:'input'}),author=h('select',{class:'input'}),strength=link('strength/index.html','内置 Bot 能力与盲测');
   const ranking=h('div'),recent=h('div'),description=h('p',{class:'muted'}),serverList=h('div'),own=h('div'),ownTables=h('div');
   const format=h('select',{class:'input'});let focus=null,historyRequest=0;
   let incomingEntrant=params.query.get('entrant'),incomingRule=params.query.get('rules'),incomingFormat=params.query.get('format');
@@ -69,7 +84,7 @@ export function mount(main,app,params) {
   const scriptName=h('input',{class:'input',placeholder:'中文策略名称',maxLength:48});
   const model=h('input',{class:'input',placeholder:'可选，上传者自行声明',maxLength:80});
   const lib=createLibrary(app.store);
-  function report(fn) {return async()=>{try{notice.textContent='';await fn();}catch(err){if(alive)notice.textContent=err.message;}};}
+  function report(fn) {return async()=>{try{notice.textContent='';await fn();}catch(err){if(alive)notice.textContent=friendlyError(err);}};}
   const file=h('input',{type:'file',accept:'.json,.txt,application/json,text/plain',onChange:report(async()=>{
     const f=file.files[0];if(!f)return;if(f.size>65536)throw Error('文件超过 64 KiB');input.value=await f.text();
   })});
@@ -79,16 +94,17 @@ export function mount(main,app,params) {
     const definition=app.game(game.value);
     if(definition) input.value=JSON.stringify(templateFor(definition),null,2);
   }
-  async function ensure() {await claim(visitorName.value);await loadMe();}
+  async function ensure() {await claim(api,visitorName.value);await loadMe();}
   async function loadMe() {
     const next=identity()?await api('me',{privateView:true}):null;
     if(!alive)return;me=next;
     identityBox.replaceChildren(me?h('p',null,'当前公开身份 · '+me.name):field('公开昵称',visitorName));
-    if(!me)identityBox.append(button('建立本机访客身份',report(ensure)));
+    if(!me&&!app.demoMode)identityBox.append(button('建立本机访客身份',report(ensure)));
     const selected=frozen.value;
-    frozen.replaceChildren(...(me?.strategies??[]).filter(s=>s.game===game.value).map(s=>option(s.id,s.name+' · v'+s.version+' · '+s.hash.slice(0,10))));
+    const myStrategies=(me?.strategies??[]).filter(s=>s.game===game.value);
+    frozen.replaceChildren(...(myStrategies.length?myStrategies.map(s=>option(s.id,s.name+' · v'+s.version+' · '+s.hash.slice(0,10))):[option('','暂无冻结版本')]));
     if([...frozen.options].some(o=>o.value===selected))frozen.value=selected;
-    ownTables.replaceChildren(tableList(me?.tables??[],app));
+    ownTables.replaceChildren(tableList(me?.tables??[],app,'你还没有参加过公开排名局。'));
   }
   const freeze=button('冻结策略版本',report(async()=>{
     await ensure();const text=input.value.trim();if(!text)throw Error('请填写或导入一份策略');
@@ -108,16 +124,23 @@ export function mount(main,app,params) {
       queued=null;if(alive)location.hash='/league/'+t.id;
     }finally{pending=false;}
   });}
-  own.append(identityBox,h('details',null,h('summary',null,'导入或编写策略'),h('p',{class:'muted'},'冻结后公开策略名称、作者、模型声明与版本指纹。服务端保存规则文件并按此版本参赛。'),h('div',{class:'league-form'},library,field('导入 JSON 或文本文件',file),
-    field('声明式策略文件或中文指令',input),field('文本策略名称',scriptName),field('自述生成模型',model),freeze)),
-    h('div',{class:'league-filters'},field('我的冻结版本',frozen),button('派策略上场',enter('strategy'),true),button('本人入座',enter('human'))),status);
+  setChildren(own,
+    app.demoMode
+      ? h('p',{class:'demo-banner'},icon('info'),'静态预览模式仅展示示例公开排名；上传策略或亲自入座排名桌请在本地运行 npm start。')
+      : [
+        identityBox,
+        h('details',null,h('summary',null,'导入或编写策略'),h('p',{class:'muted'},'冻结后公开策略名称、作者、模型声明与版本指纹。服务端保存规则文件并按此版本参赛。'),h('div',{class:'league-form'},library,field('导入 JSON 或文本文件',file),
+          field('声明式策略文件或中文指令',input),field('文本策略名称',scriptName),field('自述生成模型',model),freeze)),
+        h('div',{class:'league-filters'},field('我的冻结版本',frozen),button('派策略上场',enter('strategy'),true),button('本人入座',enter('human'))),
+        status,
+      ]);
   async function refresh() {
     if(!game.value)return;
     const id=++ticket, selected=game.value,chosen=rule.value||incomingRule;
     const qs=new URLSearchParams({group:group.value});if(chosen)qs.set('rules',chosen);if(format.value||incomingFormat)qs.set('format',format.value||incomingFormat);
     const [b,t]=await Promise.all([api('boards/'+selected+'?'+qs),api('tables?game='+selected)]);
     if(!alive||id!==ticket)return;
-    strength.href='/strength/index.html?game='+encodeURIComponent(selected);
+    strength.href='strength/index.html?game='+encodeURIComponent(selected);
     rule.replaceChildren(...b.versions.map(v=>option(v,v.split('@')[0]+' · '+v.split('@').at(-1).slice(0,12))));rule.value=b.rule;
     incomingRule=null;incomingFormat=null;
     format.replaceChildren(...b.formats.map(v=>option(v,v)));format.value=b.format;
@@ -140,7 +163,10 @@ export function mount(main,app,params) {
       const data=await api('boards/'+selected+'/history?'+q);
       if(!alive||id!==ticket||seq!==historyRequest)return;
       recent.replaceChildren(h('h3',{class:'section-h'},e.name+' · 近期战绩'),h('p',{class:'muted'},'全部 '+data.window.tables+' 场；展示最近 '+data.limit+' 场。'),
-        data.records.length?h('ol',{class:'table-list'},data.records.map(r=>h('li',null,link('#/league/'+r.tableId,new Date(r.at).toLocaleString('zh-CN')+' · 第 '+r.rank+' 名'),
+        data.records.length?h('ol',{class:'table-list'},data.records.map(r=>h('li',null,
+          app.demoMode
+            ? h('strong',null,new Date(r.at).toLocaleString('zh-CN')+' · 第 '+r.rank+' 名')
+            : link('#/league/'+r.tableId,new Date(r.at).toLocaleString('zh-CN')+' · 第 '+r.rank+' 名'),
           ' · '+({win:'胜',draw:'和',loss:'负'}[r.verdict])+' · '+num(r.value)+' '+data.rules.unit+' · 对手 '+r.opponents.map(o=>o.name).join(' / ')))):h('p',{class:'muted'},'该版本尚无结算局。'));
     }
     const visible=b.entries.filter(e=>!author.value||e.authorId===author.value);
@@ -160,25 +186,28 @@ export function mount(main,app,params) {
   async function selectGame() {focus=null;rule.replaceChildren();format.replaceChildren();author.replaceChildren();loadLibrary();await Promise.all([loadMe(),refresh()]);}
   game.addEventListener('change',report(selectGame));for(const el of [format,group,author])el.addEventListener('change',report(refresh));
   rule.addEventListener('change',report(async()=>{format.replaceChildren();await refresh();}));
-  root.append(h('header',{class:'page-head league-head'},h('div',null,h('h1',{class:'display-sm'},'排名联赛'),
-    h('p',{class:'lede'},'真人、上传策略与署名模型在公开排名桌上交手。')),link('/strength/index.html','内置 Bot 能力册')),
+  setChildren(root,
+    h('header',{class:'page-head league-head'},h('div',null,h('h1',{class:'display-sm'},'排名联赛'),
+      h('p',{class:'lede'},app.demoMode?'公开排名与评级榜单预览；上传策略与真人入座请在本地运行。':'真人、上传策略与署名模型在公开排名桌上交手。')),link('strength/index.html','内置 Bot 能力册')),
     notice,h('div',{class:'league-filters'},field('玩法',game),field('排名维度',group),field('规则版本',rule),field('赛制',format),field('作者',author)),
     panel(h('div',{class:'league-head'},h('h2',{class:'section-h'},'开发者排名'),strength),description,ranking,recent),
     panel(h('div',{class:'league-head'},h('h2',{class:'section-h'},'参赛'),
       button('下载给 AI 的策略提示词',report(()=>{
         const definition=app.game(game.value),rules=games.find(g=>g.id===game.value);
         download('策略提示词-'+game.value+'.md',authorBrief(definition,rules),'text/markdown');
-      }))),own),panel(h('h2',{class:'section-h'},'我的对局'),ownTables),panel(h('h2',{class:'section-h'},'公开观战'),serverList));
+      }))),own),
+    app.demoMode ? null : panel(h('h2',{class:'section-h'},'我的对局'),ownTables),
+    app.demoMode ? null : panel(h('h2',{class:'section-h'},'公开观战'),serverList));
   main.append(root);
   report(async()=>{const data=await api('games');if(!alive)return;games=data.games;game.replaceChildren(...games.map(g=>option(g.id,g.title)));
     game.value=games.some(g=>g.id===params.query.get('game'))?params.query.get('game'):'holdem';
     if(app.catalogState!=='online')await app.loadCatalog();
-    if(!alive)return;await selectGame();if(alive)timer=setInterval(report(async()=>{if(!document.hidden){await refresh();await loadMe();}}),3500);
+    if(!alive)return;await selectGame();if(alive&&!app.demoMode)timer=setInterval(report(async()=>{if(!document.hidden){await refresh();await loadMe();}}),3500);
   })();
   return ()=>{alive=false;clearInterval(timer);};
 }
 
-function tablePage(main,app,id) {
+function tablePage(main,app,id,api=makeLeagueApi(app)) {
   let alive=true,timer,busy=false,serial=0,table,renderer,contextState={},fingerprint='',privateSeat=false,pending=null;
   const path='tables/'+id,root=h('section',{class:'league match'}),title=h('h1',{class:'display-sm'},'排名局'),notice=h('p',{role:'alert',class:'form-error'});
   const seatHistory=h('div'),currentMonitor=h('div',{class:'public-monitor'});let historyStamp=0,historySequence=-1,monitorKey='';
@@ -197,10 +226,10 @@ function tablePage(main,app,id) {
   async function switchView(isPrivate) {
     privateSeat=isPrivate;fingerprint='';renderer?.destroy?.(contextState);contextState={};pass.value='';
     stage.replaceChildren();dock.replaceChildren();trace.replaceChildren();switches.replaceChildren();visibility.textContent='';
-    try{await refresh();}catch(e){privateSeat=false;notice.textContent=e.message;await refresh();}
+    try{await refresh();}catch(e){privateSeat=false;notice.textContent=friendlyError(e);await refresh();}
   }
   const privacy=button('进入本人席位',()=>switchView(true)),observer=button('切换公开旁观',()=>switchView(false));
-  const nav=link('#/league','返回开发者排名'),ability=link('/strength/index.html','内置 Bot 能力与盲测');
+  const nav=link('#/league','返回开发者排名'),ability=link('strength/index.html','内置 Bot 能力与盲测');
   function evidence(data,inspection) {
     const bySequence=new Map(data.decisions.map(d=>[d.sequence,d]));
     setChildren(trace,h('p',{class:'muted'},'损失来自当时的行动者视角。未校准估值用引擎单位表示。'),
@@ -213,7 +242,7 @@ function tablePage(main,app,id) {
           (d?.action?' · 实选 '+d.action+' / 候选 '+(d.best??'暂无'):'')+' · '+(r.reason??''));
       })));
   }
-  const run=fn=>async()=>{try{notice.textContent='';await fn();}catch(e){notice.textContent=e.message;}};
+  const run=fn=>async()=>{try{notice.textContent='';await fn();}catch(e){notice.textContent=friendlyError(e);}};
   const read=button('查看公开决策损失',run(async()=>evidence(await api(path+'/analysis'))));
   const unlock=button('读取赛后座位分析',run(async()=>{const key=pass.value;pass.value='';const index=seat.value;
     evidence(await api(path+'/developer?seat='+index,{dev:key}),{seat:index,key});}));
@@ -286,7 +315,7 @@ function tablePage(main,app,id) {
       if(pending?.signature!==signature)pending={signature,key:crypto.randomUUID()};
       await api(path+'/actions',{privateView:true,body:{action,sequence:table.snapshot.sequence,key:pending.key}});
       pending=null;fingerprint='';await refresh();
-    }catch(e){notice.textContent=e.message;}finally{busy=false;}
+    }catch(e){notice.textContent=friendlyError(e);}finally{busy=false;}
   }
   async function refresh(){
     const n=++serial,priv=privateSeat;
@@ -295,7 +324,7 @@ function tablePage(main,app,id) {
     table=data;if(!data.snapshot)return;
     const s=rankedSnapshot(data.snapshot,data.seats);
     title.textContent=(app.game(data.game)?.title??data.game)+'排名局';
-    nav.href='#/league?game='+data.game;ability.href='/strength/index.html?game='+data.game;
+    nav.href='#/league?game='+data.game;ability.href='strength/index.html?game='+data.game;
     if(Date.now()-historyStamp>3500||data.status==='finished'&&historySequence!==s.sequence){
       const board=await api('boards/'+data.game+'?rules='+encodeURIComponent(data.version)+'&format='+encodeURIComponent(data.format));
       if(!alive||n!==serial)return;

@@ -207,12 +207,12 @@ test('通用快照字段：观察席位、座位名称、终局摘要与事件�
   assert.equal(mySeatOf({ mode: 'bots' }), null);
   assert.equal(mySeatOf({ mode: 'pve', seat: 2 }), 2);
   assert.equal(seatName(snap, 0), '你');
-  assert.equal(seatName(snap, 1), 'Bot 1 号');
-  assert.match(turnText(snap), /等待 Bot 1 号/);
+  assert.equal(seatName(snap, 1), 'Bot 2');
+  assert.match(turnText(snap), /Bot 2 思考中/);
   const o = outcomeSummary({ winners: [0], scores: [3, -1, -2], reason: '摊牌' }, snap);
   assert.equal(o.headline, '你赢了');
   assert.equal(o.rows.length, 3);
   assert.equal(outcomeSummary({ winners: [], scores: [0, 0], reason: '满盘' }, { mode: 'pve', seats: 2 }).headline, '平局');
-  assert.equal(describeEvent({ seat: 1, label: '加注', amount: 40 }, snap), 'Bot 1 号 · 加注 · 40');
+  assert.equal(describeEvent({ seat: 1, label: '加注', amount: 40 }, snap), 'Bot 2 · 加注 · 40');
   assert.equal(describeEvent('发牌', snap), '发牌');
 });

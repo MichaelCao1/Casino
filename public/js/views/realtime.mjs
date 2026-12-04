@@ -604,7 +604,10 @@ export function mount(root, app, { id }) {
         boards.forEach((b, idx) => {
           const slot = tetBoards[idx];
           if (!slot) return;
-          drawTetrisBoard(slot.mainC, b, { cell: boards.length > 1 ? 18 : 26, showGarbage: boards.length > 1 });
+          const vh = typeof window !== 'undefined' ? window.innerHeight : 712;
+          const maxCell = boards.length > 1 ? 23 : 28;
+          const cell = Math.max(16, Math.min(maxCell, Math.floor((vh - 230) / 20)));
+          drawTetrisBoard(slot.mainC, b, { cell, showGarbage: boards.length > 1 });
           drawMiniPiece(slot.holdC, b.hold, b.holdUsed);
           (b.next || []).slice(0, 5).forEach((type, ni) => drawMiniPiece(slot.nextCs[ni], type));
           setChildren(slot.metaEl,

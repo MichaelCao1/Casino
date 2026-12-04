@@ -111,7 +111,7 @@ function seatRoleLabel(gameId, seatIndex) {
   if (gameId === 'go' || gameId === 'gomoku') return seatIndex === 0 ? '执黑（先手）' : '执白（后手）';
   if (gameId === 'xiangqi') return seatIndex === 0 ? '红方（先手）' : '黑方（后手）';
   if (gameId === 'chess') return seatIndex === 0 ? '执白（先手）' : '执黑（后手）';
-  return `${seatIndex + 1} 号位${seatIndex === 0 ? '（默认）' : ''}`;
+  return `${seatIndex + 1} 号位`;
 }
 
 function optionSpecsFor(g) {
@@ -172,12 +172,11 @@ export function rulesBlock(g, { open = false } = {}) {
       label: l.label ? (RULE_KEY_CN[l.label] || l.label) : null,
       text: l.text,
     }));
-  const shortVer = g.version != null ? String(g.version).split('@')[0] : null;
   return h('details', { class: 'ios-disclosure', open },
     h('summary', { class: 'ios-row ios-disclosure-sum' },
       h('span', { class: 'ios-label' }, '本局规则'),
       h('span', { class: 'ios-val-chevron' },
-        h('span', { class: 'ios-value' }, lines.length ? `${lines.length} 条` : (shortVer ? `v${shortVer}` : '简介')),
+        h('span', { class: 'ios-value' }, lines.length ? `${lines.length} 条` : '查看'),
         icon('next'))),
     h('div', { class: 'ios-disclosure-body' },
       lines.length
@@ -246,14 +245,22 @@ export function mount(root, app, { game: gameId, query }) {
     const errorBox = h('p', { class: 'form-error', role: 'alert' });
     const seatGroupHost = h('div', { class: 'seat-config' });
     const levelOut = h('output', { class: 'level-out' }, `${effectiveLevel} · ${levelLabel(effectiveLevel)}`);
+    // 单人局：唯一座位就是玩家本人（如单人二十一点、单人方块），不存在可配置的对手。
+    const isSolo = () => state.mode === 'pve' && state.seats <= 1;
 
     const drawSeats = () => {
+      if (isSolo()) {
+        seatGroupHost.hidden = true;
+        seatGroupHost.replaceChildren();
+        return;
+      }
+      seatGroupHost.hidden = false;
       const seatRows = Array.from({ length: state.seats }, (_, i) => {
         const human = state.mode === 'pve' && i === state.humanSeat;
         return h('div', { class: 'ios-row seat-ios-row', style: { '--seat-color': `var(--seat-${i % 6})` } },
           h('div', { class: 'seat-ios-who' },
             h('span', { class: 'seat-dot', 'aria-hidden': 'true' }),
-            h('span', { class: 'ios-label' }, human ? `你（${seatRoleLabel(g.id, i)}）` : `${seatRoleLabel(g.id, i)} · Bot`)),
+            h('span', { class: 'ios-label' }, human ? `你 · ${seatRoleLabel(g.id, i)}` : `${seatRoleLabel(g.id, i)} · Bot`)),
           h('div', { class: 'ios-row-ctrl' },
             human
               ? h('span', { class: 'ios-value' }, '由你操作')
@@ -284,13 +291,13 @@ export function mount(root, app, { game: gameId, query }) {
       : iosRow('人数',
         h('select', {
           class: 'ios-select', 'aria-label': '人数', value: String(state.seats),
-          onChange: (e) => { state.seats = Number(e.target.value); if (state.humanSeat >= state.seats) state.humanSeat = 0; drawHuman(); drawSeats(); },
+          onChange: (e) => { state.seats = Number(e.target.value); if (state.humanSeat >= state.seats) state.humanSeat = 0; drawHuman(); drawSeats(); syncSolo(); },
         }, seatRange(g).map((n) => h('option', { value: String(n) }, `${n} 人`))),
         { tag: 'label' });
 
     const humanSlot = h('div', { class: 'ios-row-slot' });
     const drawHuman = () => {
-      if (state.mode !== 'pve') {
+      if (state.mode !== 'pve' || state.seats <= 1) {
         humanSlot.hidden = true;
         humanSlot.replaceChildren();
         return;
@@ -311,7 +318,7 @@ export function mount(root, app, { game: gameId, query }) {
         { value: 'bots', label: '全 Bot 观战' },
       ],
       value: state.mode,
-      onChange: (v) => { state.mode = v; drawHuman(); drawSeats(); submitLabel.textContent = actionLabel(); },
+      onChange: (v) => { state.mode = v; drawHuman(); drawSeats(); syncSolo(); submitLabel.textContent = actionLabel(); },
     });
 
     const levelSlider = h('input', {
@@ -439,7 +446,7 @@ export function mount(root, app, { game: gameId, query }) {
           h('option', { value: 'ricochet' }, '跳弹回廊')),
         { tag: 'label' }) : null,
       isRealtime && g.id === 'tetris' ? iosRow('玩法',
-        h('select', { class: 'ios-select', value: state.rtTetrisMode, onChange: (e) => { state.rtTetrisMode = e.target.value; } },
+        h('select', { class: 'ios-select', value: state.rtTetrisMode, onChange: (e) => { state.rtTetrisMode = e.target.value; syncSolo(); } },
           h('option', { value: 'vs' }, '双人垃圾行对战'),
           h('option', { value: 'sprint' }, '40 行竞速'),
           h('option', { value: 'marathon' }, '经典马拉松')),
@@ -468,12 +475,18 @@ export function mount(root, app, { game: gameId, query }) {
           levelOut),
         levelSlider),
     ]);
+    // 没有对手时（单人座位、实时方块竞速 / 马拉松）隐藏“对手难度”。
+    const syncSolo = () => {
+      const soloRealtime = isRealtime && g.id === 'tetris' && state.rtTetrisMode !== 'vs';
+      difficultySection.hidden = isSolo() || soloRealtime;
+    };
 
     const optionsSection = !isTournament && !isRealtime && visualOptionRows.length
       ? iosGroup('桌规设置', visualOptionRows)
       : null;
 
     const shortVer = g.version != null ? String(g.version).split('@')[0] : null;
+    const verText = !shortVer ? null : /^\d/.test(shortVer) ? `v${shortVer}` : (shortVer === 'demo' ? '演示版' : shortVer);
     const detailsRows = [
       rulesBlock(g),
       !isTournament && !isRealtime && allowed.length ? h('details', { class: 'ios-disclosure' },
@@ -486,13 +499,14 @@ export function mount(root, app, { game: gameId, query }) {
       h('details', { class: 'ios-disclosure' },
         h('summary', { class: 'ios-row ios-disclosure-sum' },
           h('span', { class: 'ios-label' }, '详细信息与开发者入口'),
-          h('span', { class: 'ios-val-chevron' }, h('span', { class: 'ios-value' }, shortVer ? `v${shortVer}` : ''), icon('next'))),
+          h('span', { class: 'ios-val-chevron' }, icon('next'))),
         h('div', { class: 'ios-disclosure-body' },
           h('dl', { class: 'kv' },
             h('dt', null, '类别'), h('dd', null, categoryLabel(g.category)),
             h('dt', null, '人数'), h('dd', null, seatsLabel(g)),
             h('dt', null, '界面'), h('dd', null, rendererName(g.id)),
             h('dt', null, '策略合约'), h('dd', null, info.available ? `${info.signals.length} 个信号 · ${info.actions.length} 个动作` : '仅内置 Bot'),
+            verText ? [h('dt', null, '规则版本'), h('dd', null, verText)] : null,
             h('dt', null, '状态'), h('dd', null, g.ready ? '已就绪' : '未就绪')),
           h('p', { class: 'dev-link-wrap' },
             h('a', { class: 'dev-link', href: '#/league?game=' + encodeURIComponent(g.id) }, '查看排名联赛胜率榜', icon('next'))))),
@@ -598,19 +612,31 @@ export function mount(root, app, { game: gameId, query }) {
 
     drawHuman();
     drawSeats();
-    host.replaceChildren(
-      h('div', { class: 'setup-shell' },
-        h('a', { class: 'back-link', href: '#/' }, icon('back'), '大厅'),
-        h('header', { class: 'setup-hero' },
-          h('div', { class: 'setup-icon', 'aria-hidden': 'true' }, emblem(g.id)),
-          h('div', { class: 'setup-hero-text' },
-            h('h1', { class: 'display-sm' }, g.title),
-            h('p', { class: 'lede' }, g.blurb))),
-        variantSwitcher,
-        form));
+    syncSolo();
+    const shell = h('div', { class: 'setup-shell' },
+      h('a', { class: 'back-link', href: '#/' }, icon('back'), '大厅'),
+      h('header', { class: 'setup-hero' },
+        h('div', { class: 'setup-icon', 'aria-hidden': 'true' }, emblem(g.id)),
+        h('div', { class: 'setup-hero-text' },
+          h('h1', { class: 'display-sm' }, g.title),
+          h('p', { class: 'lede' }, g.blurb))),
+      variantSwitcher,
+      form);
+    host.replaceChildren(shell);
+    // 吸底操作条高度可能因换行变化：实时同步为 --setup-cta-h，保证最后一组内容不被遮挡。
+    if (ctaObserver) ctaObserver.disconnect();
+    ctaObserver = null;
+    const bar = form.querySelector('.setup-cta-bar');
+    if (bar && typeof ResizeObserver === 'function') {
+      ctaObserver = new ResizeObserver(() => {
+        shell.style.setProperty('--setup-cta-h', `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+      });
+      ctaObserver.observe(bar);
+    }
   }
 
+  let ctaObserver = null;
   const off = app.onCatalog(draw);
   draw();
-  return () => off();
+  return () => { off(); if (ctaObserver) ctaObserver.disconnect(); };
 }

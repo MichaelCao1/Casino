@@ -212,7 +212,6 @@ export function render(el, ctx) {
       info.push(`点目 黑 ${sp.blackScore} : 白 ${sp.whiteScore}`);
     }
   }
-  if (ctx.view && typeof ctx.view.message === 'string') info.push(ctx.view.message);
 
   const numToggle = h('label', { class: 'switch switch-compact' },
     h('input', { type: 'checkbox', checked: Boolean(st.showNumbers), onChange: (e) => { st.showNumbers = e.target.checked; rerender(st); } }),
@@ -233,29 +232,41 @@ export function dock(el, ctx) {
     generic.dock(el, ctx);
     return;
   }
-  const live = h('p', { class: 'dock-note', id: 'board-live', 'aria-live': 'polite' }, cursorText(m, st.cursor));
+  const live = h('span', { class: 'board-live-text', id: 'board-live', 'aria-live': 'polite' }, cursorText(m, st.cursor));
   st.live = live;
   if (!ctx.legal.length) {
     genericDock(el, ctx);
-    el.append(live);
     return;
   }
   const exclude = new Set([...m.cells.values()].map((a) => a.id));
+  const extraActions = ctx.legal.filter((a) => !exclude.has(a.id));
   const target = st.preview || st.cursor;
   const targetAction = m.cells.get(`${target.r},${target.c}`);
-  const place = h('button', {
-    type: 'button', class: 'btn btn-primary', disabled: Boolean(!targetAction || ctx.busy),
+  const showKbdBar = Boolean(st.kbdActive || st.preview);
+  const place = showKbdBar ? h('button', {
+    type: 'button', class: 'btn btn-primary btn-sm', disabled: Boolean(!targetAction || ctx.busy),
     onClick: () => { if (targetAction) { st.preview = null; ctx.act(targetAction.id); } },
-  }, targetAction ? `落子 ${coordName(m, target.r, target.c)}` : '选择可落子的交叉点');
+  }, targetAction ? `落子 ${coordName(m, target.r, target.c)}` : '不可落子') : null;
   const confirmToggle = coarse()
-    ? h('label', { class: 'switch' },
+    ? h('label', { class: 'switch switch-compact' },
       h('input', { type: 'checkbox', checked: st.confirmTouch !== false, onChange: (e) => { st.confirmTouch = e.target.checked; } }),
-      h('span', null, '触屏二次确认落子'))
+      h('span', null, '触屏二次确认'))
     : null;
+  const lead = showKbdBar || confirmToggle
+    ? h('div', { class: 'board-dock-row' },
+      showKbdBar ? live : h('span', { class: 'sr-only', id: 'board-live', 'aria-live': 'polite' }, cursorText(m, st.cursor)),
+      place,
+      confirmToggle)
+    : h('span', { class: 'sr-only', id: 'board-live', 'aria-live': 'polite' }, cursorText(m, st.cursor));
+  if (!showKbdBar && !confirmToggle && !extraActions.length) {
+    el.replaceChildren(lead);
+    el.dataset.empty = '1';
+    return;
+  }
+  delete el.dataset.empty;
   genericDock(el, ctx, {
     exclude,
-    lead: h('div', { class: 'dock-lead' }, live, h('div', { class: 'action-row' }, place, confirmToggle)),
-    after: allActionsDetails(ctx),
+    lead,
   });
 }
 
@@ -268,6 +279,7 @@ export function onKey(e, ctx) {
   const moves = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
   if (moves[e.key]) {
     const [dr, dc] = moves[e.key];
+    st.kbdActive = true;
     st.cursor = { r: Math.min(m.rows - 1, Math.max(0, st.cursor.r + dr)), c: Math.min(m.cols - 1, Math.max(0, st.cursor.c + dc)) };
     st.preview = null;
     rerender(st);
@@ -275,6 +287,7 @@ export function onKey(e, ctx) {
     return true;
   }
   if (e.key === 'Enter' || e.key === ' ') {
+    st.kbdActive = true;
     choose(st, st.cursor.r, st.cursor.c, false);
     return true;
   }

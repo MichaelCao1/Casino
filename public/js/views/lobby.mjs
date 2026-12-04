@@ -58,7 +58,7 @@ export function mount(root, app, params) {
   root.append(h('section', { class: 'lobby' },
     h('div', { class: 'lobby-head' },
       h('h1', { class: 'display' }, '选一局，开始。'),
-      h('p', { class: 'lede' }, '十五款经典棋牌与实时街机，即刻与内置 Bot 对弈，或在工作台验证你的策略。')),
+      h('p', { class: 'lede' }, '十余款经典棋牌与实时街机（含 6 种地方麻将），即刻与内置 Bot 对弈，或在工作台验证你的策略。')),
     h('div', { class: 'lobby-tools' }, filters),
     featuredWrap,
     sectionLabel,
@@ -118,7 +118,7 @@ export function mount(root, app, params) {
       h('span', { class: 'featured-kicker' }, `${categoryLabel(g.category)} · ${seatsLabel(g)}`),
       h('h3', { class: 'featured-title' }, g.title),
       h('p', { class: 'featured-blurb' }, SHORT_BLURB[g.id] || g.blurb),
-      h('span', { class: 'featured-cta' }, badge || '开始对局', badge ? null : icon('next'))));
+      h('span', { class: 'featured-cta' }, badge || '开始对局')));
   }
 
   function gameCard(g) {
@@ -154,7 +154,7 @@ export function mount(root, app, params) {
         h('div', { class: 'card-top' },
           h('h3', { class: 'card-title' }, '麻将'),
           badge ? h('span', { class: 'card-badge' }, badge) : h('span', { class: 'card-pill' }, `${mahjongGames.length} 种规则`)),
-        h('p', { class: 'card-blurb' }, '立直、四川血战、广东、推倒胡、湖南、长沙'),
+        h('p', { class: 'card-blurb' }, '立直、川麻、广东等地方规则'),
         h('p', { class: 'card-meta' }, '4 人 · 麻将'))));
   }
 

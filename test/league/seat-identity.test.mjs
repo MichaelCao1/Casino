@@ -17,7 +17,7 @@ test('ranked frames keep frozen display identities, their own turn, and the orig
   assert.equal(replay.humanSeat,null);
   assert.equal(replay.outcome,null);
   assert.deepEqual(replay.legal,[]);
-  assert.equal(displaySeat(live,0),0);
+  assert.equal(displaySeat(live,0),1);
   assert.equal(seatName(live,0),'你');
   assert.equal(seatName(live,1,'旧玩家昵称'),'旧玩家昵称');
 });

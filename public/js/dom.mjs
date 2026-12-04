@@ -104,6 +104,8 @@ const ICONS = {
   moon: 'M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z',
   sliders: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
 };
 
 export function icon(name, label) {
@@ -128,16 +130,17 @@ export function segmented({ name, legend, options, value, onChange, hideLegend =
       h('span', null, o.label)))));
 }
 
-export function toast(message, kind = 'info', { timeout = 5200, action } = {}) {
+export function toast(message, kind = 'info', { timeout, action } = {}) {
   const host = document.getElementById('toasts');
   if (!host) return;
+  const ms = timeout === undefined ? (kind === 'error' ? 5600 : 4000) : timeout;
   const item = h('div', { class: `toast toast-${kind}`, role: kind === 'error' ? 'alert' : 'status' },
     h('span', { class: 'toast-msg' }, message),
     action ? h('button', { type: 'button', class: 'link-btn', onClick: () => { action.run(); item.remove(); } }, action.label) : null,
     h('button', { type: 'button', class: 'toast-x', 'aria-label': '关闭提示', onClick: () => item.remove() }, icon('close')));
   host.append(item);
   while (host.childElementCount > 4) host.firstElementChild.remove();
-  if (timeout) setTimeout(() => item.remove(), timeout);
+  if (ms) setTimeout(() => item.remove(), ms);
 }
 
 export function fmtNum(n) {
@@ -193,11 +196,18 @@ export function errorPanel(err, { title = '出了点问题', retry, action } = {
         : h('button', { type: 'button', class: 'btn btn-quiet', onClick: action.run }, action.label)) : null));
 }
 
-export function emptyState(title, body, action) {
-  return h('section', { class: 'panel panel-empty' },
-    h('h2', { class: 'panel-h' }, title),
-    body ? h('p', { class: 'muted' }, body) : null,
-    action ? h('a', { class: 'btn btn-primary', href: action.href }, action.label) : null);
+export function emptyState(title, body, action, { iconName = 'info', compact = false } = {}) {
+  let cta = null;
+  if (action) {
+    cta = action.href
+      ? h('a', { class: 'btn btn-primary empty-cta', href: action.href }, action.label)
+      : h('button', { type: 'button', class: 'btn btn-primary empty-cta', onClick: action.run }, action.label);
+  }
+  return h('section', { class: ['panel', 'panel-empty', compact && 'panel-empty-compact'] },
+    h('span', { class: 'empty-glyph', 'aria-hidden': 'true' }, icon(iconName)),
+    h('h2', { class: 'empty-title' }, title),
+    body ? h('p', { class: 'empty-body' }, body) : null,
+    cta);
 }
 
 export function debounce(fn, ms = 200) {

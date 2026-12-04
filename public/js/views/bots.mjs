@@ -1,6 +1,6 @@
 // Bot 工作台：服务端文字编译（POST /api/bots/compile）、策略文件本地预检 + 服务端校验（POST /api/bots/validate）、
 // 手动审阅后保存版本、导入导出、规则拼装器，以及“策略 vs 默认 Bot”的真实对照预演。
-import { h, icon, toast, download, shortHash, fmtTime, debounce, setChildren } from '../dom.mjs';
+import { h, icon, toast, download, shortHash, fmtTime, debounce, setChildren, emptyState } from '../dom.mjs';
 import {
   contractInfo, templateFor, parseProfileText, sanitizeProfile, createLibrary, levelLabel, describeRule,
   lineOfPath, pathFromMessage, OP_TEXT, strategyExample, LIMITS,
@@ -8,9 +8,9 @@ import {
 import { profileTrial } from '../runner.mjs';
 
 const TABS = [
-  { id: 'text', label: '文字编译' },
-  { id: 'file', label: '策略文件 (Track A)' },
-  { id: 'code', label: '算法代码 (Track B)' },
+  { id: 'text', label: '文字' },
+  { id: 'file', label: '策略文件' },
+  { id: 'code', label: '代码' },
 ];
 
 const TRACK_B_STARTER = `// Track B 沙盒有状态算法模板（可与官方 L10 冠军同台对抗，支持 60Hz 即时坦克）
@@ -230,7 +230,7 @@ export function mount(root, app) {
   const currentGame = () => app.game(game);
 
   function fillGames() {
-    gameSelect.replaceChildren(...app.catalog.map((g) => h('option', { value: g.id }, `${g.title}${g.botContract ? '' : '（未公布策略合约）'}`)));
+    gameSelect.replaceChildren(...app.catalog.map((g) => h('option', { value: g.id }, `${g.title}${(!app.demoMode && !g.botContract) ? '（未公布策略合约）' : ''}`)));
     if (!app.catalog.some((g) => g.id === game)) game = app.catalog[0].id;
     gameSelect.value = game;
     libSelect.replaceChildren(h('option', { value: 'all' }, '全部游戏'), ...app.catalog.map((g) => h('option', { value: g.id }, g.title)));
@@ -249,6 +249,12 @@ export function mount(root, app) {
   }
 
   function drawContract() {
+    if (app.demoMode) {
+      contractBox.replaceChildren(h('p', { class: 'demo-banner' },
+        icon('info'),
+        '静态预览未连接编译与校验服务，可自由浏览策略格式与模板；完整编译与实机对抗请在本地运行 npm start。'));
+      return;
+    }
     const g = currentGame();
     const info = contractInfo(g);
     if (!info.available) {
@@ -516,7 +522,7 @@ export function mount(root, app) {
     trialBusy = true;
     trialBtn.disabled = true;
     trialBox.hidden = false;
-    trialBox.replaceChildren(h('p', { class: 'muted' }, '正在开两局对照：0 号位分别使用此策略与默认 Bot，末位由程序固定选择第一个合法动作…'));
+    trialBox.replaceChildren(h('p', { class: 'muted' }, '正在开两局对照：1 号位分别使用此策略与默认 Bot，末位由程序固定选择第一个合法动作…'));
     try {
       const res = await profileTrial(app.api, {
         game: g.id, seats, profile: ok.profile, botSeat: 0, humanSeat: seats - 1, level: ok.profile.intelligence, botMoves: 3,
@@ -531,7 +537,7 @@ export function mount(root, app) {
           h('span', { class: 'muted' }, `序号 ${m.sequence}：`),
           m.actionLabel ? h('strong', null, `${m.actionLabel} `) : null,
           m.change.items.length ? m.change.items.join('；') : (m.actionLabel ? '' : '公开视图无变化'),
-          m.change.total > m.change.items.length ? ` 等 ${m.change.total} 处` : ''))) : h('p', { class: 'muted' }, '0 号位在预演步数内没有行动。'),
+          m.change.total > m.change.items.length ? ` 等 ${m.change.total} 处` : ''))) : h('p', { class: 'muted' }, '1 号位在预演步数内没有行动。'),
         h('a', { href: `#/replay/${encodeURIComponent(run.id)}` }, '查看这局回放'));
       const random = /holdem|blackjack|chinese-poker|mj-|tetris/.test(g.id);
       setChildren(trialBox,
@@ -555,7 +561,7 @@ export function mount(root, app) {
       h('button', { type: 'button', class: 'link-btn', onClick: () => { lib.clearLegacy(); drawLib(); } }, '清除旧格式')) : null);
     const list = lib.list(libFilter === 'all' ? null : libFilter);
     if (!list.length) {
-      libList.replaceChildren(h('li', { class: 'muted' }, '还没有保存的策略。'));
+      libList.replaceChildren(h('li', null, emptyState('还没有保存的策略', '通过校验并保存后，策略版本会归档在这里。', null, { iconName: 'bot', compact: true })));
       return;
     }
     libList.replaceChildren(...list.map((entry) => {

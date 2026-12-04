@@ -38,7 +38,7 @@ export function render(el, ctx) {
     if (p.out) states.push('已出局');
     const sdRank = ctx.view?.outcome?.handRanks?.[p.seat]?.label ?? ctx.snapshot?.outcome?.handRanks?.[p.seat]?.label ?? p.handRank?.label ?? null;
     if (sdRank) states.push(sdRank);
-    else if (!isTurn && p.lastAction && typeof p.lastAction === 'string') states.push(p.lastAction);
+    else if (!isTurn && !p.folded && !p.out && p.lastAction && typeof p.lastAction === 'string') states.push(p.lastAction);
 
     seats.push(h('div', {
       class: ['seat', isTurn && 'is-turn', p.folded && 'is-folded', isMe && 'is-me', p.allIn && 'is-allin', p.out && 'is-out'],
@@ -81,13 +81,11 @@ export function render(el, ctx) {
     h('p', { class: 'pot' }, '底池 ', h('strong', null, fmtNum(m.pot))),
     hasRealAllIn && m.pots.length > 1 ? h('p', { class: 'side-pots' }, m.pots.map((p) => `${p.label} ${fmtNum(p.amount)}`).join(' · ')) : null);
 
-  const msg = ctx.view && typeof ctx.view.message === 'string' ? ctx.view.message : null;
   el.replaceChildren(h('div', { class: ['holdem', compact && 'is-compact'] },
     h('div', { class: 'felt-stage' },
       h('div', { class: 'felt', role: 'group', 'aria-label': `德州扑克牌桌，${n} 人` },
         h('div', { class: 'felt-rail', 'aria-hidden': 'true' }),
-        center, ...bets, ...seats)),
-    msg ? h('p', { class: 'table-msg' }, msg) : null));
+        center, ...bets, ...seats))));
 }
 
 export function dock(el, ctx) {
@@ -208,7 +206,6 @@ export function dock(el, ctx) {
 
   el.append(h('div', { class: 'action-row holdem-primary-row' }, row));
   if (raiseDrawer) el.append(raiseDrawer);
-  el.append(h('p', { class: 'dock-hint' }, 'F 弃牌 · C 过牌或跟注 · R 加注 · A 全下'));
 }
 
 export function onKey(e, ctx) {

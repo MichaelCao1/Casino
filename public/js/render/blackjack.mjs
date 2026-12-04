@@ -368,7 +368,7 @@ export function render(el, ctx) {
   el.replaceChildren(h('div', {
     class: ['ct', 'bj', m.phase && `phase-${m.phase}`, ctx.interactive === false && 'is-static'],
     'data-game': 'blackjack',
-  }, table, m.message ? h('p', { class: 'ct-msg' }, m.message) : null));
+  }, table));
 }
 
 function myActiveHand(m) {

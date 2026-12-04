@@ -61,9 +61,9 @@ function show(row) {
   links.append(
     link(
       "进入该游戏的策略联赛",
-      "/#/league?game=" + encodeURIComponent(row.game),
+      "../#/league?game=" + encodeURIComponent(row.game),
     ),
-    link("打开 Bot 工作台", "/#/bots"),
+    link("打开 Bot 工作台", "../#/bots"),
   );
   head.append(links);
   const evidence = block("独立对战记录"),
@@ -205,7 +205,7 @@ function show(row) {
   container.hidden = false;
 }
 try {
-  const response = await fetch("/strength/edition.json", { cache: "no-cache" });
+  const response = await fetch("./edition.json", { cache: "no-cache" });
   if (!response.ok) throw Error("release");
   const data = await response.json();
   if (!Array.isArray(data.rows) || !data.rows.length) throw Error("release");
@@ -247,5 +247,5 @@ try {
   window.addEventListener("popstate", () => show(fromURL()));
 } catch {
   status.textContent = "此版本的能力档尚未发布。";
-  status.append(" ", link("查看线上实战排行", "/#/league"));
+  status.append(" ", link("查看线上实战排行", "../#/league"));
 }
