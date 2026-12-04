@@ -3,7 +3,7 @@ import { h, icon, setChildren, toast, fmtNum, isTypingTarget } from '../dom.mjs'
 import { isMuted, toggleMute, playSfx } from '../sfx.mjs';
 import { drawTetrisBoard, drawMiniPiece } from '../render/tetromino.mjs';
 
-const SEAT_COLORS = ['#ffb627', '#5cc8ff', '#ff6b5a', '#b9a3ff', '#7ddc6a', '#ff8fc7'];
+const SEAT_COLORS = ['#0a84ff', '#30d158', '#ff9f0a', '#ff453a', '#5ac8fa', '#ac8e68'];
 const WORLD_W = 1200;
 const WORLD_H = 900;
 const CELL = 60;
@@ -25,7 +25,7 @@ function drawTanksFrame(canvas, st, particles, mouseWorld, mySeat, nowMs) {
   if (!canvas || !st || !st.grid) return;
   const frame = canvas.parentElement;
   const availW = Math.max(320, (frame ? frame.clientWidth : 900) - 2);
-  const availH = Math.max(260, (typeof window !== 'undefined' ? window.innerHeight * 0.68 : 600));
+  const availH = Math.max(260, (typeof window !== 'undefined' ? window.innerHeight - 230 : 540));
   const scale = Math.min(availW / WORLD_W, availH / WORLD_H);
   const cssW = Math.floor(WORLD_W * scale);
   const cssH = Math.floor(WORLD_H * scale);
@@ -41,9 +41,9 @@ function drawTanksFrame(canvas, st, particles, mouseWorld, mySeat, nowMs) {
   g.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
 
   // 地板纹理
-  g.fillStyle = '#142622';
+  g.fillStyle = '#141618';
   g.fillRect(0, 0, WORLD_W, WORLD_H);
-  g.strokeStyle = 'rgba(255,255,255,0.045)';
+  g.strokeStyle = 'rgba(255,255,255,0.035)';
   g.lineWidth = 1;
   g.beginPath();
   for (let x = 0; x <= WORLD_W; x += CELL) { g.moveTo(x, 0); g.lineTo(x, WORLD_H); }
@@ -358,8 +358,9 @@ export function mount(root, app, { id }) {
   let replaySpeed = 1;
   let replayAccum = 0;
 
-  const titleEl = h('h1', { class: 'match-title' }, game === 'tanks' ? '坦克大战 V2 · 60Hz 即时全向竞技' : '俄罗斯方块 V2 · 60Hz 即时下落对战');
-  const statusEl = h('p', { class: 'match-status', role: 'status' }, '正在连接 60Hz WebSocket 实时通道…');
+  let inspectorOpen = Boolean(app.store.get('inspectorOpen', false));
+  const titleEl = h('h1', { class: 'match-title' }, game === 'tanks' ? '坦克大战' : '俄罗斯方块');
+  const statusEl = h('p', { class: 'match-status', role: 'status' }, '正在连接…');
   const controls = h('div', { class: 'match-controls' });
   const outcomeBox = h('section', { class: 'outcome', hidden: true });
   const stage = h('div', { class: 'stage rt-stage' });
@@ -368,17 +369,40 @@ export function mount(root, app, { id }) {
   const sideFeed = h('ol', { class: 'log rt-feed' });
   const sideTelemetry = h('div', { class: 'rt-telemetry' });
 
-  const section = h('section', { class: `match rt-match game-${game}` },
+  const setInspector = (open) => {
+    inspectorOpen = Boolean(open);
+    app.store.set('inspectorOpen', inspectorOpen);
+    section.classList.toggle('inspector-open', inspectorOpen);
+    sidePanel.hidden = !inspectorOpen;
+    backdrop.hidden = !inspectorOpen;
+    drawControls();
+  };
+
+  const backdrop = h('div', {
+    class: 'inspector-backdrop',
+    hidden: !inspectorOpen,
+    onClick: () => setInspector(false),
+  });
+
+  const sidePanel = h('aside', { class: 'match-side', 'aria-label': '对局信息', hidden: !inspectorOpen },
+    h('div', { class: 'inspector-head' },
+      h('h2', { class: 'inspector-title' }, '对局信息'),
+      h('button', { type: 'button', class: 'icon-pill', 'aria-label': '收起侧栏', onClick: () => setInspector(false) }, icon('close'))),
+    h('section', { class: 'side-block' }, h('h3', { class: 'side-h' }, game === 'tanks' ? '战车状态' : '对阵成绩'), sideRoster),
+    h('section', { class: 'side-block' }, h('h3', { class: 'side-h' }, game === 'tanks' ? '战况记录' : '消行记录'), sideFeed),
+    h('details', { class: 'side-block fair-details' },
+      h('summary', { class: 'side-h' }, '性能遥测'),
+      sideTelemetry));
+
+  const section = h('section', { class: ['match', 'rt-match', `game-${game}`, inspectorOpen && 'inspector-open'] },
     h('header', { class: 'match-bar' },
-      h('a', { class: 'btn btn-quiet btn-icon', href: `#/play/${game}`, 'aria-label': '返回开局设置' }, icon('back')),
+      h('a', { class: 'icon-pill match-back', href: `#/play/${game}`, 'aria-label': '返回开局设置', title: '返回开局设置' }, icon('back')),
       h('div', { class: 'match-heading' }, titleEl, statusEl),
       controls),
     h('div', { class: 'match-grid' },
       h('div', { class: 'match-main' }, outcomeBox, stage, dock),
-      h('aside', { class: 'match-side' },
-        h('section', { class: 'side-block' }, h('h2', { class: 'side-h' }, game === 'tanks' ? '战车状态' : '实时对阵'), sideRoster),
-        h('section', { class: 'side-block' }, h('h2', { class: 'side-h' }, game === 'tanks' ? '击杀播报' : '消行事件'), sideFeed),
-        h('section', { class: 'side-block' }, h('h2', { class: 'side-h' }, '实时计算遥测'), sideTelemetry))));
+      backdrop,
+      sidePanel));
   root.append(section);
 
   // 舞台 DOM（区分 Tanks / Tetris）
@@ -386,13 +410,14 @@ export function mount(root, app, { id }) {
   const tetBoards = [];
 
   if (game === 'tanks') {
-    tankCanvas = h('canvas', { class: 'rt-canvas', role: 'img', 'aria-label': '即时全向坦克竞技场' });
+    tankCanvas = h('canvas', { class: 'rt-canvas', role: 'img', 'aria-label': '坦克竞技场' });
     stage.append(h('div', { class: 'rt-canvas-frame' }, tankCanvas));
     dock.append(
-      h('p', { class: 'dock-note' }, '操控：WASD / 方向键 全向自由移动 · 鼠标 360° 独立瞄准 · 左键/空格 发射（三发弹匣）· Shift/右键 冲刺闪避 · P 暂停'),
-      h('div', { class: 'action-row' },
-        h('button', { type: 'button', class: 'btn btn-primary btn-sm', onMousedown: () => { mouseFire = true; }, onMouseup: () => { mouseFire = false; }, onClick: () => sendTankInput(true, false) }, '开火 (Space)'),
-        h('button', { type: 'button', class: 'btn btn-quiet btn-sm', onClick: () => { pendingDash = true; sendTankInput(false, true); } }, '冲刺 (Shift)')));
+      h('p', { class: 'dock-note rt-key-legend' },
+        h('kbd', null, 'WASD'), ' 移动 · ', h('kbd', null, '鼠标'), ' 瞄准 · ', h('kbd', null, '左键 / 空格'), ' 开火 · ', h('kbd', null, 'Shift'), ' 冲刺 · ', h('kbd', null, 'P'), ' 暂停'),
+      h('div', { class: 'action-row rt-touch-row' },
+        h('button', { type: 'button', class: 'btn btn-primary btn-sm', onMousedown: () => { mouseFire = true; }, onMouseup: () => { mouseFire = false; }, onClick: (e) => { e.currentTarget.blur(); sendTankInput(true, false); } }, '开火'),
+        h('button', { type: 'button', class: 'btn btn-quiet btn-sm', onClick: (e) => { e.currentTarget.blur(); pendingDash = true; sendTankInput(false, true); } }, '冲刺')));
   } else {
     const gridWrap = h('div', { class: 'rt-tet-arena' });
     stage.append(gridWrap);
@@ -405,22 +430,23 @@ export function mount(root, app, { id }) {
       const nextCs = Array.from({ length: 5 }, () => h('canvas', { width: miniW, height: miniH, class: 'tet-mini-canvas' }));
       const metaEl = h('div', { class: 'rt-tet-meta' });
       const card = h('div', { class: ['rt-tet-board', i === mySeat && 'is-me', nBoards > 1 && 'is-vs'] },
-        h('div', { class: 'rt-tet-title' }, i === mySeat ? '你的棋盘' : `实时 AI（${i + 1}号位）`),
+        h('div', { class: 'rt-tet-title' }, i === mySeat ? '你的棋盘' : `AI ${i + 1} 号`),
         h('div', { class: 'rt-tet-inner' },
           h('div', { class: 'tet-side-col is-narrow' },
-            h('div', { class: 'tet-panel' }, h('div', { class: 'tet-panel-h' }, 'HOLD'), holdC),
+            h('div', { class: 'tet-panel' }, h('div', { class: 'tet-panel-h' }, '暂存'), holdC),
             metaEl),
           h('div', { class: 'tet-board-frame' }, mainC),
           h('div', { class: 'tet-side-col is-narrow' },
-            h('div', { class: 'tet-panel' }, h('div', { class: 'tet-panel-h' }, 'NEXT'), ...nextCs))));
+            h('div', { class: 'tet-panel' }, h('div', { class: 'tet-panel-h' }, '下一方块'), ...nextCs))));
       gridWrap.append(card);
       tetBoards.push({ mainC, holdC, nextCs, metaEl, card });
     }
     dock.append(
-      h('p', { class: 'dock-note' }, '操控：←/→ 移动 (支持 DAS/ARR 连按) · ↑/X 顺转 · Z 逆转 · ↓ 软降 · 空格 硬降 · C/Shift 暂存 Hold · P 暂停'),
-      h('div', { class: 'action-row' },
-        ...[['left', '← 左移'], ['right', '→ 右移'], ['rotate_ccw', 'Z 逆转'], ['rotate_cw', '↑ 顺转'], ['soft_drop', '↓ 软降'], ['hard_drop', '空格 硬降'], ['hold', 'C Hold']].map(([act, lbl]) =>
-          h('button', { type: 'button', class: 'btn btn-quiet btn-sm', onClick: () => sendTetrisAction(act) }, lbl))));
+      h('p', { class: 'dock-note rt-key-legend' },
+        h('kbd', null, '← →'), ' 移动 · ', h('kbd', null, '↑ / Z'), ' 旋转 · ', h('kbd', null, '↓'), ' 软降 · ', h('kbd', null, '空格'), ' 硬降 · ', h('kbd', null, 'C'), ' 暂存 · ', h('kbd', null, 'P'), ' 暂停'),
+      h('div', { class: 'action-row rt-touch-row' },
+        ...[['left', '← 左移'], ['right', '→ 右移'], ['rotate_ccw', '逆转'], ['rotate_cw', '顺转'], ['soft_drop', '软降'], ['hard_drop', '硬降'], ['hold', '暂存']].map(([act, lbl]) =>
+          h('button', { type: 'button', class: 'btn btn-quiet btn-sm', onClick: (e) => { e.currentTarget.blur(); sendTetrisAction(act); } }, lbl))));
   }
 
   function sendJson(obj) {
@@ -475,14 +501,23 @@ export function mount(root, app, { id }) {
     setChildren(controls,
       state && !state.outcome ? h('button', {
         type: 'button', class: 'btn btn-quiet btn-sm',
-        onClick: () => sendJson({ type: 'control', action: paused ? 'resume' : 'pause' }),
-      }, paused ? '继续 (P)' : '暂停 (P)') : null,
-      h('button', { type: 'button', class: 'btn btn-primary btn-sm', onClick: rematch }, '再来一局'),
-      h('button', {
-        type: 'button', class: 'btn btn-quiet btn-icon',
-        'aria-label': muted ? '开启音效' : '静音',
-        onClick: () => { toggleMute(); drawControls(); },
-      }, icon(muted ? 'mute' : 'sound')));
+        onClick: (e) => { e.currentTarget.blur(); sendJson({ type: 'control', action: paused ? 'resume' : 'pause' }); },
+      }, paused ? '继续' : '暂停') : null,
+      h('button', { type: 'button', class: 'btn btn-primary btn-sm', onClick: (e) => { e.currentTarget.blur(); rematch(); } }, '再来一局'),
+      h('div', { class: 'control-capsule', role: 'group', 'aria-label': '对局工具' },
+        h('button', {
+          type: 'button', class: 'capsule-btn',
+          'aria-label': muted ? '开启音效' : '静音',
+          title: muted ? '开启音效' : '静音',
+          onClick: (e) => { e.currentTarget.blur(); toggleMute(); drawControls(); },
+        }, icon(muted ? 'mute' : 'sound')),
+        h('button', {
+          type: 'button', class: ['capsule-btn', inspectorOpen && 'is-active'],
+          'aria-expanded': inspectorOpen ? 'true' : 'false',
+          'aria-label': inspectorOpen ? '隐藏对局信息' : '展开对局信息',
+          title: '对局信息与记录',
+          onClick: (e) => { e.currentTarget.blur(); setInspector(!inspectorOpen); },
+        }, icon('sidebar'))));
   }
 
   function updateSidePanels(s) {
@@ -684,14 +719,16 @@ export function mount(root, app, { id }) {
         sendTankInput(false, true);
       }
     } else {
+      const tetrisKeys = ['arrowleft', 'arrowright', 'arrowdown', 'arrowup', ' ', 'a', 'd', 's', 'w', 'x', 'z', 'c', 'shift'];
+      if (tetrisKeys.includes(lk)) e.preventDefault();
       if (e.repeat && !['arrowleft', 'arrowright', 'arrowdown'].includes(lk)) return;
-      if (lk === 'arrowleft' || lk === 'a') { e.preventDefault(); startDas(lk, 'left'); }
-      else if (lk === 'arrowright' || lk === 'd') { e.preventDefault(); startDas(lk, 'right'); }
-      else if (lk === 'arrowdown' || lk === 's') { e.preventDefault(); startDas(lk, 'soft_drop'); }
-      else if (lk === 'arrowup' || lk === 'x' || lk === 'w') { e.preventDefault(); sendTetrisAction('rotate_cw'); }
-      else if (lk === 'z') { e.preventDefault(); sendTetrisAction('rotate_ccw'); }
-      else if (lk === ' ') { e.preventDefault(); sendTetrisAction('hard_drop'); }
-      else if (lk === 'c' || lk === 'shift') { e.preventDefault(); sendTetrisAction('hold'); }
+      if (lk === 'arrowleft' || lk === 'a') startDas(lk, 'left');
+      else if (lk === 'arrowright' || lk === 'd') startDas(lk, 'right');
+      else if (lk === 'arrowdown' || lk === 's') startDas(lk, 'soft_drop');
+      else if (lk === 'arrowup' || lk === 'x' || lk === 'w') sendTetrisAction('rotate_cw');
+      else if (lk === 'z') sendTetrisAction('rotate_ccw');
+      else if (lk === ' ') sendTetrisAction('hard_drop');
+      else if (lk === 'c' || lk === 'shift') sendTetrisAction('hold');
     }
   };
   const onKeyUp = (e) => {

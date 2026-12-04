@@ -61,6 +61,7 @@ export function mount(root, app, { id, query }) {
     const title = app.game(gameId)?.title || gameId;
     return isHoldemTournament() ? `${title} · 锦标赛第 ${rec.tournament.fixtureId} 手` : title;
   }
+  let inspectorOpen = Boolean(app.store.get('inspectorOpen', false));
   const titleEl = h('h1', { class: 'match-title' }, matchTitle());
   const statusEl = h('p', { class: 'match-status', role: 'status', 'aria-live': 'polite' }, '正在连接对局…');
   const stage = h('div', { class: 'stage', 'data-renderer': rendererName(gameId) });
@@ -70,18 +71,43 @@ export function mount(root, app, { id, query }) {
   const fairBox = h('div', { class: 'fair' });
   const outcomeBox = h('section', { class: 'outcome', hidden: true, 'aria-labelledby': 'outcome-title' });
   const controls = h('div', { class: 'match-controls' });
-  const section = h('section', { class: `match game-${gameId}` },
+
+  const setInspector = (open) => {
+    inspectorOpen = Boolean(open);
+    app.store.set('inspectorOpen', inspectorOpen);
+    section.classList.toggle('inspector-open', inspectorOpen);
+    sidePanel.hidden = !inspectorOpen;
+    backdrop.hidden = !inspectorOpen;
+    drawControls();
+  };
+
+  const backdrop = h('div', {
+    class: 'inspector-backdrop',
+    hidden: !inspectorOpen,
+    onClick: () => setInspector(false),
+  });
+
+  const sidePanel = h('aside', { class: 'match-side', 'aria-label': '对局信息', hidden: !inspectorOpen },
+    h('div', { class: 'inspector-head' },
+      h('h2', { class: 'inspector-title' }, '对局信息'),
+      h('button', { type: 'button', class: 'icon-pill', 'aria-label': '收起侧栏', onClick: () => setInspector(false) }, icon('close'))),
+    h('section', { class: 'side-block' }, h('h3', { class: 'side-h' }, '事件记录'), logBox),
+    h('section', { class: 'side-block' }, h('h3', { class: 'side-h' }, '座位'), seatsBox),
+    h('details', { class: 'side-block fair-details' },
+      h('summary', { class: 'side-h' }, '详细信息与审计'),
+      fairBox,
+      h('p', { class: 'dev-link-wrap' },
+        h('a', { class: 'dev-link', href: '#/league?game=' + encodeURIComponent(gameId) }, '查看排名联赛胜率榜', icon('next')))));
+
+  const section = h('section', { class: ['match', `game-${gameId}`, inspectorOpen && 'inspector-open'] },
     h('header', { class: 'match-bar' },
-      h('a', { class: 'btn btn-quiet btn-icon', href: '#/', 'aria-label': '返回大厅' }, icon('back')),
+      h('a', { class: 'icon-pill match-back', href: '#/', 'aria-label': '返回大厅', title: '返回大厅' }, icon('back')),
       h('div', { class: 'match-heading' }, titleEl, statusEl),
       controls),
     h('div', { class: 'match-grid' },
       h('div', { class: 'match-main' }, outcomeBox, stage, dock),
-      h('aside', { class: 'match-side', 'aria-label': '对局信息' },
-        h('a',{class:'back-link',href:'#/league?game='+encodeURIComponent(gameId)},'开发者视图 · 胜率榜'),
-        h('section', { class: 'side-block' }, h('h2', { class: 'side-h' }, '座位'), seatsBox),
-        h('section', { class: 'side-block' }, h('h2', { class: 'side-h' }, '事件记录'), logBox),
-        h('details', { class: 'side-block fair-details' }, h('summary', { class: 'side-h' }, '公平性与审计'), fairBox))));
+      backdrop,
+      sidePanel));
   root.append(section);
 
   const runner = createRunner({
@@ -160,7 +186,7 @@ export function mount(root, app, { id, query }) {
     const muted = isMuted();
     setChildren(controls,
       segmented({
-        name: 'match-speed', legend: 'Bot 速度', compact: true, options: SPEED_OPTIONS, value: speed,
+        name: 'match-speed', legend: 'Bot 速度', hideLegend: true, compact: true, options: SPEED_OPTIONS, value: speed,
         onChange: (v) => { speed = v; app.store.set('speed', v); },
       }),
       canUndo ? h('button', {
@@ -172,26 +198,35 @@ export function mount(root, app, { id, query }) {
         },
       }, icon('undo'), '悔棋') : null,
       canResign ? h('button', {
-        type: 'button', class: 'btn btn-quiet btn-sm btn-danger', 'aria-label': '认输',
+        type: 'button', class: 'btn btn-text-danger btn-sm', 'aria-label': '认输',
         disabled: busy,
         onClick: () => doResign(nativeResign ? nativeResign.id : null),
-      }, icon('flag'), '认输') : null,
-      isBots ? h('button', {
-        type: 'button', class: 'btn btn-quiet btn-icon', 'aria-pressed': paused ? 'true' : 'false',
-        'aria-label': paused ? '继续自动推进' : '暂停自动推进',
-        onClick: () => { paused = !paused; drawControls(); if (!paused) runner.kick(); drawStatus(); },
-      }, icon(paused ? 'play' : 'pause')) : null,
-      isBots ? h('button', {
-        type: 'button', class: 'btn btn-quiet btn-icon', 'aria-label': '推进一步', disabled: !paused,
-        onClick: () => runner.stepOnce(),
-      }, icon('step')) : null,
-      h('button', {
-        type: 'button', class: 'btn btn-quiet btn-icon', 'aria-pressed': muted ? 'true' : 'false',
-        'aria-label': muted ? '开启音效' : '静音',
-        title: muted ? '开启音效' : '静音',
-        onClick: () => { toggleMute(); drawControls(); },
-      }, icon(muted ? 'mute' : 'sound')),
-      h('a', { class: 'btn btn-quiet btn-icon', href: `#/analysis/${encodeURIComponent(id)}`, 'aria-label': '复盘与分析' }, icon('chart')));
+      }, '认输') : null,
+      h('div', { class: 'control-capsule', role: 'group', 'aria-label': '对局工具' },
+        isBots ? h('button', {
+          type: 'button', class: 'capsule-btn', 'aria-pressed': paused ? 'true' : 'false',
+          'aria-label': paused ? '继续自动推进' : '暂停自动推进',
+          title: paused ? '继续' : '暂停',
+          onClick: () => { paused = !paused; drawControls(); if (!paused) runner.kick(); drawStatus(); },
+        }, icon(paused ? 'play' : 'pause')) : null,
+        isBots ? h('button', {
+          type: 'button', class: 'capsule-btn', 'aria-label': '推进一步', title: '单步推进', disabled: !paused,
+          onClick: () => runner.stepOnce(),
+        }, icon('step')) : null,
+        h('button', {
+          type: 'button', class: 'capsule-btn', 'aria-pressed': muted ? 'true' : 'false',
+          'aria-label': muted ? '开启音效' : '静音',
+          title: muted ? '开启音效' : '静音',
+          onClick: () => { toggleMute(); drawControls(); },
+        }, icon(muted ? 'mute' : 'sound')),
+        h('a', { class: 'capsule-btn', href: `#/analysis/${encodeURIComponent(id)}`, 'aria-label': '复盘与分析', title: '复盘分析' }, icon('chart')),
+        h('button', {
+          type: 'button', class: ['capsule-btn', inspectorOpen && 'is-active'],
+          'aria-expanded': inspectorOpen ? 'true' : 'false',
+          'aria-label': inspectorOpen ? '隐藏对局信息' : '展开对局信息',
+          title: '对局信息与记录',
+          onClick: () => setInspector(!inspectorOpen),
+        }, icon('sidebar'))));
   }
 
   function makeCtx(s) {
@@ -389,7 +424,7 @@ export function mount(root, app, { id, query }) {
     if (s.game && s.game !== gameId) {
       gameId = s.game;
       renderer = rendererFor(gameId);
-      section.className = `match game-${gameId}`;
+      section.className = ['match', `game-${gameId}`, inspectorOpen && 'inspector-open'].filter(Boolean).join(' ');
       titleEl.textContent = matchTitle();
     }
     if (isHoldemTournament() && Array.isArray(rec.tournament.names)) {

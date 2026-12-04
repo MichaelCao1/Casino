@@ -285,10 +285,10 @@ function renderChess(el, ctx) {
     ? v.material.diff
     : capW.reduce((a, p) => a + (CHESS_VAL[p] || 0), 0) - capB.reduce((a, p) => a + (CHESS_VAL[p] || 0), 0);
 
-  const tray = (color, caps, adv) => h('div', { class: 'rb-tray' },
+  const tray = (color, caps, adv) => (!caps.length && adv <= 0 ? null : h('div', { class: 'rb-tray' },
     h('span', { class: 'rb-tray-who' }, color === 'w' ? '白方吃子' : '黑方吃子'),
-    h('span', { class: 'rb-tray-pieces' }, caps.length ? caps.map((p) => h('span', { class: 'rb-cap-chip', title: CHESS_NAME[p] || p }, CHESS_NAME[p] || p)) : h('span', { class: 'muted' }, '暂无')),
-    adv > 0 ? h('span', { class: 'rb-mat-adv' }, `+${adv}`) : null);
+    h('span', { class: 'rb-tray-pieces' }, caps.map((p) => h('span', { class: 'rb-cap-chip', title: CHESS_NAME[p] || p }, CHESS_NAME[p] || p))),
+    adv > 0 ? h('span', { class: 'rb-mat-adv' }, `+${adv}`) : null));
 
   const topColor = flipped ? 'w' : 'b';
   const botColor = flipped ? 'b' : 'w';
@@ -498,9 +498,9 @@ function renderXiangqi(el, ctx) {
   const capRed = Array.isArray(v.capturedBy?.red) ? v.capturedBy.red : [];
   const capBlack = Array.isArray(v.capturedBy?.black) ? v.capturedBy.black : [];
   const capText = (x) => (typeof x === 'object' ? (x.label ?? x.hanzi ?? XQ_LABEL[x.code ?? x.piece] ?? '') : (XQ_LABEL[x] ?? String(x)));
-  const tray = (title, items) => h('div', { class: 'rb-tray' },
+  const tray = (title, items) => (!items.length ? null : h('div', { class: 'rb-tray' },
     h('span', { class: 'rb-tray-who' }, title),
-    h('span', { class: 'rb-tray-pieces' }, items.length ? items.map((x) => h('span', { class: 'rb-cap-chip' }, capText(x))) : h('span', { class: 'muted' }, '暂无')));
+    h('span', { class: 'rb-tray-pieces' }, items.map((x) => h('span', { class: 'rb-cap-chip' }, capText(x))))));
 
   const toolbar = h('div', { class: 'rb-toolbar' },
     h('span', { class: 'rb-meta' }, [

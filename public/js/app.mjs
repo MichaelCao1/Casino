@@ -1,9 +1,10 @@
 // 百局会所前端入口：hash 路由、目录加载、共享上下文。
 import { createApi } from './api.mjs';
+import { createDemoApi, isStaticPreviewHost } from './demo-preview.mjs';
 import { createStore } from './store.mjs';
 import { mergeCatalog } from './catalog.mjs';
 import { loadOptionalRenderers } from './render/index.mjs';
-import { h, toast, errorPanel } from './dom.mjs';
+import { h, icon, toast, errorPanel } from './dom.mjs';
 import * as lobby from './views/lobby.mjs';
 import * as setup from './views/setup.mjs';
 import * as match from './views/match.mjs';
@@ -17,6 +18,7 @@ import * as realtime from './views/realtime.mjs';
 const search = new URLSearchParams(location.search);
 const capture = search.has('capture');
 if (capture) document.documentElement.classList.add('capture');
+const demoMode = isStaticPreviewHost();
 
 function safeStorage() {
   try {
@@ -32,7 +34,8 @@ function safeStorage() {
 const listeners = new Set();
 
 const app = {
-  api: createApi({}),
+  api: demoMode ? createDemoApi() : createApi({}),
+  demoMode,
   store: createStore(safeStorage()),
   capture,
   catalog: mergeCatalog(null),
@@ -75,15 +78,52 @@ function notify() {
 function paintConn() {
   const el = document.getElementById('conn');
   if (!el) return;
-  el.dataset.state = app.catalogState;
+  el.dataset.state = app.demoMode ? 'demo' : app.catalogState;
   el.replaceChildren();
-  if (app.catalogState === 'loading') {
-    el.append('正在连接本地服务…');
+  if (app.demoMode) {
+    const tip = '静态预览模式：无后端运行，可进入所有游戏体验 UI 与基础交互';
+    el.setAttribute('title', tip);
+    el.append(h('span', { class: 'conn-text' }, '静态演示'));
+  } else if (app.catalogState === 'loading') {
+    el.removeAttribute('title');
+    el.append(h('span', { class: 'conn-text' }, '连接中…'));
   } else if (app.catalogState === 'online') {
     const ready = app.catalog.filter((g) => g.ready).length;
-    el.append(`本地服务在线 · ${ready}/${app.catalog.length} 引擎就绪`);
+    const summary = `本地服务在线 · ${ready}/${app.catalog.length} 款可开局`;
+    el.setAttribute('title', summary);
+    el.append(h('span', { class: 'sr-only' }, summary));
   } else {
-    el.append('本地服务未连接 ', h('button', { type: 'button', class: 'link-btn', onClick: () => app.loadCatalog() }, '重试'));
+    el.removeAttribute('title');
+    el.append(
+      h('span', { class: 'conn-text' }, '服务未连接'),
+      h('button', { type: 'button', class: 'link-btn', onClick: () => app.loadCatalog() }, '重试'),
+    );
+  }
+}
+
+function initTheme() {
+  const saved = app.store.get('theme', 'dark');
+  const apply = (mode) => {
+    const t = mode === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#f5f5f7' : '#000000');
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.replaceChildren(icon(t === 'dark' ? 'sun' : 'moon'));
+      const label = t === 'dark' ? '切换浅色外观' : '切换深色外观';
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+    }
+  };
+  apply(saved);
+  const btn = document.getElementById('theme-toggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      app.store.set('theme', next);
+      apply(next);
+    });
   }
 }
 
@@ -120,6 +160,8 @@ function route() {
   }
   main.replaceChildren();
   document.body.dataset.captureReady = '0';
+  const isMatchView = path.startsWith('/match/') || path.startsWith('/realtime/');
+  document.body.classList.toggle('is-match-view', isMatchView);
   const found = routes.find((r) => r.re.test(path));
   for (const a of document.querySelectorAll('[data-nav]')) {
     if (found && a.dataset.nav === found.nav) a.setAttribute('aria-current', 'page');
@@ -142,12 +184,11 @@ function route() {
     console.error(err);
     main.append(errorPanel(err, { title: '页面加载失败', action: { label: '回到大厅', href: '#/' } }));
   }
-  const base = path.split('/').slice(0, 2).join('/');
-  if (lastPath !== null && lastPath !== base) {
+  if (lastPath !== null && lastPath !== path) {
     window.scrollTo({ top: 0 });
     main.focus({ preventScroll: true });
   }
-  lastPath = base;
+  lastPath = path;
 }
 
 await loadOptionalRenderers();
@@ -159,6 +200,7 @@ window.addEventListener('unhandledrejection', (e) => {
   toast((reason && reason.message) || '发生未处理的错误', 'error');
 });
 
+initTheme();
 paintConn();
 app.loadCatalog();
 route();

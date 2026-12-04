@@ -3,14 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>百局会所 · 多游戏竞技场</title>
-  <meta name="description" content="本地多游戏竞技场：十五款棋牌与街机游戏，真人对 Bot、策略编写、赛事与逐步复盘。">
-  <meta name="theme-color" content="#0f2622">
-  <meta name="color-scheme" content="dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f2622'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb627'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%230f2622'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+QingKe+HuangYou&amp;display=swap">
+  <title>百局 · 经典棋牌与街机竞技场</title>
+  <meta name="description" content="本地多游戏竞技场：十五款经典棋牌与街机，真人对 Bot、策略编写、赛事与逐步复盘。">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1c1e'/%3E%3Ccircle cx='12' cy='12' r='4.2' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='20' r='4.2' fill='%230a84ff'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="css/card-tables.css">
   <link rel="stylesheet" href="css/mahjong.css">
@@ -20,15 +17,42 @@
 <body>
   <a class="skip" href="#main">跳到主要内容</a>
   <header class="topbar">
-    <a class="brand" href="#/" aria-label="百局会所 大厅">百局<span>会所</span></a>
-    <nav class="nav" aria-label="主导航">
-      <a href="#/" data-nav="lobby">大厅</a>
-      <a href="#/bots" data-nav="bots">Bot 工作台</a>
-      <a href="#/tournament" data-nav="tournament">赛事</a>
-      <a href="#/league" data-nav="league">排名联赛</a>
-      <a href="#/matches" data-nav="matches">对局记录</a>
-    </nav>
-    <p class="conn" id="conn" role="status" data-state="loading">正在连接本地服务…</p>
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="百局会所 大厅">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="20" height="20" rx="5.5" fill="currentColor" opacity="0.14"/>
+          <circle cx="9.2" cy="9.2" r="3" fill="currentColor"/>
+          <circle cx="14.8" cy="14.8" r="3" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">百局</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#/" data-nav="lobby">
+          <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg>
+          <span>大厅</span>
+        </a>
+        <a href="#/bots" data-nav="bots">
+          <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 4v4M9.5 13.5h.01M14.5 13.5h.01"/></svg>
+          <span>Bot 工作台</span>
+        </a>
+        <a href="#/tournament" data-nav="tournament">
+          <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>
+          <span>赛事</span>
+        </a>
+        <a href="#/league" data-nav="league">
+          <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16l4-5 3 3 5-7"/></svg>
+          <span>排名联赛</span>
+        </a>
+        <a href="#/matches" data-nav="matches">
+          <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+          <span>对局记录</span>
+        </a>
+      </nav>
+      <div class="topbar-right">
+        <p class="conn" id="conn" role="status" data-state="loading">正在连接…</p>
+        <button type="button" class="icon-pill theme-toggle" id="theme-toggle" aria-label="切换浅色外观" title="切换外观"></button>
+      </div>
+    </div>
   </header>
   <main id="main" tabindex="-1"></main>
   <div id="toasts" class="toasts" aria-live="polite"></div>

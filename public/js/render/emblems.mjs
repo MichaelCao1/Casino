@@ -1,141 +1,227 @@
-// 大厅卡片的占位徽记（矢量插画）。它们不是实机封面：真实封面由回放截图生成后登记在 covers/manifest.json。
+// Apple 简约风游戏徽记（统一构图、柔和渐变底色、居中单主体矢量插画）。
 import { s } from '../dom.mjs';
 
-const WOOD = '#e3b873';
-const INK = '#3a2410';
-const FELT = '#0f5a43';
+let uid = 0;
 
-function bg(fill) {
-  return s('rect', { x: 0, y: 0, width: 160, height: 100, fill });
+function grad(id, c1, c2) {
+  return s('linearGradient', { id, x1: '0%', y1: '0%', x2: '100%', y2: '100%' },
+    s('stop', { offset: '0%', 'stop-color': c1 }),
+    s('stop', { offset: '100%', 'stop-color': c2 }));
 }
 
-function grid(x0, y0, size, n, stroke = INK) {
+function backdrop(gid, c1, c2) {
+  return [
+    s('defs', null, grad(gid, c1, c2)),
+    s('rect', { x: 0, y: 0, width: 320, height: 200, fill: `url(#${gid})` }),
+  ];
+}
+
+function goStone(cx, cy, color, r = 10.5) {
+  return s('g', null,
+    s('circle', { cx: cx + 1.5, cy: cy + 2.5, r, fill: 'rgba(0,0,0,0.18)' }),
+    s('circle', {
+      cx, cy, r,
+      fill: color === 'b' ? '#1c1c1e' : '#ffffff',
+      stroke: color === 'b' ? '#000000' : 'rgba(60,60,67,0.22)',
+      'stroke-width': 1,
+    }),
+    color === 'b'
+      ? s('circle', { cx: cx - 3, cy: cy - 3, r: r * 0.28, fill: 'rgba(255,255,255,0.22)' })
+      : s('circle', { cx: cx - 3, cy: cy - 3, r: r * 0.25, fill: 'rgba(255,255,255,0.9)' }));
+}
+
+function playCard(x, y, rank, suit, color, rot = 0) {
+  return s('g', { transform: `translate(${x} ${y}) rotate(${rot})` },
+    s('rect', { x: -30, y: -42, width: 60, height: 84, rx: 9, fill: 'rgba(0,0,0,0.16)', transform: 'translate(2 5)' }),
+    s('rect', { x: -30, y: -42, width: 60, height: 84, rx: 9, fill: '#ffffff', stroke: 'rgba(0,0,0,0.08)', 'stroke-width': 1 }),
+    s('text', { x: -20, y: -20, 'font-size': 18, 'font-weight': 700, fill: color, 'font-family': '-apple-system, BlinkMacSystemFont, sans-serif' }, rank),
+    s('text', { x: 0, y: 18, 'font-size': 30, fill: color, 'text-anchor': 'middle', 'font-family': '-apple-system, BlinkMacSystemFont, sans-serif' }, suit));
+}
+
+function mjTile(x, y, top, bottom, color, rot = 0, back = '#2e7d62') {
+  return s('g', { transform: `translate(${x} ${y}) rotate(${rot})` },
+    s('rect', { x: -21, y: -26, width: 42, height: 58, rx: 7, fill: 'rgba(0,0,0,0.16)', transform: 'translate(2 6)' }),
+    s('rect', { x: -21, y: -24, width: 42, height: 56, rx: 7, fill: back }),
+    s('rect', { x: -21, y: -28, width: 42, height: 56, rx: 7, fill: '#fcfaf5', stroke: 'rgba(60,60,67,0.16)', 'stroke-width': 1 }),
+    s('text', {
+      x: 0, y: bottom ? -2 : 9,
+      'font-size': bottom ? 19 : 24, 'font-weight': 700,
+      'text-anchor': 'middle', fill: color,
+      'font-family': '"PingFang SC", "Songti SC", serif',
+    }, top),
+    bottom ? s('text', {
+      x: 0, y: 19, 'font-size': 14, 'font-weight': 600,
+      'text-anchor': 'middle', fill: color,
+      'font-family': '"PingFang SC", "Songti SC", serif',
+    }, bottom) : null);
+}
+
+function makeMahjong(mark, accentColor, c1, c2, backColor = '#2b7a62') {
+  return (gid) => [
+    ...backdrop(gid, c1, c2),
+    mjTile(112, 108, '五', '萬', '#c42b2b', -11, backColor),
+    mjTile(160, 98, mark, '', accentColor, 0, backColor),
+    mjTile(208, 108, '八', '筒', '#0a64c8', 11, backColor),
+  ];
+}
+
+function miniBoard(x0, y0, size, n) {
   const step = size / (n - 1);
-  const out = [];
+  const out = [
+    s('rect', { x: x0 - 12, y: y0 - 10, width: size + 24, height: size + 24, rx: 14, fill: 'rgba(0,0,0,0.14)', transform: 'translate(0 5)' }),
+    s('rect', { x: x0 - 12, y: y0 - 12, width: size + 24, height: size + 24, rx: 14, fill: '#e6c289', stroke: 'rgba(92,58,24,0.22)', 'stroke-width': 1 }),
+  ];
   for (let i = 0; i < n; i++) {
-    out.push(s('line', { x1: x0, y1: y0 + i * step, x2: x0 + size, y2: y0 + i * step, stroke, 'stroke-width': 0.8 }));
-    out.push(s('line', { x1: x0 + i * step, y1: y0, x2: x0 + i * step, y2: y0 + size, stroke, 'stroke-width': 0.8 }));
+    out.push(s('line', { x1: x0, y1: y0 + i * step, x2: x0 + size, y2: y0 + i * step, stroke: 'rgba(74,44,16,0.48)', 'stroke-width': 1 }));
+    out.push(s('line', { x1: x0 + i * step, y1: y0, x2: x0 + i * step, y2: y0 + size, stroke: 'rgba(74,44,16,0.48)', 'stroke-width': 1 }));
   }
   return out;
 }
 
-function stone(cx, cy, color, r = 5.4) {
-  return s('circle', { cx, cy, r, fill: color === 'b' ? '#16110c' : '#f8f4ea', stroke: color === 'b' ? '#000' : '#9d927c', 'stroke-width': 0.6 });
-}
-
-function card(x, y, rank, suit, color, rot = 0) {
-  return s('g', { transform: `translate(${x} ${y}) rotate(${rot})` },
-    s('rect', { x: -13, y: -18, width: 26, height: 36, rx: 3, fill: '#fffaf0', stroke: '#c9bfa8', 'stroke-width': 0.8 }),
-    s('text', { x: -8, y: -6, 'font-size': 10, 'font-weight': 700, fill: color, 'font-family': 'system-ui, sans-serif' }, rank),
-    s('text', { x: 0, y: 12, 'font-size': 14, fill: color, 'text-anchor': 'middle', 'font-family': 'system-ui, sans-serif' }, suit));
-}
-
-function miniCard(x, y, fill = '#fffaf0') {
-  return s('rect', { x, y, width: 11, height: 15, rx: 1.6, fill, stroke: '#c9bfa8', 'stroke-width': 0.6 });
-}
-
-function tile(x, y, top, bottom, color) {
-  return s('g', { transform: `translate(${x} ${y})` },
-    s('rect', { x: 0, y: 4, width: 26, height: 36, rx: 4, fill: '#2f8f6a' }),
-    s('rect', { x: 0, y: 0, width: 26, height: 36, rx: 4, fill: '#fbf6e9', stroke: '#d8ccb0', 'stroke-width': 0.8 }),
-    s('text', { x: 13, y: bottom ? 17 : 24, 'font-size': bottom ? 13 : 17, 'text-anchor': 'middle', fill: color, 'font-weight': 700, 'font-family': 'system-ui, sans-serif' }, top),
-    bottom ? s('text', { x: 13, y: 31, 'font-size': 10, 'text-anchor': 'middle', fill: color, 'font-family': 'system-ui, sans-serif' }, bottom) : null);
-}
-
-function mahjong(mark) {
-  return () => [
-    bg('#173f37'),
-    s('ellipse', { cx: 80, cy: 86, rx: 70, ry: 10, fill: '#0f2d27' }),
-    tile(30, 32, '五', '万', '#c0392b'),
-    tile(67, 26, mark, '', '#1d6b4f'),
-    tile(104, 32, '七', '筒', '#1f63d6'),
-  ];
-}
-
-function tank(x, y, color, rot) {
-  return s('g', { transform: `translate(${x} ${y}) rotate(${rot})` },
-    s('rect', { x: -9, y: -9, width: 4, height: 18, fill: '#111' }),
-    s('rect', { x: 5, y: -9, width: 4, height: 18, fill: '#111' }),
-    s('rect', { x: -6, y: -8, width: 12, height: 16, rx: 2, fill: color }),
-    s('circle', { cx: 0, cy: 0, r: 4, fill: '#00000040' }),
-    s('rect', { x: -1.3, y: -15, width: 2.6, height: 10, fill: color }));
-}
-
 const EMBLEMS = {
-  go: () => [bg(WOOD), ...grid(40, 10, 80, 9), stone(60, 30, 'b'), stone(70, 40, 'w'), stone(80, 30, 'b'), stone(90, 50, 'w'), stone(70, 60, 'b'), stone(100, 40, 'b'), stone(60, 50, 'w')],
-  gomoku: () => [bg(WOOD), ...grid(40, 10, 80, 9), ...[0, 1, 2, 3, 4].map((i) => stone(50 + i * 10, 20 + i * 10, 'b')), stone(60, 20, 'w'), stone(70, 30, 'w'), stone(90, 30, 'w'), stone(100, 70, 'w')],
-  'mj-riichi': mahjong('立'),
-  'mj-sichuan': mahjong('川'),
-  'mj-guangdong': mahjong('粤'),
-  'mj-tuidaohu': mahjong('推'),
-  'mj-hunan': mahjong('湘'),
-  'mj-changsha': mahjong('长'),
-  tanks: () => {
-    const out = [bg('#1b2f2a')];
-    for (let x = 0; x < 160; x += 10) out.push(s('line', { x1: x, y1: 0, x2: x, y2: 100, stroke: '#ffffff10' }));
-    for (let y = 0; y < 100; y += 10) out.push(s('line', { x1: 0, y1: y, x2: 160, y2: y, stroke: '#ffffff10' }));
-    for (const [x, y] of [[60, 30], [70, 30], [60, 40], [90, 60], [100, 60], [100, 50], [30, 70], [120, 20]]) {
-      out.push(s('rect', { x: x + 0.5, y: y + 0.5, width: 9, height: 9, fill: '#b5523b', stroke: '#7a3324', 'stroke-width': 0.8 }));
-    }
-    out.push(tank(35, 35, '#ffb627', 90), tank(125, 70, '#5cc8ff', 270), tank(80, 82, '#ff6b5a', 0));
-    out.push(s('circle', { cx: 60, cy: 35, r: 2, fill: '#fff3b0' }));
-    return out;
-  },
-  xiangqi: () => {
-    const out = [bg(WOOD), ...grid(30, 10, 80, 5)];
-    out.push(s('rect', { x: 30, y: 46, width: 100, height: 8, fill: WOOD }));
-    out.push(s('text', { x: 80, y: 53, 'font-size': 7, 'text-anchor': 'middle', fill: INK, 'font-family': 'serif' }, '楚 河      汉 界'));
-    const piece = (x, y, t, c) => s('g', null, s('circle', { cx: x, cy: y, r: 9, fill: '#fbf1d8', stroke: c, 'stroke-width': 1.6 }), s('text', { x, y: y + 4, 'font-size': 11, 'text-anchor': 'middle', fill: c, 'font-weight': 700, 'font-family': 'serif' }, t));
-    out.push(piece(70, 30, '将', '#1a1a1a'), piece(110, 30, '车', '#1a1a1a'), piece(50, 70, '炮', '#c0392b'), piece(90, 78, '帅', '#c0392b'));
-    return out;
-  },
-  chess: () => {
-    const out = [bg('#1d4a42')];
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) {
-      out.push(s('rect', { x: 32 + c * 16, y: 18 + r * 16, width: 16, height: 16, fill: (r + c) % 2 ? '#b07a45' : '#f0d9b5' }));
-    }
-    out.push(s('text', { x: 64, y: 62, 'font-size': 30, fill: '#16110c', 'text-anchor': 'middle' }, '♞'));
-    out.push(s('text', { x: 100, y: 46, 'font-size': 30, fill: '#fffaf0', stroke: '#16110c', 'stroke-width': 0.6, 'text-anchor': 'middle' }, '♛'));
-    return out;
-  },
-  holdem: () => [
-    bg('#173f37'),
-    s('ellipse', { cx: 80, cy: 56, rx: 72, ry: 38, fill: '#5a3418' }),
-    s('ellipse', { cx: 80, cy: 56, rx: 66, ry: 33, fill: FELT }),
-    card(66, 52, 'A', '♠', '#16110c', -10),
-    card(92, 52, 'K', '♥', '#d22d2d', 10),
-    s('circle', { cx: 120, cy: 70, r: 6, fill: '#ffb627', stroke: '#fffaf0', 'stroke-width': 1.5, 'stroke-dasharray': '2 2' }),
-    s('circle', { cx: 40, cy: 70, r: 6, fill: '#ff6b5a', stroke: '#fffaf0', 'stroke-width': 1.5, 'stroke-dasharray': '2 2' }),
+  go: (gid) => [
+    ...backdrop(gid, '#f6e7cf', '#e9d3b0'),
+    ...miniBoard(100, 40, 120, 7),
+    goStone(120, 60, 'b'),
+    goStone(140, 80, 'w'),
+    goStone(160, 60, 'b'),
+    goStone(180, 100, 'w'),
+    goStone(160, 120, 'b'),
+    goStone(200, 80, 'b'),
+    goStone(120, 100, 'w'),
   ],
-  blackjack: () => [
-    bg('#173f37'),
-    s('path', { d: 'M8 10 H152 V60 A72 40 0 0 1 8 60 Z', fill: FELT }),
-    card(62, 54, 'A', '♠', '#16110c', -8),
-    card(88, 54, 'K', '♦', '#1f63d6', 8),
-    s('text', { x: 130, y: 34, 'font-size': 16, 'font-weight': 700, fill: '#ffb627', 'text-anchor': 'middle', 'font-family': 'system-ui, sans-serif' }, '21'),
+
+  gomoku: (gid) => [
+    ...backdrop(gid, '#f3e5cf', '#e4cfa8'),
+    ...miniBoard(100, 40, 120, 7),
+    s('line', { x1: 118, y1: 58, x2: 202, y2: 142, stroke: '#0a84ff', 'stroke-width': 3.5, 'stroke-linecap': 'round', opacity: 0.4 }),
+    ...[0, 1, 2, 3, 4].map((i) => goStone(120 + i * 20, 60 + i * 20, 'b', 9.5)),
+    goStone(140, 60, 'w', 9.5),
+    goStone(180, 80, 'w', 9.5),
+    goStone(140, 120, 'w', 9.5),
   ],
-  'chinese-poker': () => {
-    const out = [bg('#173f37')];
-    [[3, 16], [5, 41], [5, 66]].forEach(([n, y]) => {
-      const x0 = 80 - (n * 13) / 2;
-      for (let i = 0; i < n; i++) out.push(miniCard(x0 + i * 13, y));
+
+  xiangqi: (gid) => {
+    const disc = (x, y, ch, color) => s('g', null,
+      s('circle', { cx: x + 1, cy: y + 4, r: 24, fill: 'rgba(0,0,0,0.16)' }),
+      s('circle', { cx: x, cy: y, r: 24, fill: '#fcf5e6', stroke: color, 'stroke-width': 2.5 }),
+      s('circle', { cx: x, cy: y, r: 19, fill: 'none', stroke: color, 'stroke-width': 1, opacity: 0.45 }),
+      s('text', {
+        x, y: y + 9, 'font-size': 24, 'font-weight': 700,
+        'text-anchor': 'middle', fill: color,
+        'font-family': '"KaiTi", "STKaiti", "Songti SC", serif',
+      }, ch));
+    return [
+      ...backdrop(gid, '#f5e4ca', '#e3c89e'),
+      s('rect', { x: 64, y: 30, width: 192, height: 140, rx: 14, fill: '#e8c488', stroke: 'rgba(74,44,16,0.22)', 'stroke-width': 1 }),
+      s('line', { x1: 82, y1: 100, x2: 238, y2: 100, stroke: 'rgba(74,44,16,0.28)', 'stroke-width': 1, 'stroke-dasharray': '4 4' }),
+      disc(122, 102, '帥', '#c42b2b'),
+      disc(198, 98, '將', '#1c1c1e'),
+    ];
+  },
+
+  chess: (gid) => {
+    const out = [
+      ...backdrop(gid, '#eceef2', '#d7dce5'),
+      s('rect', { x: 88, y: 34, width: 144, height: 132, rx: 14, fill: 'rgba(0,0,0,0.12)', transform: 'translate(0 5)' }),
+      s('clipPath', { id: `${gid}-clip` }, s('rect', { x: 88, y: 34, width: 144, height: 132, rx: 14 })),
+    ];
+    const sqs = [];
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 4; c++) {
+        sqs.push(s('rect', { x: 88 + c * 36, y: 34 + r * 33, width: 36, height: 33, fill: (r + c) % 2 ? '#b88f69' : '#f2dfc2' }));
+      }
+    }
+    out.push(s('g', { 'clip-path': `url(#${gid}-clip)` }, ...sqs));
+    out.push(s('text', { x: 134, y: 122, 'font-size': 56, fill: '#1c1c1e', 'text-anchor': 'middle' }, '♞'));
+    out.push(s('text', { x: 186, y: 98, 'font-size': 56, fill: '#ffffff', stroke: '#1c1c1e', 'stroke-width': 1.2, 'text-anchor': 'middle' }, '♛'));
+    return out;
+  },
+
+  'mahjong-hub': makeMahjong('發', '#17754d', '#d9efe6', '#c1e3d6', '#216e55'),
+  'mj-riichi': makeMahjong('立', '#c42b2b', '#dcefe7', '#c5e3d7', '#1f5f82'),
+  'mj-sichuan': makeMahjong('川', '#c42b2b', '#e5f0e2', '#cfe2cc', '#2a7357'),
+  'mj-guangdong': makeMahjong('粤', '#0a64c8', '#d9eeee', '#c1e1e2', '#1d6673'),
+  'mj-tuidaohu': makeMahjong('和', '#17754d', '#e4efe8', '#cde0d4', '#2e755c'),
+  'mj-hunan': makeMahjong('中', '#c42b2b', '#f2e6e4', '#e5d1ce', '#266b52'),
+  'mj-changsha': makeMahjong('長', '#b26a00', '#efeae0', '#dfd5c3', '#23664c'),
+
+  holdem: (gid) => [
+    ...backdrop(gid, '#d8e8f8', '#c6dbf5'),
+    playCard(136, 102, 'A', '♠', '#1c1c1e', -11),
+    playCard(184, 102, 'K', '♥', '#d92d20', 11),
+  ],
+
+  blackjack: (gid) => [
+    ...backdrop(gid, '#d9ece5', '#c2dfd4'),
+    playCard(134, 104, 'A', '♠', '#1c1c1e', -9),
+    playCard(180, 102, 'J', '♦', '#0a64c8', 9),
+    s('rect', { x: 204, y: 42, width: 44, height: 28, rx: 14, fill: '#1c1c1e' }),
+    s('text', { x: 226, y: 61, 'font-size': 15, 'font-weight': 700, fill: '#ffffff', 'text-anchor': 'middle', 'font-family': '-apple-system, sans-serif' }, '21'),
+  ],
+
+  'chinese-poker': (gid) => {
+    const mini = (x, y, fill = '#ffffff', accent = '#d92d20') => s('g', null,
+      s('rect', { x, y: y + 2, width: 22, height: 30, rx: 4, fill: 'rgba(0,0,0,0.12)' }),
+      s('rect', { x, y, width: 22, height: 30, rx: 4, fill, stroke: 'rgba(0,0,0,0.08)', 'stroke-width': 1 }),
+      s('circle', { cx: x + 11, cy: y + 15, r: 3.5, fill: accent, opacity: 0.75 }));
+    const out = [...backdrop(gid, '#f3e5e2', '#e6d0cb')];
+    [[3, 44, '#1c1c1e'], [5, 84, '#d92d20'], [5, 124, '#0a64c8']].forEach(([n, y, col]) => {
+      const x0 = 160 - (n * 27 - 5) / 2;
+      for (let i = 0; i < n; i++) out.push(mini(x0 + i * 27, y, '#ffffff', col));
     });
-    out.push(s('text', { x: 140, y: 26, 'font-size': 9, fill: '#b8c7bb', 'font-family': 'system-ui, sans-serif' }, '头墩'));
-    out.push(s('text', { x: 140, y: 52, 'font-size': 9, fill: '#b8c7bb', 'font-family': 'system-ui, sans-serif' }, '中墩'));
-    out.push(s('text', { x: 140, y: 78, 'font-size': 9, fill: '#b8c7bb', 'font-family': 'system-ui, sans-serif' }, '尾墩'));
     return out;
   },
-  tetris: () => {
-    const out = [bg('#1b2f2a'), s('rect', { x: 55, y: 6, width: 50, height: 90, fill: '#10231f', stroke: '#3f7d71' })];
-    const cell = (c, r, color) => s('rect', { x: 55 + c * 10 + 0.5, y: 6 + r * 10 + 0.5, width: 9, height: 9, rx: 1.5, fill: color });
-    [[0, 8, '#5cc8ff'], [1, 8, '#5cc8ff'], [2, 8, '#5cc8ff'], [3, 8, '#5cc8ff'], [4, 8, '#ffb627'], [4, 7, '#ffb627'], [3, 7, '#ffb627'], [0, 7, '#b9a3ff'], [1, 7, '#b9a3ff'], [0, 6, '#b9a3ff'], [2, 2, '#ff6b5a'], [3, 2, '#ff6b5a'], [3, 3, '#ff6b5a'], [4, 3, '#ff6b5a']]
-      .forEach(([c, r, color]) => out.push(cell(c, r, color)));
-    return out;
+
+  tanks: (gid) => {
+    const tank = (x, y, color, rot) => s('g', { transform: `translate(${x} ${y}) rotate(${rot})` },
+      s('rect', { x: -16, y: -15, width: 32, height: 34, rx: 7, fill: 'rgba(0,0,0,0.14)', transform: 'translate(2 4)' }),
+      s('rect', { x: -16, y: -15, width: 6, height: 30, rx: 2.5, fill: '#2c2c2e' }),
+      s('rect', { x: 10, y: -15, width: 6, height: 30, rx: 2.5, fill: '#2c2c2e' }),
+      s('rect', { x: -11, y: -13, width: 22, height: 26, rx: 5, fill: color }),
+      s('circle', { cx: 0, cy: 0, r: 6.5, fill: 'rgba(255,255,255,0.28)' }),
+      s('rect', { x: -2.4, y: -24, width: 4.8, height: 17, rx: 2, fill: color }));
+    return [
+      ...backdrop(gid, '#dde9ec', '#c8dbe2'),
+      s('rect', { x: 136, y: 76, width: 48, height: 48, rx: 10, fill: '#3a3a3c', opacity: 0.16 }),
+      s('rect', { x: 142, y: 82, width: 36, height: 36, rx: 8, fill: '#c86044', opacity: 0.9 }),
+      tank(94, 80, '#0a84ff', 110),
+      tank(226, 126, '#ff6b4a', 290),
+      s('circle', { cx: 146, cy: 62, r: 4, fill: '#0a84ff' }),
+      s('line', { x1: 122, y1: 71, x2: 141, y2: 64, stroke: '#0a84ff', 'stroke-width': 2.5, 'stroke-linecap': 'round', opacity: 0.5 }),
+    ];
   },
-  default: () => [bg('#173f37'), s('circle', { cx: 80, cy: 50, r: 22, fill: '#ffb627' })],
+
+  tetris: (gid) => {
+    const blk = (x, y, fill) => s('g', null,
+      s('rect', { x: x + 1, y: y + 3, width: 26, height: 26, rx: 6, fill: 'rgba(0,0,0,0.14)' }),
+      s('rect', { x, y, width: 26, height: 26, rx: 6, fill }),
+      s('rect', { x: x + 3, y: y + 3, width: 20, height: 5, rx: 2.5, fill: 'rgba(255,255,255,0.32)' }));
+    return [
+      ...backdrop(gid, '#e5e7f5', '#d2d8ef'),
+      // Blue J-piece
+      blk(98, 96, '#0a84ff'), blk(98, 125, '#0a84ff'), blk(127, 125, '#0a84ff'), blk(156, 125, '#0a84ff'),
+      // Orange L-piece
+      blk(156, 52, '#ff9f0a'), blk(185, 52, '#ff9f0a'), blk(214, 52, '#ff9f0a'), blk(214, 81, '#ff9f0a'),
+      // Green square accent
+      blk(185, 125, '#30d158'), blk(214, 125, '#30d158'),
+    ];
+  },
+
+  default: (gid) => [
+    ...backdrop(gid, '#e5e5ea', '#d1d1d6'),
+    s('circle', { cx: 160, cy: 100, r: 34, fill: '#0a84ff' }),
+  ],
 };
 
 export function emblem(id) {
   const draw = EMBLEMS[id] || EMBLEMS.default;
-  return s('svg', { class: 'emblem', viewBox: '0 0 160 100', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', focusable: 'false' }, ...draw());
+  const gid = `emb-${id}-${++uid}`;
+  return s('svg', {
+    class: 'emblem',
+    viewBox: '0 0 320 200',
+    preserveAspectRatio: 'xMidYMid slice',
+    'aria-hidden': 'true',
+    focusable: 'false',
+  }, ...draw(gid));
 }

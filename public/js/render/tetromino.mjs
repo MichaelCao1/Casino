@@ -3,14 +3,14 @@ import { h, setChildren, fmtNum } from '../dom.mjs';
 import { genericDock } from './dock.mjs';
 
 export const PIECE_COLORS = {
-  I: '#2fd6e8',
-  O: '#f2c94c',
-  T: '#b46cff',
-  S: '#47d16c',
-  Z: '#f25757',
-  J: '#4d82f7',
-  L: '#f79838',
-  G: '#6f7c87',
+  I: '#5ac8fa',
+  O: '#ffd60a',
+  T: '#ff6482',
+  S: '#30d158',
+  Z: '#ff453a',
+  J: '#0a84ff',
+  L: '#ff9f0a',
+  G: '#636366',
 };
 
 export const TETRO_SHAPES = {
@@ -81,21 +81,21 @@ export function drawTetrisBoard(canvas, data, opts = {}) {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
 
   // 背景与垃圾条槽
-  g.fillStyle = '#0e141b';
+  g.fillStyle = '#111113';
   g.fillRect(0, 0, w, hgt);
   if (garW > 0) {
-    g.fillStyle = '#1b222c';
+    g.fillStyle = '#1c1c1e';
     g.fillRect(0, 0, garW - 1, hgt);
     const pending = Math.min(rows, data.pendingGarbage || 0);
     if (pending > 0) {
       const gh = pending * cell;
-      g.fillStyle = '#f25757';
+      g.fillStyle = '#ff453a';
       g.fillRect(1, hgt - gh, garW - 3, gh);
     }
   }
 
   // 网格线
-  g.strokeStyle = 'rgba(255,255,255,0.05)';
+  g.strokeStyle = 'rgba(255,255,255,0.045)';
   g.lineWidth = 1;
   g.beginPath();
   for (let c = 0; c <= cols; c++) { g.moveTo(garW + c * cell + 0.5, 0); g.lineTo(garW + c * cell + 0.5, hgt); }
@@ -201,9 +201,9 @@ function render(el, ctx) {
           st.statsBox)));
     el.replaceChildren(layout);
   }
-  drawTetrisBoard(st.tetCanvas, m, { cell: 24 });
+  drawTetrisBoard(st.tetCanvas, m, { cell: 20 });
   setChildren(st.nextBox, ...m.next.slice(0, 5).map((type) => {
-    const c = h('canvas', { width: 76, height: 42, class: 'tet-mini-canvas' });
+    const c = h('canvas', { width: 76, height: 38, class: 'tet-mini-canvas' });
     drawMiniPiece(c, type);
     return c;
   }));
@@ -227,7 +227,7 @@ function dock(el, ctx) {
 }
 
 function onKey(e, ctx) {
-  if (!ctx || ctx.busy || !Array.isArray(ctx.legal) || !ctx.legal.length) return false;
+  if (!ctx || !Array.isArray(ctx.legal)) return false;
   const ids = new Set(ctx.legal.map((a) => String(a.id)));
   const map = {
     ArrowLeft: 'left', a: 'left', A: 'left',
@@ -240,8 +240,8 @@ function onKey(e, ctx) {
     P: ids.has('resume') ? 'resume' : 'pause',
   };
   const act = map[e.key];
-  if (act && ids.has(act)) {
-    ctx.act(act);
+  if (act) {
+    if (!ctx.busy && ids.has(act)) ctx.act(act);
     return true;
   }
   return false;
