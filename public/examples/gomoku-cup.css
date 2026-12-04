@@ -1,0 +1,18 @@
+#cup { max-width: 71rem; }
+.cup-grid { display: grid; gap: clamp(1rem, 3vw, 2rem); align-items: start; }
+.cup-grid[hidden] { display: none; }
+.cup-board, .cup-table { min-width: 0; padding: clamp(.75rem, 2vw, 1.4rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.cup-tools, .cup-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.cup-tools { justify-content: space-between; margin-bottom: 1rem; }
+.cup-tools label { display: grid; gap: .3rem; }
+#score { color: var(--accent); font-weight: 700; }
+#board .goban { width: min(100%, 62vh); }
+.cup-controls { justify-content: center; margin: .8rem 0 .5rem; }
+.cup-slider { display: grid; text-align: center; font-variant-numeric: tabular-nums; }
+.cup-table .section-h:not(:first-child) { margin-top: 1.4rem; }
+.cup-table ol { padding-inline-start: 1.5rem; line-height: 2; }
+.cup-table details { margin-top: 1.4rem; overflow-wrap: anywhere; }
+@media (min-width: 50rem) {
+  .cup-grid { grid-template-columns: minmax(0, 1.6fr) minmax(17rem, 1fr); }
+  #board .goban { width: min(100%, clamp(18rem, 100svh - 29rem, 36rem)); }
+}

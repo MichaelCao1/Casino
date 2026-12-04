@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "covers": {
+    "gomoku": {
+      "status": "captured",
+      "file": "gomoku.png",
+      "width": 1088,
+      "height": 640,
+      "replayId": "82b14543-93f1-4cd8-8ead-0f5c13a7981e",
+      "sequence": 12,
+      "perspective": "public-spectator",
+      "seats": 2,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage",
+      "engineVersion": "1.0.0@bd048db06c0a1cdc6608757cbaeee95d44b682d2a34ba8a0c9b68b6a41dec776",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs gomoku"
+    },
+    "holdem": {
+      "status": "captured",
+      "file": "holdem.png",
+      "width": 1088,
+      "height": 598,
+      "replayId": "b1450815-d15a-48be-adc1-da328098a597",
+      "sequence": 6,
+      "perspective": "public-spectator",
+      "seats": 6,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage",
+      "engineVersion": "1.0.0@c0bf863f7bec91ab1f1bb231683e7a284d77a5f6b8d347bfb422315abca32fbd",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs holdem"
+    },
+    "chess": {
+      "status": "captured",
+      "file": "chess.png",
+      "width": 1042,
+      "height": 449,
+      "replayId": "60fa3399-159b-405b-92c6-3f765bcc4d20",
+      "sequence": 12,
+      "perspective": "public-spectator",
+      "seats": 2,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage .gen-board",
+      "engineVersion": "1.0.0@ff6de1aea4cee86a3afe708bc6195fdb8c999f8d299a7e894f31ddcbe8d921a8",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs chess"
+    },
+    "go": {
+      "status": "captured",
+      "file": "go.png",
+      "width": 1088,
+      "height": 640,
+      "replayId": "4edbd8c8-43c9-4e14-a548-96cef5aa1ea3",
+      "sequence": 28,
+      "perspective": "public-spectator",
+      "seats": 2,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage",
+      "engineVersion": "chinese-area-19x19-v1@5d390d3aace50f6110cf51e0d320553f7e75ec853df65fa768a0c449ef3f829b",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs go"
+    },
+    "blackjack": {
+      "status": "captured",
+      "file": "blackjack.png",
+      "width": 1088,
+      "height": 643,
+      "replayId": "02a8719c-a5e9-400c-8e7a-2596ce38a02e",
+      "sequence": 3,
+      "perspective": "public-spectator",
+      "seats": 3,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage",
+      "engineVersion": "1.0.0@0dca90e1709b3091f8792d5e24a2949c456a3b400cd56dcf3f5cf67e9172ed14",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs blackjack"
+    },
+    "chinese-poker": {
+      "status": "captured",
+      "file": "chinese-poker.png",
+      "width": 520,
+      "height": 267,
+      "replayId": "0d162a1f-3d6e-488e-9f1f-7afc9e4a3c6e",
+      "sequence": 2,
+      "perspective": "public-spectator",
+      "seats": 2,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage .cp-reveal .cp-panel:first-child",
+      "engineVersion": "chinese-poker.arena-house.v1@2991a0100d97c37fbc615771f21b9741a28f546f4d6a360273826ca50cf88d27",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs chinese-poker"
+    },
+    "mj-riichi": {
+      "status": "captured",
+      "file": "mj-riichi.png",
+      "width": 708,
+      "height": 443,
+      "replayId": "09489e32-384f-41b4-ac23-aa2a423e789f",
+      "sequence": 20,
+      "perspective": "public-spectator",
+      "seats": 4,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage",
+      "clip": {
+        "x": 206,
+        "y": 163,
+        "width": 708,
+        "height": 443
+      },
+      "engineVersion": "1.0.0@079089cf63da1d47d298f63f8376a410370cd9591a96f5b704c64dbcec44e217",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs mj-riichi"
+    },
+    "mj-sichuan": {
+      "status": "captured",
+      "file": "mj-sichuan.png",
+      "width": 708,
+      "height": 443,
+      "replayId": "d9b78e79-b5a3-4867-8f6a-b2acda51f0ee",
+      "sequence": 20,
+      "perspective": "public-spectator",
+      "seats": 4,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage",
+      "clip": {
+        "x": 206,
+        "y": 163,
+        "width": 708,
+        "height": 443
+      },
+      "engineVersion": "1.0.0@037a2028f8d15e2e4de4d8948d9d138dd1df06a5d437c99a3c9fc3aee790e83d",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs mj-sichuan"
+    },
+    "mj-guangdong": {
+      "status": "captured",
+      "file": "mj-guangdong.png",
+      "width": 708,
+      "height": 443,
+      "replayId": "addc166f-236b-49d3-b870-4cc7ab1860f1",
+      "sequence": 20,
+      "perspective": "public-spectator",
+      "seats": 4,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage",
+      "clip": {
+        "x": 206,
+        "y": 163,
+        "width": 708,
+        "height": 443
+      },
+      "engineVersion": "1.0.0@cf8928057661e9dde7a52555ba139318ef15d5ede33d88308c92a0cf3c6dad75",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs mj-guangdong"
+    },
+    "tetris": {
+      "status": "captured",
+      "file": "tetris.png",
+      "width": 1042,
+      "height": 593,
+      "replayId": "9945e972-0d12-47d6-abac-8e844d307084",
+      "sequence": 8,
+      "perspective": "public-spectator",
+      "seats": 1,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage .gen-board",
+      "engineVersion": "tetris-srs-7bag-v1@9c3637f5f2d3e23e5884e41e14802601c674ffdb84c5d5df0135b8d81e036104",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs tetris"
+    },
+    "mj-tuidaohu": {
+      "status": "captured",
+      "file": "mj-tuidaohu.png",
+      "width": 708,
+      "height": 443,
+      "replayId": "1df29d3e-5a58-494a-b37f-6c791b27b9dd",
+      "sequence": 20,
+      "perspective": "public-spectator",
+      "seats": 4,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage",
+      "clip": {
+        "x": 206,
+        "y": 163,
+        "width": 708,
+        "height": 443
+      },
+      "engineVersion": "1.0.0@ba1dd2089c0c14fed69c507154cf9b2556d1078429ac1d163cba24be3ae36eae",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs mj-tuidaohu"
+    },
+    "mj-changsha": {
+      "status": "captured",
+      "file": "mj-changsha.png",
+      "width": 708,
+      "height": 443,
+      "replayId": "6176b245-60ed-43d1-81ae-06848dfaac9d",
+      "sequence": 20,
+      "perspective": "public-spectator",
+      "seats": 4,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage",
+      "clip": {
+        "x": 206,
+        "y": 163,
+        "width": 708,
+        "height": 443
+      },
+      "engineVersion": "1.0.0@8fb09a50c41af5725ec44b353c1cab0332fe01b87e04fa13621d79a145f9073a",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs mj-changsha"
+    },
+    "mj-hunan": {
+      "status": "captured",
+      "file": "mj-hunan.png",
+      "width": 708,
+      "height": 443,
+      "replayId": "0b37f0a0-e557-49aa-bf8f-c8f5a584811f",
+      "sequence": 20,
+      "perspective": "public-spectator",
+      "seats": 4,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage",
+      "clip": {
+        "x": 206,
+        "y": 163,
+        "width": 708,
+        "height": 443
+      },
+      "engineVersion": "1.0.0@6fc3d6a03dacb661e32d480d5244e453536fd99e46d46d3f19884ffc5989f281",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs mj-hunan"
+    },
+    "tanks": {
+      "status": "captured",
+      "file": "tanks.png",
+      "width": 1088,
+      "height": 513,
+      "replayId": "b92fb6fe-f992-4562-b579-162a5a6d67ec",
+      "sequence": 42,
+      "perspective": "public-spectator",
+      "seats": 6,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage",
+      "engineVersion": "1.0.0@edc5437e1eb85b1743d6a2469822900d1d5a995bd68749e11283bcdae6511d8a",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs tanks"
+    },
+    "xiangqi": {
+      "status": "captured",
+      "file": "xiangqi.png",
+      "width": 1042,
+      "height": 521,
+      "replayId": "d191b102-cf45-4354-aabe-b236fd1067d4",
+      "sequence": 10,
+      "perspective": "public-spectator",
+      "seats": 2,
+      "viewport": {
+        "width": 1120,
+        "height": 780
+      },
+      "selector": ".stage .gen-board",
+      "engineVersion": "cxq-2020-v1@3a5feed77be116c17d68d48c67f6aff75c1d042ed04a893bcb30595b1bfb13a2",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      },
+      "command": "node scripts/browser/covers.mjs xiangqi"
+    }
+  }
+}

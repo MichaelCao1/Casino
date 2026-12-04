@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "game": "tanks",
+  "engineVersion": "1.0.0",
+  "rendererObserveFixture": {
+    "description": "4 席堡垒街区第 0 刻同步结算后（0号开火、1号前进、2号左转、3号待机）的 0 号席 observe 样本，供前端渲染器直接联调。",
+    "setup": {
+      "seats": 4,
+      "options": {
+        "map": "bastion",
+        "spawns": [
+          { "x": 1, "y": 1, "dir": "E" },
+          { "x": 11, "y": 1, "dir": "S" },
+          { "x": 11, "y": 11, "dir": "W" },
+          { "x": 1, "y": 11, "dir": "N" }
+        ]
+      },
+      "tick0Actions": {
+        "0": "fire",
+        "1": "move_forward",
+        "2": "turn_left",
+        "3": "wait"
+      }
+    },
+    "expectedViewSeat0": {
+      "kind": "tanks",
+      "schemaVersion": 1,
+      "seat": 0,
+      "isSpectator": false,
+      "phase": "collecting",
+      "tick": 1,
+      "maxTicks": 80,
+      "ticksRemaining": 79,
+      "mapId": "bastion",
+      "board": {
+        "width": 13,
+        "height": 13,
+        "tiles": [
+          ["steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel"],
+          ["steel", "empty", "empty", "empty", "empty", "empty", "brick", "empty", "empty", "empty", "empty", "empty", "steel"],
+          ["steel", "empty", "steel", "brick", "empty", "empty", "empty", "empty", "empty", "brick", "steel", "empty", "steel"],
+          ["steel", "empty", "brick", "empty", "empty", "empty", "empty", "empty", "empty", "empty", "brick", "empty", "steel"],
+          ["steel", "empty", "empty", "empty", "brick", "empty", "steel", "empty", "brick", "empty", "empty", "empty", "steel"],
+          ["steel", "empty", "empty", "empty", "empty", "empty", "empty", "empty", "empty", "empty", "empty", "empty", "steel"],
+          ["steel", "brick", "empty", "empty", "steel", "empty", "brick", "empty", "steel", "empty", "empty", "brick", "steel"],
+          ["steel", "empty", "empty", "empty", "empty", "empty", "empty", "empty", "empty", "empty", "empty", "empty", "steel"],
+          ["steel", "empty", "empty", "empty", "brick", "empty", "steel", "empty", "brick", "empty", "empty", "empty", "steel"],
+          ["steel", "empty", "brick", "empty", "empty", "empty", "empty", "empty", "empty", "empty", "brick", "empty", "steel"],
+          ["steel", "empty", "steel", "brick", "empty", "empty", "empty", "empty", "empty", "brick", "steel", "empty", "steel"],
+          ["steel", "empty", "empty", "empty", "empty", "empty", "brick", "empty", "empty", "empty", "empty", "empty", "steel"],
+          ["steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel", "steel"]
+        ],
+        "legend": {
+          "empty": "空地",
+          "steel": "钢墙",
+          "brick": "砖墙"
+        }
+      },
+      "tanks": [
+        {
+          "seat": 0,
+          "label": "1号坦克",
+          "color": "#38bdf8",
+          "x": 1,
+          "y": 1,
+          "dir": "E",
+          "dx": 1,
+          "dy": 0,
+          "hp": 3,
+          "maxHp": 3,
+          "alive": true,
+          "cooldown": 2,
+          "fireCooldown": 2,
+          "canFire": false,
+          "kills": 0,
+          "hits": 0,
+          "survivedTicks": 1,
+          "eliminatedTick": null,
+          "isSelf": true,
+          "submitted": false
+        },
+        {
+          "seat": 1,
+          "label": "2号坦克",
+          "color": "#f59e0b",
+          "x": 11,
+          "y": 2,
+          "dir": "S",
+          "dx": 0,
+          "dy": 1,
+          "hp": 3,
+          "maxHp": 3,
+          "alive": true,
+          "cooldown": 0,
+          "fireCooldown": 2,
+          "canFire": true,
+          "kills": 0,
+          "hits": 0,
+          "survivedTicks": 1,
+          "eliminatedTick": null,
+          "isSelf": false,
+          "submitted": false
+        },
+        {
+          "seat": 2,
+          "label": "3号坦克",
+          "color": "#10b981",
+          "x": 11,
+          "y": 11,
+          "dir": "S",
+          "dx": 0,
+          "dy": 1,
+          "hp": 3,
+          "maxHp": 3,
+          "alive": true,
+          "cooldown": 0,
+          "fireCooldown": 2,
+          "canFire": true,
+          "kills": 0,
+          "hits": 0,
+          "survivedTicks": 1,
+          "eliminatedTick": null,
+          "isSelf": false,
+          "submitted": false
+        },
+        {
+          "seat": 3,
+          "label": "4号坦克",
+          "color": "#f43f5e",
+          "x": 1,
+          "y": 11,
+          "dir": "N",
+          "dx": 0,
+          "dy": -1,
+          "hp": 3,
+          "maxHp": 3,
+          "alive": true,
+          "cooldown": 0,
+          "fireCooldown": 2,
+          "canFire": true,
+          "kills": 0,
+          "hits": 0,
+          "survivedTicks": 1,
+          "eliminatedTick": null,
+          "isSelf": false,
+          "submitted": false
+        }
+      ],
+      "projectiles": [
+        {
+          "id": "p-1",
+          "owner": 0,
+          "x": 3,
+          "y": 1,
+          "prevX": 1,
+          "prevY": 1,
+          "dir": "E",
+          "dx": 1,
+          "dy": 0,
+          "speed": 2,
+          "spawnTick": 0
+        }
+      ],
+      "self": {
+        "seat": 0,
+        "alive": true,
+        "awaitingInput": true,
+        "submitted": false,
+        "pendingAction": null,
+        "x": 1,
+        "y": 1,
+        "dir": "E",
+        "hp": 3,
+        "maxHp": 3,
+        "cooldown": 2,
+        "canFire": false,
+        "sensors": {
+          "frontBlocked": false,
+          "frontTile": "empty",
+          "frontTank": false,
+          "backBlocked": true,
+          "backTile": "steel",
+          "leftBlocked": true,
+          "leftTile": "steel",
+          "rightBlocked": false,
+          "rightTile": "empty",
+          "enemyInFrontSight": false,
+          "enemyInFrontDistance": null,
+          "enemyInFrontSeat": null,
+          "enemyInSightDirs": [],
+          "enemyToLeft": false,
+          "enemyToRight": false,
+          "enemyBehind": false,
+          "nearestEnemyDistance": 10,
+          "nearestEnemySeat": 3,
+          "nearestEnemyDir": "S",
+          "nearestEnemyRelativeDirs": ["right"],
+          "incomingThreat": false,
+          "incomingThreatDirs": [],
+          "safeMoveForward": true,
+          "safeMoveBackward": false,
+          "brickInFront": false,
+          "steelInFront": false
+        }
+      },
+      "table": {
+        "seats": 4,
+        "aliveCount": 4,
+        "pendingSeats": [0, 1, 2, 3],
+        "submittedCount": 0,
+        "projectileSpeed": 2,
+        "fireCooldown": 2,
+        "scores": [61, 61, 61, 61]
+      },
+      "lastTick": {
+        "tick": 0,
+        "actions": {
+          "0": "fire",
+          "1": "move_forward",
+          "2": "turn_left",
+          "3": "wait"
+        },
+        "events": [
+          {
+            "type": "turn",
+            "seat": 2,
+            "fromDir": "W",
+            "toDir": "S",
+            "action": "turn_left"
+          },
+          {
+            "type": "move",
+            "seat": 1,
+            "from": { "x": 11, "y": 1 },
+            "to": { "x": 11, "y": 2 },
+            "action": "move_forward"
+          },
+          {
+            "type": "fire",
+            "seat": 0,
+            "projectileId": "p-1",
+            "x": 1,
+            "y": 1,
+            "dir": "E"
+          }
+        ]
+      },
+      "outcome": null,
+      "message": "第 1 刻：轮到 1号坦克提交指令"
+    }
+  },
+  "contrastingPatrolScripts": {
+    "clockwiseText": "priority 100: when enemyInSight == 1 and canFire == 1 => fire\npriority 80: when frontBlocked == 1 => turn_right\npriority 10: always => move_forward",
+    "counterClockwiseText": "priority 100: when enemyInSight == 1 and canFire == 1 => fire\npriority 80: when frontBlocked == 1 => turn_left\npriority 10: always => move_forward",
+    "expectedEndAfter8Ticks": {
+      "clockwise": { "x": 5, "y": 4, "dir": "S" },
+      "counterClockwise": { "x": 3, "y": 1, "dir": "W" }
+    }
+  },
+  "deterministicReplaySeeds": {
+    "fourSeatMixed": {
+      "seats": 4,
+      "seed": 202601,
+      "map": "bastion",
+      "maxTicks": 60,
+      "profiles": ["patrol_clockwise", "patrol_counterclockwise", "hunter", "sentinel"]
+    },
+    "sixSeatMixed": {
+      "seats": 6,
+      "seed": 202606,
+      "map": "bastion",
+      "maxTicks": 60,
+      "profiles": ["easy", "normal", "hard", "patrol_clockwise", "patrol_counterclockwise", "sentinel"]
+    }
+  }
+}

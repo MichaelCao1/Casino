@@ -1,0 +1,1301 @@
+{
+  "protocol": "offline-reference-v1",
+  "game": "chess",
+  "policy": {
+    "kind": "frozen-builtin",
+    "level": 10
+  },
+  "executable": "stockfish-windows-x86-64-universal.exe",
+  "executableSha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+  "budget": {
+    "nodes": 100000,
+    "threads": 1,
+    "hashMiB": 32
+  },
+  "complete": true,
+  "legs": [
+    {
+      "engine": "Stockfish 19",
+      "openingIndex": 0,
+      "opening": [],
+      "localSeat": 0,
+      "localPoints": 0,
+      "plies": 56,
+      "outcome": {
+        "winners": [
+          1
+        ],
+        "scores": [
+          0,
+          1
+        ],
+        "reason": "黑方将死获胜"
+      },
+      "moves": [
+        {
+          "seat": 0,
+          "id": "b1c3"
+        },
+        {
+          "seat": 1,
+          "id": "d7d5",
+          "depth": 16,
+          "nodes": 100001,
+          "cp": 2,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "g1f3"
+        },
+        {
+          "seat": 1,
+          "id": "d5d4",
+          "depth": 17,
+          "nodes": 100092,
+          "cp": 14,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "c3b5"
+        },
+        {
+          "seat": 1,
+          "id": "c7c5",
+          "depth": 17,
+          "nodes": 100059,
+          "cp": 40,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e2e4"
+        },
+        {
+          "seat": 1,
+          "id": "a7a6",
+          "depth": 15,
+          "nodes": 100053,
+          "cp": 46,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "b5a3"
+        },
+        {
+          "seat": 1,
+          "id": "d8c7",
+          "depth": 17,
+          "nodes": 100044,
+          "cp": 59,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "f1d3"
+        },
+        {
+          "seat": 1,
+          "id": "b8c6",
+          "depth": 16,
+          "nodes": 100099,
+          "cp": 96,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e1g1"
+        },
+        {
+          "seat": 1,
+          "id": "e7e5",
+          "depth": 17,
+          "nodes": 100077,
+          "cp": 106,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "f1e1"
+        },
+        {
+          "seat": 1,
+          "id": "g8f6",
+          "depth": 16,
+          "nodes": 100075,
+          "cp": 123,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "d1e2"
+        },
+        {
+          "seat": 1,
+          "id": "b7b5",
+          "depth": 14,
+          "nodes": 100097,
+          "cp": 161,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "c2c4"
+        },
+        {
+          "seat": 1,
+          "id": "b5b4",
+          "depth": 16,
+          "nodes": 100106,
+          "cp": 186,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "a3c2"
+        },
+        {
+          "seat": 1,
+          "id": "f8e7",
+          "depth": 16,
+          "nodes": 100118,
+          "cp": 238,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "f3h4"
+        },
+        {
+          "seat": 1,
+          "id": "g7g6",
+          "depth": 15,
+          "nodes": 100003,
+          "cp": 275,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "h4f3"
+        },
+        {
+          "seat": 1,
+          "id": "g6g5",
+          "depth": 17,
+          "nodes": 100071,
+          "cp": 326,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "f3g5"
+        },
+        {
+          "seat": 1,
+          "id": "h8g8",
+          "depth": 15,
+          "nodes": 100103,
+          "cp": 566,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "g5f3"
+        },
+        {
+          "seat": 1,
+          "id": "f6h5",
+          "depth": 19,
+          "nodes": 100043,
+          "cp": 707,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e2d1"
+        },
+        {
+          "seat": 1,
+          "id": "h5f4",
+          "depth": 17,
+          "nodes": 100042,
+          "cp": 692,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "d3e2"
+        },
+        {
+          "seat": 1,
+          "id": "d4d3",
+          "depth": 15,
+          "nodes": 100102,
+          "cp": 694,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e2d3"
+        },
+        {
+          "seat": 1,
+          "id": "f4d3",
+          "depth": 16,
+          "nodes": 100045,
+          "cp": 691,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e1f1"
+        },
+        {
+          "seat": 1,
+          "id": "c8g4",
+          "depth": 16,
+          "nodes": 100124,
+          "cp": 778,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "c2e3"
+        },
+        {
+          "seat": 1,
+          "id": "c7d7",
+          "depth": 15,
+          "nodes": 100017,
+          "cp": 761,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "a2a3"
+        },
+        {
+          "seat": 1,
+          "id": "c6d4",
+          "depth": 18,
+          "nodes": 100101,
+          "cp": 883,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e3g4"
+        },
+        {
+          "seat": 1,
+          "id": "d7g4",
+          "depth": 15,
+          "nodes": 100093,
+          "cp": 1057,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "f3h4"
+        },
+        {
+          "seat": 1,
+          "id": "g4h4",
+          "depth": 17,
+          "nodes": 100025,
+          "cp": 1220,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "a3b4"
+        },
+        {
+          "seat": 1,
+          "id": "h4h3",
+          "depth": 28,
+          "nodes": 100097,
+          "cp": null,
+          "mate": 5
+        },
+        {
+          "seat": 0,
+          "id": "g2g3"
+        },
+        {
+          "seat": 1,
+          "id": "d3f4",
+          "depth": 35,
+          "nodes": 100090,
+          "cp": null,
+          "mate": 4
+        },
+        {
+          "seat": 0,
+          "id": "d1a4"
+        },
+        {
+          "seat": 1,
+          "id": "e8f8",
+          "depth": 245,
+          "nodes": 24924,
+          "cp": null,
+          "mate": 3
+        },
+        {
+          "seat": 0,
+          "id": "a4e8"
+        },
+        {
+          "seat": 1,
+          "id": "a8e8",
+          "depth": 245,
+          "nodes": 6494,
+          "cp": null,
+          "mate": 2
+        },
+        {
+          "seat": 0,
+          "id": "b4c5"
+        },
+        {
+          "seat": 1,
+          "id": "h3g2",
+          "depth": 245,
+          "nodes": 12018,
+          "cp": null,
+          "mate": 1
+        }
+      ]
+    },
+    {
+      "engine": "Stockfish 19",
+      "openingIndex": 0,
+      "opening": [],
+      "localSeat": 1,
+      "localPoints": 0,
+      "plies": 61,
+      "outcome": {
+        "winners": [
+          0
+        ],
+        "scores": [
+          1,
+          0
+        ],
+        "reason": "白方将死获胜"
+      },
+      "moves": [
+        {
+          "seat": 0,
+          "id": "e2e4",
+          "depth": 18,
+          "nodes": 100002,
+          "cp": 39,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "g8f6"
+        },
+        {
+          "seat": 0,
+          "id": "e4e5",
+          "depth": 18,
+          "nodes": 100024,
+          "cp": 67,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "f6d5"
+        },
+        {
+          "seat": 0,
+          "id": "c2c4",
+          "depth": 18,
+          "nodes": 100123,
+          "cp": 73,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "d5b6"
+        },
+        {
+          "seat": 0,
+          "id": "d2d4",
+          "depth": 16,
+          "nodes": 100088,
+          "cp": 73,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "b8c6"
+        },
+        {
+          "seat": 0,
+          "id": "d4d5",
+          "depth": 16,
+          "nodes": 100033,
+          "cp": 229,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "c6e5"
+        },
+        {
+          "seat": 0,
+          "id": "c4c5",
+          "depth": 15,
+          "nodes": 100008,
+          "cp": 253,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "b6c4"
+        },
+        {
+          "seat": 0,
+          "id": "d1d4",
+          "depth": 18,
+          "nodes": 100074,
+          "cp": 312,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "b7b5"
+        },
+        {
+          "seat": 0,
+          "id": "c5b6",
+          "depth": 17,
+          "nodes": 100028,
+          "cp": 312,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "c7c5"
+        },
+        {
+          "seat": 0,
+          "id": "d4c3",
+          "depth": 17,
+          "nodes": 100093,
+          "cp": 290,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e7e6"
+        },
+        {
+          "seat": 0,
+          "id": "f1c4",
+          "depth": 16,
+          "nodes": 100063,
+          "cp": 336,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e5c4"
+        },
+        {
+          "seat": 0,
+          "id": "c3c4",
+          "depth": 15,
+          "nodes": 100065,
+          "cp": 319,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "a7b6"
+        },
+        {
+          "seat": 0,
+          "id": "g1e2",
+          "depth": 17,
+          "nodes": 100105,
+          "cp": 331,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "c8a6"
+        },
+        {
+          "seat": 0,
+          "id": "c4f4",
+          "depth": 16,
+          "nodes": 100055,
+          "cp": 348,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e6d5"
+        },
+        {
+          "seat": 0,
+          "id": "b1c3",
+          "depth": 15,
+          "nodes": 100018,
+          "cp": 452,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "d8e7"
+        },
+        {
+          "seat": 0,
+          "id": "e1g1",
+          "depth": 15,
+          "nodes": 100015,
+          "cp": 535,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "a6e2"
+        },
+        {
+          "seat": 0,
+          "id": "c3d5",
+          "depth": 17,
+          "nodes": 100058,
+          "cp": 685,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "g7g5"
+        },
+        {
+          "seat": 0,
+          "id": "f4f5",
+          "depth": 16,
+          "nodes": 100070,
+          "cp": 779,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e7d6"
+        },
+        {
+          "seat": 0,
+          "id": "c1g5",
+          "depth": 15,
+          "nodes": 100068,
+          "cp": 791,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "f7f6"
+        },
+        {
+          "seat": 0,
+          "id": "d5f6",
+          "depth": 19,
+          "nodes": 100093,
+          "cp": 889,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e8d8"
+        },
+        {
+          "seat": 0,
+          "id": "f6e4",
+          "depth": 15,
+          "nodes": 100044,
+          "cp": 913,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "d8c7"
+        },
+        {
+          "seat": 0,
+          "id": "g5f4",
+          "depth": 17,
+          "nodes": 100059,
+          "cp": 929,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e2f1"
+        },
+        {
+          "seat": 0,
+          "id": "e4d6",
+          "depth": 18,
+          "nodes": 100050,
+          "cp": 978,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "f8d6"
+        },
+        {
+          "seat": 0,
+          "id": "f4d6",
+          "depth": 18,
+          "nodes": 100006,
+          "cp": 974,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "c7d6"
+        },
+        {
+          "seat": 0,
+          "id": "a1d1",
+          "depth": 19,
+          "nodes": 100097,
+          "cp": 1003,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "f1d3"
+        },
+        {
+          "seat": 0,
+          "id": "d1d3",
+          "depth": 30,
+          "nodes": 100067,
+          "cp": null,
+          "mate": 7
+        },
+        {
+          "seat": 1,
+          "id": "d6c7"
+        },
+        {
+          "seat": 0,
+          "id": "f5d7",
+          "depth": 35,
+          "nodes": 100029,
+          "cp": null,
+          "mate": 6
+        },
+        {
+          "seat": 1,
+          "id": "c7b8"
+        },
+        {
+          "seat": 0,
+          "id": "d3d6",
+          "depth": 38,
+          "nodes": 100002,
+          "cp": null,
+          "mate": 5
+        },
+        {
+          "seat": 1,
+          "id": "a8a6"
+        },
+        {
+          "seat": 0,
+          "id": "d6e6",
+          "depth": 44,
+          "nodes": 100049,
+          "cp": null,
+          "mate": 4
+        },
+        {
+          "seat": 1,
+          "id": "h8g8"
+        },
+        {
+          "seat": 0,
+          "id": "e6e7",
+          "depth": 79,
+          "nodes": 100015,
+          "cp": null,
+          "mate": 3
+        },
+        {
+          "seat": 1,
+          "id": "g8g2"
+        },
+        {
+          "seat": 0,
+          "id": "g1g2",
+          "depth": 245,
+          "nodes": 5653,
+          "cp": null,
+          "mate": 2
+        },
+        {
+          "seat": 1,
+          "id": "a6a2"
+        },
+        {
+          "seat": 0,
+          "id": "d7b7",
+          "depth": 245,
+          "nodes": 10058,
+          "cp": null,
+          "mate": 1
+        }
+      ]
+    },
+    {
+      "engine": "Stockfish 19",
+      "openingIndex": 1,
+      "opening": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6"
+      ],
+      "localSeat": 0,
+      "localPoints": 0,
+      "plies": 50,
+      "outcome": {
+        "winners": [
+          1
+        ],
+        "scores": [
+          0,
+          1
+        ],
+        "reason": "黑方将死获胜"
+      },
+      "moves": [
+        {
+          "seat": 0,
+          "id": "d2d4"
+        },
+        {
+          "seat": 1,
+          "id": "e5d4",
+          "depth": 17,
+          "nodes": 100146,
+          "cp": -11,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "f3d4"
+        },
+        {
+          "seat": 1,
+          "id": "g8f6",
+          "depth": 16,
+          "nodes": 100074,
+          "cp": -8,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "d4c6"
+        },
+        {
+          "seat": 1,
+          "id": "b7c6",
+          "depth": 17,
+          "nodes": 100069,
+          "cp": -5,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "f1d3"
+        },
+        {
+          "seat": 1,
+          "id": "d7d5",
+          "depth": 17,
+          "nodes": 100109,
+          "cp": -5,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "b1d2"
+        },
+        {
+          "seat": 1,
+          "id": "f8d6",
+          "depth": 18,
+          "nodes": 100027,
+          "cp": 16,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e1g1"
+        },
+        {
+          "seat": 1,
+          "id": "e8g8",
+          "depth": 16,
+          "nodes": 100084,
+          "cp": 17,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "d1f3"
+        },
+        {
+          "seat": 1,
+          "id": "f8e8",
+          "depth": 17,
+          "nodes": 100040,
+          "cp": 123,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "f1d1"
+        },
+        {
+          "seat": 1,
+          "id": "c8g4",
+          "depth": 18,
+          "nodes": 100056,
+          "cp": 760,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "f3e3"
+        },
+        {
+          "seat": 1,
+          "id": "g4d1",
+          "depth": 15,
+          "nodes": 100097,
+          "cp": 822,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e3e1"
+        },
+        {
+          "seat": 1,
+          "id": "d1h5",
+          "depth": 15,
+          "nodes": 100019,
+          "cp": 899,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e1e3"
+        },
+        {
+          "seat": 1,
+          "id": "d6h2",
+          "depth": 15,
+          "nodes": 100041,
+          "cp": 939,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "g1h1"
+        },
+        {
+          "seat": 1,
+          "id": "h2d6",
+          "depth": 15,
+          "nodes": 100075,
+          "cp": 945,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "h1g1"
+        },
+        {
+          "seat": 1,
+          "id": "h5g6",
+          "depth": 14,
+          "nodes": 100040,
+          "cp": 937,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "f2f3"
+        },
+        {
+          "seat": 1,
+          "id": "d5e4",
+          "depth": 17,
+          "nodes": 100003,
+          "cp": 1002,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "d2e4"
+        },
+        {
+          "seat": 1,
+          "id": "f6e4",
+          "depth": 19,
+          "nodes": 100138,
+          "cp": 990,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "d3e4"
+        },
+        {
+          "seat": 1,
+          "id": "d8h4",
+          "depth": 17,
+          "nodes": 100063,
+          "cp": 1040,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "c1d2"
+        },
+        {
+          "seat": 1,
+          "id": "g6e4",
+          "depth": 17,
+          "nodes": 100010,
+          "cp": 991,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "f3e4"
+        },
+        {
+          "seat": 1,
+          "id": "e8e4",
+          "depth": 15,
+          "nodes": 100039,
+          "cp": 1048,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e3f2"
+        },
+        {
+          "seat": 1,
+          "id": "d6g3",
+          "depth": 15,
+          "nodes": 100044,
+          "cp": 1178,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "f2c5"
+        },
+        {
+          "seat": 1,
+          "id": "a8e8",
+          "depth": 17,
+          "nodes": 100096,
+          "cp": null,
+          "mate": 7
+        },
+        {
+          "seat": 0,
+          "id": "c5a7"
+        },
+        {
+          "seat": 1,
+          "id": "e4e2",
+          "depth": 64,
+          "nodes": 100049,
+          "cp": null,
+          "mate": 3
+        },
+        {
+          "seat": 0,
+          "id": "a7a5"
+        },
+        {
+          "seat": 1,
+          "id": "h4h2",
+          "depth": 245,
+          "nodes": 21956,
+          "cp": null,
+          "mate": 2
+        },
+        {
+          "seat": 0,
+          "id": "g1f1"
+        },
+        {
+          "seat": 1,
+          "id": "h2g2",
+          "depth": 245,
+          "nodes": 10115,
+          "cp": null,
+          "mate": 1
+        }
+      ]
+    },
+    {
+      "engine": "Stockfish 19",
+      "openingIndex": 1,
+      "opening": [
+        "e2e4",
+        "e7e5",
+        "g1f3",
+        "b8c6"
+      ],
+      "localSeat": 1,
+      "localPoints": 0,
+      "plies": 39,
+      "outcome": {
+        "winners": [
+          0
+        ],
+        "scores": [
+          1,
+          0
+        ],
+        "reason": "白方将死获胜"
+      },
+      "moves": [
+        {
+          "seat": 0,
+          "id": "f1b5",
+          "depth": 17,
+          "nodes": 100011,
+          "cp": 38,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "g8f6"
+        },
+        {
+          "seat": 0,
+          "id": "d2d3",
+          "depth": 15,
+          "nodes": 100070,
+          "cp": 28,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "f8d6"
+        },
+        {
+          "seat": 0,
+          "id": "b5a4",
+          "depth": 16,
+          "nodes": 100073,
+          "cp": 37,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e8g8"
+        },
+        {
+          "seat": 0,
+          "id": "e1g1",
+          "depth": 17,
+          "nodes": 100089,
+          "cp": 43,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "f8e8"
+        },
+        {
+          "seat": 0,
+          "id": "c1g5",
+          "depth": 15,
+          "nodes": 100033,
+          "cp": 28,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "h7h6"
+        },
+        {
+          "seat": 0,
+          "id": "g5h4",
+          "depth": 18,
+          "nodes": 100062,
+          "cp": 27,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "d8e7"
+        },
+        {
+          "seat": 0,
+          "id": "b1c3",
+          "depth": 15,
+          "nodes": 100032,
+          "cp": 112,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "c6d4"
+        },
+        {
+          "seat": 0,
+          "id": "c3d5",
+          "depth": 17,
+          "nodes": 100000,
+          "cp": 588,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e7e6"
+        },
+        {
+          "seat": 0,
+          "id": "f3d4",
+          "depth": 21,
+          "nodes": 100090,
+          "cp": 790,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e5d4"
+        },
+        {
+          "seat": 0,
+          "id": "d5f6",
+          "depth": 23,
+          "nodes": 100086,
+          "cp": 786,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "g7f6"
+        },
+        {
+          "seat": 0,
+          "id": "a4b3",
+          "depth": 22,
+          "nodes": 100022,
+          "cp": 720,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e6e7"
+        },
+        {
+          "seat": 0,
+          "id": "f2f4",
+          "depth": 18,
+          "nodes": 100075,
+          "cp": 832,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "d6b4"
+        },
+        {
+          "seat": 0,
+          "id": "d1g4",
+          "depth": 17,
+          "nodes": 100129,
+          "cp": 946,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "g8h7"
+        },
+        {
+          "seat": 0,
+          "id": "g4f5",
+          "depth": 15,
+          "nodes": 100107,
+          "cp": 1063,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "h7g7"
+        },
+        {
+          "seat": 0,
+          "id": "e4e5",
+          "depth": 16,
+          "nodes": 100052,
+          "cp": 1025,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e7f8"
+        },
+        {
+          "seat": 0,
+          "id": "h4f6",
+          "depth": 65,
+          "nodes": 100071,
+          "cp": null,
+          "mate": 3
+        },
+        {
+          "seat": 1,
+          "id": "g7g8"
+        },
+        {
+          "seat": 0,
+          "id": "f5g6",
+          "depth": 245,
+          "nodes": 17134,
+          "cp": null,
+          "mate": 2
+        },
+        {
+          "seat": 1,
+          "id": "f8g7"
+        },
+        {
+          "seat": 0,
+          "id": "g6g7",
+          "depth": 245,
+          "nodes": 10294,
+          "cp": null,
+          "mate": 1
+        }
+      ]
+    }
+  ],
+  "localPoints": 0
+}

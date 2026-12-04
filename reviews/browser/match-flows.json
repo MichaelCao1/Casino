@@ -1,0 +1,351 @@
+{
+  "games": {
+    "gomoku": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "7b4f241c-4626-4310-ba10-e9d53cc96039",
+          "seats": 2,
+          "version": "1.0.0@bd048db06c0a1cdc6608757cbaeee95d44b682d2a34ba8a0c9b68b6a41dec776",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 6,
+          "botActions": 5,
+          "replayed": 11,
+          "decisionRecords": 11,
+          "rankingEntries": 11,
+          "checkedProfileChoices": 5,
+          "distinctFromDefault": 5,
+          "cohortSamples": 3
+        }
+      ]
+    },
+    "holdem": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "73a340dd-613c-40fa-8a3d-ce5dba4563cc",
+          "seats": 2,
+          "version": "1.0.0@c0bf863f7bec91ab1f1bb231683e7a284d77a5f6b8d347bfb422315abca32fbd",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 1,
+          "botActions": 1,
+          "replayed": 2,
+          "decisionRecords": 2,
+          "rankingEntries": 2,
+          "checkedProfileChoices": 1,
+          "distinctFromDefault": 1,
+          "cohortSamples": 3
+        }
+      ]
+    },
+    "tanks": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "e8f48559-b387-439e-ad1d-6e34eea520c6",
+          "seats": 4,
+          "version": "1.0.0@edc5437e1eb85b1743d6a2469822900d1d5a995bd68749e11283bcdae6511d8a",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 33,
+          "botActions": 53,
+          "replayed": 86,
+          "decisionRecords": 86,
+          "rankingEntries": 86,
+          "checkedProfileChoices": 53,
+          "distinctFromDefault": 33,
+          "cohortSamples": 2
+        }
+      ]
+    },
+    "chess": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "0c4673f9-2d67-4797-ac81-ec3b16866def",
+          "seats": 2,
+          "version": "1.0.0@ff6de1aea4cee86a3afe708bc6195fdb8c999f8d299a7e894f31ddcbe8d921a8",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 17,
+          "botActions": 16,
+          "replayed": 33,
+          "decisionRecords": 33,
+          "rankingEntries": 33,
+          "checkedProfileChoices": 16,
+          "distinctFromDefault": 12,
+          "cohortSamples": 2
+        }
+      ]
+    },
+    "blackjack": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "7bff67b9-b608-4967-a5ae-27ce94af176d",
+          "seats": 1,
+          "version": "1.0.0@0eab47ae721b910add6c1cd3ade55f308cd6682d517c8982298c783eec6fe289",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 22,
+          "botActions": 0,
+          "replayed": 22,
+          "decisionRecords": 22,
+          "rankingEntries": 22,
+          "checkedProfileChoices": 0,
+          "distinctFromDefault": 0,
+          "cohortSamples": 2
+        },
+        {
+          "passed": true,
+          "mode": "bots",
+          "replayId": "0fd01010-8e32-4a34-961e-9e16b06c751a",
+          "seats": 1,
+          "version": "1.0.0@0eab47ae721b910add6c1cd3ade55f308cd6682d517c8982298c783eec6fe289",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 0,
+          "botActions": 20,
+          "replayed": 20,
+          "decisionRecords": 20,
+          "rankingEntries": 20,
+          "checkedProfileChoices": 20,
+          "distinctFromDefault": 4,
+          "cohortSamples": 2
+        }
+      ]
+    },
+    "chinese-poker": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "09fc8aa2-1359-4382-ae39-7d15324b0f31",
+          "seats": 2,
+          "version": "chinese-poker.arena-house.v1@2991a0100d97c37fbc615771f21b9741a28f546f4d6a360273826ca50cf88d27",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 1,
+          "botActions": 1,
+          "replayed": 2,
+          "decisionRecords": 2,
+          "rankingEntries": 2,
+          "checkedProfileChoices": 1,
+          "distinctFromDefault": 1,
+          "cohortSamples": 1
+        }
+      ]
+    },
+    "tetris": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "9392f9eb-94f8-40d0-a33e-ce5bf14e7c23",
+          "seats": 1,
+          "version": "tetris-srs-7bag-v1@9c3637f5f2d3e23e5884e41e14802601c674ffdb84c5d5df0135b8d81e036104",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 238,
+          "botActions": 0,
+          "replayed": 238,
+          "decisionRecords": 238,
+          "rankingEntries": 238,
+          "checkedProfileChoices": 0,
+          "distinctFromDefault": 0,
+          "cohortSamples": 4
+        },
+        {
+          "passed": true,
+          "mode": "bots",
+          "replayId": "2786edc6-a6df-43ee-ba01-3b305d28c906",
+          "seats": 1,
+          "version": "tetris-srs-7bag-v1@9c3637f5f2d3e23e5884e41e14802601c674ffdb84c5d5df0135b8d81e036104",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 0,
+          "botActions": 10,
+          "replayed": 10,
+          "decisionRecords": 10,
+          "rankingEntries": 10,
+          "checkedProfileChoices": 10,
+          "distinctFromDefault": 10,
+          "cohortSamples": 1
+        }
+      ]
+    },
+    "xiangqi": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "edf86cd6-0c02-484b-9957-519383f5ab31",
+          "seats": 2,
+          "version": "cxq-2020-v1@821d6eb4e77e505df62d37a16f77e8915c0a442f6bc33cdd85cced36759de1dc",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 23,
+          "botActions": 22,
+          "replayed": 45,
+          "decisionRecords": 45,
+          "rankingEntries": 45,
+          "checkedProfileChoices": 22,
+          "distinctFromDefault": 18,
+          "cohortSamples": 2
+        }
+      ]
+    },
+    "go": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "e929ba3e-d46d-4e60-9692-5bfaa92987ec",
+          "seats": 2,
+          "version": "chinese-area-19x19-v1@5d390d3aace50f6110cf51e0d320553f7e75ec853df65fa768a0c449ef3f829b",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 11,
+          "botActions": 11,
+          "replayed": 22,
+          "decisionRecords": 22,
+          "rankingEntries": 22,
+          "checkedProfileChoices": 11,
+          "distinctFromDefault": 10,
+          "cohortSamples": 2
+        }
+      ]
+    },
+    "mj-riichi": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "ba68b55e-c306-4217-a779-c7201cd0e10b",
+          "seats": 4,
+          "version": "1.0.0@e4ad6d76c994079faf9f3822299fd6fd5fbc6a5643f315070811d1156d1da08e",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 26,
+          "botActions": 55,
+          "replayed": 81,
+          "decisionRecords": 81,
+          "rankingEntries": 81,
+          "checkedProfileChoices": 62,
+          "distinctFromDefault": 53,
+          "cohortSamples": 2
+        }
+      ]
+    },
+    "mj-sichuan": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "f4100be6-b3b3-48f2-90d3-731e52db8778",
+          "seats": 4,
+          "version": "1.0.0@c9f5fcd500594eb86fe2b179d347990af1e42382757b9c9dc86dfe48c26019d0",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 21,
+          "botActions": 56,
+          "replayed": 77,
+          "decisionRecords": 77,
+          "rankingEntries": 77,
+          "checkedProfileChoices": 61,
+          "distinctFromDefault": 32,
+          "cohortSamples": 2
+        }
+      ]
+    },
+    "mj-guangdong": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "01c760cc-91b8-48e8-8bd6-31da4e4958b3",
+          "seats": 4,
+          "version": "1.0.0@cf8928057661e9dde7a52555ba139318ef15d5ede33d88308c92a0cf3c6dad75",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 26,
+          "botActions": 64,
+          "replayed": 90,
+          "decisionRecords": 90,
+          "rankingEntries": 90,
+          "checkedProfileChoices": 85,
+          "distinctFromDefault": 74,
+          "cohortSamples": 2
+        }
+      ]
+    },
+    "mj-tuidaohu": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "9aba31c5-1b8d-46de-9459-183566f6830e",
+          "seats": 4,
+          "version": "1.0.0@bbb9ceb44bc45c7f3ad5b60379d161d14e777d8b94bb2e4853720bc35d98187c",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 16,
+          "botActions": 37,
+          "replayed": 53,
+          "decisionRecords": 53,
+          "rankingEntries": 0,
+          "checkedProfileChoices": 41,
+          "distinctFromDefault": 34,
+          "cohortSamples": 2
+        }
+      ]
+    },
+    "mj-changsha": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "2aa3df85-ca4f-4169-afff-b653e432450e",
+          "seats": 4,
+          "version": "1.0.0@6f1ddc7e443dcc391088b7e27176fc5f1d0f7562a7e56541eec52d268b46461e",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 18,
+          "botActions": 42,
+          "replayed": 60,
+          "decisionRecords": 60,
+          "rankingEntries": 0,
+          "checkedProfileChoices": 51,
+          "distinctFromDefault": 40,
+          "cohortSamples": 2
+        }
+      ]
+    },
+    "mj-hunan": {
+      "passed": true,
+      "runs": [
+        {
+          "passed": true,
+          "mode": "pve",
+          "replayId": "3a506525-ed08-468f-8662-393ee6192b85",
+          "seats": 4,
+          "version": "1.0.0@bbd2e7075e7a70d91bdc8253561c6520a0aa49c695b32aa56876c03e9b316588",
+          "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+          "humanActions": 12,
+          "botActions": 33,
+          "replayed": 45,
+          "decisionRecords": 45,
+          "rankingEntries": 45,
+          "checkedProfileChoices": 36,
+          "distinctFromDefault": 31,
+          "cohortSamples": 2
+        }
+      ]
+    }
+  }
+}

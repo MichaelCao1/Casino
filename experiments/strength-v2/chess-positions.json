@@ -1,0 +1,66 @@
+[
+  [
+    "西班牙开局",
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3"
+  ],
+  [
+    "意大利开局",
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7"
+  ],
+  [
+    "苏格兰开局",
+    "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 Bd3 d5 exd5 cxd5"
+  ],
+  [
+    "西西里龙变",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6"
+  ],
+  [
+    "法国防御",
+    "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3"
+  ],
+  [
+    "卡罗康",
+    "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 O-O Nc6 Be3"
+  ],
+  [
+    "后翼弃兵",
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 Nbd7 Bd3 c6 O-O"
+  ],
+  [
+    "斯拉夫防御",
+    "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O"
+  ],
+  [
+    "尼姆佐印度",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3"
+  ],
+  [
+    "古印度防御",
+    "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7"
+  ],
+  [
+    "英式开局",
+    "c4 e5 Nc3 Nf6 Nf3 Nc6 g3 Bb4 Bg2 O-O O-O e4 Ng5"
+  ],
+  [
+    "后兵对称局",
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O"
+  ],
+  [
+    "车兵残局白走",
+    "8/5pk1/6p1/1R5p/4P2P/5PK1/6P1/7r w - - 0 42"
+  ],
+  [
+    "车兵残局黑走",
+    "8/5pk1/6p1/1R5p/4P2P/5PK1/6P1/7r b - - 0 42"
+  ],
+  [
+    "轻子残局白走",
+    "8/3k1p2/1p3p2/p2p4/P2P4/1P2PN2/3K1PPP/2b5 w - - 0 36"
+  ],
+  [
+    "轻子残局黑走",
+    "8/3k1p2/1p3p2/p2p4/P2P4/1P2PN2/4KPPP/2b5 b - - 0 36"
+  ]
+]

@@ -1,0 +1,80 @@
+{
+  "uiSource": {
+    "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+    "rendererCommits": [],
+    "modified": false,
+    "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+  },
+  "captures": [
+    {
+      "file": "mobile-holdem-360.png",
+      "game": "holdem",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "replayId": "b1450815-d15a-48be-adc1-da328098a597",
+      "sequence": 6,
+      "perspective": "public-spectator",
+      "engineVersion": "1.0.0@c0bf863f7bec91ab1f1bb231683e7a284d77a5f6b8d347bfb422315abca32fbd",
+      "renderer": "德州牌桌",
+      "layoutWidth": 360
+    },
+    {
+      "file": "mobile-mj-riichi-390.png",
+      "game": "mj-riichi",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "replayId": "2bb9e776-656d-4763-9328-a3a0fc2fdd59",
+      "sequence": 20,
+      "perspective": "public-spectator",
+      "engineVersion": "1.0.0@d7f9561b11ca5cb2ae3d42d7d756cd755c0416b871276a34ddc8f68fc72581ef",
+      "renderer": "麻将牌桌",
+      "layoutWidth": 390
+    },
+    {
+      "file": "mobile-blackjack-390.png",
+      "game": "blackjack",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "replayId": "0ecf9171-aaa4-4eaa-b0be-dacfea847627",
+      "sequence": 3,
+      "perspective": "public-spectator",
+      "engineVersion": "1.0.0@0eab47ae721b910add6c1cd3ade55f308cd6682d517c8982298c783eec6fe289",
+      "renderer": "二十一点牌桌",
+      "layoutWidth": 390
+    },
+    {
+      "file": "mobile-chinese-poker-360.png",
+      "game": "chinese-poker",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "replayId": "0d162a1f-3d6e-488e-9f1f-7afc9e4a3c6e",
+      "sequence": 2,
+      "perspective": "public-spectator",
+      "engineVersion": "chinese-poker.arena-house.v1@2991a0100d97c37fbc615771f21b9741a28f546f4d6a360273826ca50cf88d27",
+      "renderer": "十三水牌桌",
+      "layoutWidth": 360
+    },
+    {
+      "file": "mobile-tetris-390.png",
+      "game": "tetris",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "replayId": "9945e972-0d12-47d6-abac-8e844d307084",
+      "sequence": 8,
+      "perspective": "public-spectator",
+      "engineVersion": "tetris-srs-7bag-v1@9c3637f5f2d3e23e5884e41e14802601c674ffdb84c5d5df0135b8d81e036104",
+      "renderer": "通用适配视图",
+      "layoutWidth": 390
+    }
+  ]
+}

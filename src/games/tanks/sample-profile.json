@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "name": "堡垒巡逻炮手",
+  "game": "tanks",
+  "intelligence": 7,
+  "fallback": "wait",
+  "rules": [
+    {
+      "when": {
+        "signal": "enemyInSight",
+        "op": "eq",
+        "value": 1
+      },
+      "action": "fire"
+    },
+    {
+      "when": {
+        "signal": "enemyToLeft",
+        "op": "eq",
+        "value": 1
+      },
+      "action": "turn_left"
+    },
+    {
+      "when": {
+        "signal": "enemyToRight",
+        "op": "eq",
+        "value": 1
+      },
+      "action": "turn_right"
+    },
+    {
+      "when": {
+        "signal": "frontBlocked",
+        "op": "eq",
+        "value": 1
+      },
+      "action": "turn_right"
+    },
+    {
+      "when": {
+        "signal": "frontSafe",
+        "op": "eq",
+        "value": 1
+      },
+      "action": "move_forward"
+    }
+  ]
+}

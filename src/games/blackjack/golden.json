@@ -1,0 +1,335 @@
+{
+  "game": "blackjack",
+  "version": "1.0.0",
+  "rules": {
+    "decks": 6,
+    "dealerRule": "S17",
+    "blackjackPayout": "3:2",
+    "doubleAfterSplit": true,
+    "maxHandsPerSeat": 4,
+    "resplitAces": false,
+    "insurance": false,
+    "surrender": false
+  },
+  "fixtures": [
+    {
+      "id": "multi_ace_soft_hard_and_bust",
+      "description": "多A软硬切换：A+A=软12，补A=软13，补8=21自动停牌；并覆盖四张A+A+9+K=硬21与爆牌对照",
+      "seats": 1,
+      "options": { "hands": 1, "startingChips": 1000, "minBet": 10, "maxBet": 200 },
+      "topCards": ["S-A", "H-9", "D-A", "C-9", "H-A", "S-8"],
+      "actions": [
+        { "seat": 0, "action": "bet_10x" },
+        { "seat": 0, "action": "hit" },
+        { "seat": 0, "action": "hit" }
+      ],
+      "expected": {
+        "scoreMode": "stacks",
+        "startingStacks": [1000],
+        "scores": [1100],
+        "finalStacks": [1100],
+        "netChips": [100],
+        "outcomeSeatResults": ["win"],
+        "winners": [0],
+        "hand0Result": "win",
+        "hand0Total": 21,
+        "hand0IsBlackjack": false,
+        "dealerTotal": 18,
+        "houseNet": -100
+      }
+    },
+    {
+      "id": "natural_blackjack_3_to_2",
+      "description": "起手天然21点按3:2赔付（下注100净赢150），庄家无天然21且无其他活手时不额外补牌",
+      "seats": 1,
+      "options": { "hands": 1, "startingChips": 1000, "minBet": 10, "maxBet": 200 },
+      "topCards": ["S-A", "D-9", "H-K", "C-7"],
+      "actions": [
+        { "seat": 0, "action": "bet_10x" }
+      ],
+      "expected": {
+        "scoreMode": "stacks",
+        "startingStacks": [1000],
+        "scores": [1150],
+        "finalStacks": [1150],
+        "netChips": [150],
+        "outcomeSeatResults": ["win"],
+        "winners": [0],
+        "hand0Result": "blackjack",
+        "hand0Net": 150,
+        "dealerCardCount": 2,
+        "dealerTotal": 16,
+        "houseNet": -150
+      }
+    },
+    {
+      "id": "dealer_natural_peek_push_and_loss",
+      "description": "庄家美式偷看成天然21立刻亮牌结算：玩家天然21平局，普通19点直接判负",
+      "seats": 2,
+      "options": { "hands": 1, "startingChips": 1000, "minBet": 10, "maxBet": 200 },
+      "topCards": ["S-A", "D-10", "H-A", "C-Q", "S-9", "D-K"],
+      "actions": [
+        { "seat": 0, "action": "bet_10x" },
+        { "seat": 1, "action": "bet_10x" }
+      ],
+      "expected": {
+        "scoreMode": "stacks",
+        "startingStacks": [1000, 1000],
+        "scores": [1000, 900],
+        "finalStacks": [1000, 900],
+        "netChips": [0, -100],
+        "outcomeSeatResults": ["draw", "loss"],
+        "winners": [0],
+        "seatResults": ["push", "lose"],
+        "dealerIsBlackjack": true,
+        "houseNet": 100
+      }
+    },
+    {
+      "id": "dealer_s17_stand_on_soft_17",
+      "description": "庄家S17规则：持有A+6软17必须停牌，不补牌，玩家18点胜出",
+      "seats": 1,
+      "options": { "hands": 1, "startingChips": 1000, "minBet": 10, "maxBet": 200 },
+      "topCards": ["S-10", "H-A", "D-8", "C-6", "S-4"],
+      "actions": [
+        { "seat": 0, "action": "bet_10x" },
+        { "seat": 0, "action": "stand" }
+      ],
+      "expected": {
+        "scoreMode": "stacks",
+        "startingStacks": [1000],
+        "scores": [1100],
+        "finalStacks": [1100],
+        "netChips": [100],
+        "outcomeSeatResults": ["win"],
+        "winners": [0],
+        "hand0Result": "win",
+        "dealerCardCount": 2,
+        "dealerTotal": 17,
+        "dealerIsSoft": true,
+        "houseNet": -100
+      }
+    },
+    {
+      "id": "dealer_s17_hit_on_soft_16",
+      "description": "庄家S17对照：持有A+5软16必须继续补牌，补到4成软20击败玩家18点",
+      "seats": 1,
+      "options": { "hands": 1, "startingChips": 1000, "minBet": 10, "maxBet": 200 },
+      "topCards": ["S-10", "H-A", "D-8", "C-5", "S-4"],
+      "actions": [
+        { "seat": 0, "action": "bet_10x" },
+        { "seat": 0, "action": "stand" }
+      ],
+      "expected": {
+        "scoreMode": "stacks",
+        "startingStacks": [1000],
+        "scores": [900],
+        "finalStacks": [900],
+        "netChips": [-100],
+        "outcomeSeatResults": ["loss"],
+        "winners": [],
+        "hand0Result": "lose",
+        "dealerCardCount": 3,
+        "dealerTotal": 20,
+        "dealerIsSoft": true,
+        "houseNet": 100
+      }
+    },
+    {
+      "id": "split_pairs_and_double_after_split",
+      "description": "分牌8-8后第一手11点加倍补K成21，第二手17点停牌，庄家16点补J爆牌",
+      "seats": 1,
+      "options": { "hands": 1, "startingChips": 1000, "minBet": 10, "maxBet": 200 },
+      "topCards": ["S-8", "H-6", "D-8", "C-10", "S-3", "H-9", "C-K", "D-J"],
+      "actions": [
+        { "seat": 0, "action": "bet_10x" },
+        { "seat": 0, "action": "split" },
+        { "seat": 0, "action": "double" },
+        { "seat": 0, "action": "stand" }
+      ],
+      "expected": {
+        "scoreMode": "stacks",
+        "startingStacks": [1000],
+        "scores": [1300],
+        "finalStacks": [1300],
+        "netChips": [300],
+        "outcomeSeatResults": ["win"],
+        "winners": [0],
+        "handResults": ["win", "win"],
+        "handNets": [200, 100],
+        "dealerIsBust": true,
+        "dealerTotal": 26,
+        "houseNet": -300
+      }
+    },
+    {
+      "id": "split_aces_one_card_and_1_to_1_payout",
+      "description": "分A各补1张自动停牌：A+K计普通21按1:1赔付（+100而非+150），A+8=19与庄家19平局",
+      "seats": 1,
+      "options": { "hands": 1, "startingChips": 1000, "minBet": 10, "maxBet": 200 },
+      "topCards": ["S-A", "H-10", "D-A", "C-9", "S-K", "H-8"],
+      "actions": [
+        { "seat": 0, "action": "bet_10x" },
+        { "seat": 0, "action": "split" }
+      ],
+      "expected": {
+        "scoreMode": "stacks",
+        "startingStacks": [1000],
+        "scores": [1100],
+        "finalStacks": [1100],
+        "netChips": [100],
+        "outcomeSeatResults": ["win"],
+        "winners": [0],
+        "handResults": ["win", "push"],
+        "handNets": [100, 0],
+        "hand0IsBlackjack": false,
+        "dealerTotal": 19,
+        "houseNet": -100
+      }
+    },
+    {
+      "id": "bust_and_push_multi_seat",
+      "description": "2人桌：0号位要牌爆牌判负，1号位18点与庄家18点平局",
+      "seats": 2,
+      "options": { "hands": 1, "startingChips": 1000, "minBet": 10, "maxBet": 200 },
+      "topCards": ["S-10", "D-10", "H-10", "C-6", "S-8", "D-8", "H-9"],
+      "actions": [
+        { "seat": 0, "action": "bet_10x" },
+        { "seat": 1, "action": "bet_10x" },
+        { "seat": 0, "action": "hit" },
+        { "seat": 1, "action": "stand" }
+      ],
+      "expected": {
+        "scoreMode": "stacks",
+        "startingStacks": [1000, 1000],
+        "scores": [900, 1000],
+        "finalStacks": [900, 1000],
+        "netChips": [-100, 0],
+        "outcomeSeatResults": ["loss", "draw"],
+        "winners": [1],
+        "seatResults": ["bust", "push"],
+        "dealerTotal": 18,
+        "houseNet": 100
+      }
+    },
+    {
+      "id": "tournament_starting_stacks_and_tie",
+      "description": "3人锦标赛自定义起始筹码[200,150,150]：0号位输50、1号位平局、2号位爆牌输100，0与1以150并列第一",
+      "seats": 3,
+      "options": { "hands": 1, "startingStacks": [200, 150, 150], "minBet": 10, "maxBet": 200 },
+      "topCards": ["S-10", "D-10", "C-10", "H-9", "S-7", "D-8", "C-6", "C-9", "S-K"],
+      "actions": [
+        { "seat": 0, "action": "bet_5x" },
+        { "seat": 1, "action": "bet_min" },
+        { "seat": 2, "action": "bet_10x" },
+        { "seat": 0, "action": "stand" },
+        { "seat": 1, "action": "stand" },
+        { "seat": 2, "action": "hit" }
+      ],
+      "expected": {
+        "scoreMode": "stacks",
+        "startingStacks": [200, 150, 150],
+        "scores": [150, 150, 50],
+        "finalStacks": [150, 150, 50],
+        "netChips": [-50, 0, -100],
+        "outcomeSeatResults": ["loss", "draw", "loss"],
+        "winners": [0, 1],
+        "seatResults": ["lose", "push", "bust"],
+        "dealerTotal": 18,
+        "houseNet": 150
+      }
+    },
+    {
+      "id": "tournament_120_stacks_score_accounting",
+      "description": "2人锦标赛受信任起始筹码[120,120]单手局：0号位天然21净赢30至150，1号位加倍负40至80；正最终筹码不得误判双胜，seatResults严格为['win','loss']",
+      "seats": 2,
+      "options": { "hands": 1, "stacks": [120, 120], "minBet": 10, "maxBet": 200 },
+      "topCards": ["S-A", "D-6", "H-7", "S-K", "D-5", "C-K", "C-4"],
+      "actions": [
+        { "seat": 0, "action": "bet_2x" },
+        { "seat": 1, "action": "bet_2x" },
+        { "seat": 1, "action": "double" }
+      ],
+      "expected": {
+        "scoreMode": "stacks",
+        "startingStacks": [120, 120],
+        "scores": [150, 80],
+        "finalStacks": [150, 80],
+        "netChips": [30, -40],
+        "outcomeSeatResults": ["win", "loss"],
+        "winners": [0],
+        "seatResults": ["blackjack", "lose"],
+        "dealerTotal": 17,
+        "dealerCardCount": 2,
+        "houseNet": 10
+      }
+    },
+    {
+      "id": "split_net_draw_win_loss_seat_results",
+      "description": "3人全分牌净结算校验：0号位一赢一输净0判draw，1号位加倍赢一输一净+10判win，2号位加倍输一赢一净-10判loss",
+      "seats": 3,
+      "options": { "hands": 1, "startingStacks": [200, 200, 200], "minBet": 10, "maxBet": 200 },
+      "topCards": [
+        "S-8", "S-9", "S-7", "D-8",
+        "H-8", "H-9", "H-7", "C-K",
+        "S-A", "D-9",
+        "D-2", "C-7", "D-10",
+        "S-4", "C-2", "C-5", "D-K"
+      ],
+      "actions": [
+        { "seat": 0, "action": "bet_min" },
+        { "seat": 1, "action": "bet_min" },
+        { "seat": 2, "action": "bet_min" },
+        { "seat": 0, "action": "split" },
+        { "seat": 0, "action": "stand" },
+        { "seat": 0, "action": "stand" },
+        { "seat": 1, "action": "split" },
+        { "seat": 1, "action": "double" },
+        { "seat": 1, "action": "stand" },
+        { "seat": 2, "action": "split" },
+        { "seat": 2, "action": "double" },
+        { "seat": 2, "action": "hit" },
+        { "seat": 2, "action": "stand" }
+      ],
+      "expected": {
+        "scoreMode": "stacks",
+        "startingStacks": [200, 200, 200],
+        "scores": [200, 210, 190],
+        "finalStacks": [200, 210, 190],
+        "netChips": [0, 10, -10],
+        "outcomeSeatResults": ["draw", "win", "loss"],
+        "winners": [1],
+        "dealerTotal": 18,
+        "dealerCardCount": 2,
+        "houseNet": 0
+      }
+    },
+    {
+      "id": "small_stack_clamped_all_in",
+      "description": "小起始筹码限幅全下：0号位5(<minBet 10)全下中天然21至12.5，1号位7(<minBet 10)全下平局保7，2号位120(<maxBet 200)满注全下输光至0",
+      "seats": 3,
+      "options": { "hands": 1, "stacks": [5, 7, 120], "minBet": 10, "maxBet": 200 },
+      "topCards": ["S-A", "D-10", "H-10", "C-9", "S-K", "D-9", "H-8", "C-K"],
+      "actions": [
+        { "seat": 0, "action": "bet_min" },
+        { "seat": 1, "action": "bet_min" },
+        { "seat": 2, "action": "bet_max" },
+        { "seat": 1, "action": "stand" },
+        { "seat": 2, "action": "stand" }
+      ],
+      "expected": {
+        "scoreMode": "stacks",
+        "startingStacks": [5, 7, 120],
+        "scores": [12.5, 7, 0],
+        "finalStacks": [12.5, 7, 0],
+        "netChips": [7.5, 0, -120],
+        "outcomeSeatResults": ["win", "draw", "loss"],
+        "winners": [0],
+        "seatResults": ["blackjack", "push", "lose"],
+        "dealerTotal": 19,
+        "dealerCardCount": 2,
+        "houseNet": 112.5
+      }
+    }
+  ]
+}

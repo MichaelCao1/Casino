@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "game": "blackjack",
+  "phase": "screen",
+  "start": 0,
+  "baselineCommit": "4aab833ee2a44e0494e0549bec0caaee97d0bed3",
+  "policy": {
+    "role": "frozen-self-control",
+    "commit": "4aab833ee2a44e0494e0549bec0caaee97d0bed3",
+    "dispatch": "identical-control"
+  },
+  "design": {
+    "game": "blackjack",
+    "scenario": "primary",
+    "seatCount": 1,
+    "solo": true,
+    "board": false,
+    "options": {
+      "hands": 1,
+      "startingChips": 200,
+      "minBet": 10,
+      "maxBet": 10
+    },
+    "metricUnit": "同靴单手净筹码差",
+    "targets": {
+      "screen": 16,
+      "confirm": 128,
+      "reserve": 128
+    }
+  },
+  "cohortCommitment": "b3807f2ade470e6eab554812385e144667bfd0ff66b6e711a72cde4c19435172",
+  "requested": 1,
+  "registeredTarget": 16,
+  "complete": true,
+  "groups": [
+    {
+      "index": 0,
+      "sequenceCommitment": "a5b3c2f54d924e678556085b45d72fe322e6b4be644326e8bee60178cf70e262",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 3,
+          "moveSha256": "132cd513a498ea57504b7796f2454c066d7f4bec32cb4670db0c1c2dce385930",
+          "scores": [
+            190
+          ],
+          "winners": [],
+          "stats": {
+            "decisions": 0,
+            "champion": 0,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 0
+          },
+          "abilities": {},
+          "compared": {
+            "decisions": 0,
+            "changed": 0
+          },
+          "value": -10
+        },
+        {
+          "candidateSeat": null,
+          "plies": 3,
+          "moveSha256": "132cd513a498ea57504b7796f2454c066d7f4bec32cb4670db0c1c2dce385930",
+          "scores": [
+            190
+          ],
+          "winners": [],
+          "stats": {
+            "decisions": 0,
+            "champion": 0,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 0
+          },
+          "abilities": {},
+          "compared": {
+            "decisions": 0,
+            "changed": 0
+          },
+          "value": -10
+        }
+      ],
+      "condition": "a5b3c2f54d924e678556085b45d72fe322e6b4be644326e8bee60178cf70e262",
+      "points": 0.5,
+      "metricDelta": 0
+    }
+  ],
+  "summary": {
+    "groups": 1,
+    "distinctGroups": 1,
+    "failedGroups": 0,
+    "legs": 2,
+    "meanPoints": 0.5,
+    "confidence95": [
+      0,
+      1
+    ],
+    "familywise95": [
+      0,
+      1
+    ],
+    "meanMetricDelta": 0,
+    "groupRange": [
+      0,
+      0
+    ],
+    "groupOutcomes": {
+      "above": 0,
+      "tied": 1,
+      "below": 0
+    }
+  }
+}

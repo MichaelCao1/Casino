@@ -1,0 +1,325 @@
+{
+  "games": {
+    "chinese-poker": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "86881ed4-925d-43d4-be3d-29ef9b6d97a7",
+      "humanActionsInBrowser": 1,
+      "publicFrames": 3,
+      "developerSeat": 1,
+      "decisionRows": 1,
+      "engineVersion": "chinese-poker.arena-house.v1@2991a0100d97c37fbc615771f21b9741a28f546f4d6a360273826ca50cf88d27",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "gomoku": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "b632f469-0268-4119-9832-548914e923f8",
+      "humanActionsInBrowser": 9,
+      "publicFrames": 18,
+      "developerSeat": 1,
+      "decisionRows": 8,
+      "engineVersion": "1.0.0@bd048db06c0a1cdc6608757cbaeee95d44b682d2a34ba8a0c9b68b6a41dec776",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "mj-riichi": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "98ff84fc-58a6-4234-90a0-2743ea5fa011",
+      "humanActionsInBrowser": 13,
+      "publicFrames": 41,
+      "developerSeat": 1,
+      "decisionRows": 12,
+      "privateJump": {
+        "sequence": 8,
+        "substep": 1,
+        "beforeFrame": 8,
+        "afterFrame": 9
+      },
+      "engineVersion": "1.0.0@079089cf63da1d47d298f63f8376a410370cd9591a96f5b704c64dbcec44e217",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "holdem": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "89ec0964-5d9d-45de-ab0f-35d7641913c8",
+      "humanActionsInBrowser": 1,
+      "publicFrames": 2,
+      "developerSeat": 1,
+      "decisionRows": 0,
+      "engineVersion": "1.0.0@c0bf863f7bec91ab1f1bb231683e7a284d77a5f6b8d347bfb422315abca32fbd",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "blackjack": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "55c7dccc-80cb-4d71-930b-00901214fcb6",
+      "humanActionsInBrowser": 18,
+      "publicFrames": 19,
+      "developerSeat": 0,
+      "decisionRows": 18,
+      "engineVersion": "1.0.0@0dca90e1709b3091f8792d5e24a2949c456a3b400cd56dcf3f5cf67e9172ed14",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "go": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "36363422-b25b-4a21-a699-74de0d000f40",
+      "humanActionsInBrowser": 6,
+      "publicFrames": 13,
+      "developerSeat": 1,
+      "decisionRows": 6,
+      "engineVersion": "chinese-area-19x19-v1@5d390d3aace50f6110cf51e0d320553f7e75ec853df65fa768a0c449ef3f829b",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "mj-sichuan": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "f2ddd5b3-f128-4cdd-9411-2168efb24f46",
+      "humanActionsInBrowser": 15,
+      "publicFrames": 57,
+      "developerSeat": 1,
+      "decisionRows": 17,
+      "privateJump": {
+        "sequence": 33,
+        "substep": 1,
+        "beforeFrame": 33,
+        "afterFrame": 34
+      },
+      "engineVersion": "1.0.0@037a2028f8d15e2e4de4d8948d9d138dd1df06a5d437c99a3c9fc3aee790e83d",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "mj-guangdong": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "ef61143a-5865-430f-af5b-29a83b1e562c",
+      "humanActionsInBrowser": 15,
+      "publicFrames": 49,
+      "developerSeat": 1,
+      "decisionRows": 14,
+      "privateJump": {
+        "sequence": 18,
+        "substep": 1,
+        "beforeFrame": 18,
+        "afterFrame": 19
+      },
+      "engineVersion": "1.0.0@cf8928057661e9dde7a52555ba139318ef15d5ede33d88308c92a0cf3c6dad75",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "tetris": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "1017be78-a3ae-4ef2-8755-ab7e2b984325",
+      "humanActionsInBrowser": 11,
+      "publicFrames": 12,
+      "developerSeat": 0,
+      "decisionRows": 11,
+      "engineVersion": "tetris-srs-7bag-v1@9c3637f5f2d3e23e5884e41e14802601c674ffdb84c5d5df0135b8d81e036104",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "xiangqi": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "f58a7fde-dc99-45af-8ddf-720708fe58d3",
+      "humanActionsInBrowser": 29,
+      "publicFrames": 58,
+      "developerSeat": 1,
+      "decisionRows": 28,
+      "engineVersion": "cxq-2020-v1@3a5feed77be116c17d68d48c67f6aff75c1d042ed04a893bcb30595b1bfb13a2",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "tanks": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "77c9435b-1bfd-46fd-8b9a-802767f9774c",
+      "humanActionsInBrowser": 32,
+      "publicFrames": 111,
+      "developerSeat": 1,
+      "decisionRows": 20,
+      "engineVersion": "1.0.0@edc5437e1eb85b1743d6a2469822900d1d5a995bd68749e11283bcdae6511d8a",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "chess": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "6cdca85d-bb33-4031-97c3-6c7526065b85",
+      "humanActionsInBrowser": 51,
+      "publicFrames": 103,
+      "developerSeat": 1,
+      "decisionRows": 51,
+      "engineVersion": "1.0.0@ff6de1aea4cee86a3afe708bc6195fdb8c999f8d299a7e894f31ddcbe8d921a8",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "mj-tuidaohu": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "ad3c293c-9165-4e32-a526-c7dd35a72bf5",
+      "humanActionsInBrowser": 15,
+      "publicFrames": 58,
+      "developerSeat": 1,
+      "decisionRows": 15,
+      "privateJump": {
+        "sequence": 17,
+        "substep": 1,
+        "beforeFrame": 17,
+        "afterFrame": 18
+      },
+      "engineVersion": "1.0.0@ba1dd2089c0c14fed69c507154cf9b2556d1078429ac1d163cba24be3ae36eae",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "mj-changsha": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "dc918c1b-576f-40ef-adc2-d74e423d8cd3",
+      "humanActionsInBrowser": 21,
+      "publicFrames": 65,
+      "developerSeat": 1,
+      "decisionRows": 19,
+      "privateJump": {
+        "sequence": 9,
+        "substep": 1,
+        "beforeFrame": 9,
+        "afterFrame": 10
+      },
+      "engineVersion": "1.0.0@8fb09a50c41af5725ec44b353c1cab0332fe01b87e04fa13621d79a145f9073a",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    },
+    "mj-hunan": {
+      "passed": true,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "replayId": "ffa9c074-95fc-4f4c-8921-588b23ff6ab5",
+      "humanActionsInBrowser": 5,
+      "publicFrames": 14,
+      "developerSeat": 0,
+      "decisionRows": 5,
+      "privateJump": {
+        "sequence": 7,
+        "substep": 0,
+        "beforeFrame": 7,
+        "afterFrame": 8
+      },
+      "engineVersion": "1.0.0@bbd2e7075e7a70d91bdc8253561c6520a0aa49c695b32aa56876c03e9b316588",
+      "uiSource": {
+        "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+        "rendererCommits": [],
+        "modified": false,
+        "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+      }
+    }
+  }
+}

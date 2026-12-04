@@ -1,0 +1,84 @@
+{
+  "game": "chinese-poker",
+  "baselineCommit": "4aab833ee2a44e0494e0549bec0caaee97d0bed3",
+  "candidateCommit": "0c6ee6ea72c7310b19458a7fff63d846355e2912",
+  "policySha256": "ed85202756c5b5c3297bc03e99f304ea6f936120e15558b8561f171e670e4a18",
+  "fileHashes": {
+    "champion.mjs": "ed85202756c5b5c3297bc03e99f304ea6f936120e15558b8561f171e670e4a18",
+    "champion.json": "c20d309402275c0d222aa85836811765cbd49e0a2dbc9f0f0d1679945ca3f5c8",
+    "ABILITY.md": "d319d96773b4013048caea57fd692568facee225f70dacee04365e95b00f8a6e",
+    "champion.test.mjs": "8b1042893dee11a7825921a530e341f87dcd6c5e3cebbe789654a74e0a07acde"
+  },
+  "card": {
+    "id": "chinese-poker-neon-champion",
+    "version": "1.0.0",
+    "author": "Gemini 4 Neon X High",
+    "objective": "在严格遵守竞技场十三水具名规则版（chinese-poker.arena-house.v1）与信息隔离边界的前提下，于合法动作集合内最大化己方对未知对手分布的期望净水数（expected net units per hand），覆盖 2–4 人任意席位与 allowNaturals / royalties / scoopBonus 全部公开桌规开关组合。",
+    "sources": [
+      "https://github.com/brianfaires/ChinesePoker",
+      "https://wsgc.wa.gov/sites/default/files/2023-11/31_chinese-poker.pdf"
+    ],
+    "limitations": [
+      "动作空间受限于服务端传入的 legal 合法动作列表（现行 presets.mjs 常规摆墩最多提供 10 组预设），无法在合法集之外自行构造新摆墩 ID，若某极端牌局的理论全局最优摆墩未被预设生成器收录，本策略仅能在已提供合法集中选优。",
+      "蒙特卡洛抽样预算固定有界（竞技档最多 270 次整副洗牌 / 810 副对手手牌），当两个候选摆墩真实期望差距极小（如小于 0.1 水）时仍存在有限抽样估计误差。",
+      "模拟对手采用固定混合分布（75% 校准静态 EV 求解器 + 25% 基线启发求解器），未针对特定对手的历史偏置或极端非理性博弈风格做跨局在线剥削适应（同时受无跨局可变状态约束）。",
+      "单墩静态胜率曲线用于模拟对手摆牌与超限候选预筛，属于十三水经验分布的解析近似，并非离线纳什均衡全表求解结果。",
+      "十三水为单轮封闭发牌不完全信息博弈，单局或小样本实测净水数受未知发牌与 4 人全垒打高方差事件支配，必须依赖换座配对与大样本统计才能分辨真实策略优势。"
+    ]
+  },
+  "imports": [
+    "./cards.mjs",
+    "./evaluator.mjs"
+  ],
+  "sourceReviewSignals": {
+    "random": false,
+    "clock": false,
+    "ambient": false,
+    "dynamicImport": false,
+    "hiddenFields": false
+  },
+  "cases": [
+    {
+      "label": "public-sequence-0",
+      "id": "set:AC,JS,JD|KH,KD,QH,7C,5D|8S,8H,3H,2S,2H",
+      "legal": true,
+      "delegated": false,
+      "mutated": false,
+      "expected": null,
+      "sameOnRepeat": true
+    },
+    {
+      "label": "public-sequence-1",
+      "id": "set:JC,9H,2H|QC,QD,6H,4S,3S|8S,8D,7S,7H,7C",
+      "legal": true,
+      "delegated": false,
+      "mutated": false,
+      "expected": null,
+      "sameOnRepeat": true
+    },
+    {
+      "label": "public-sequence-2",
+      "id": "set:AH,KS,5D|QH,JC,JD,8S,7S|TS,TH,TC,4C,4D",
+      "legal": true,
+      "delegated": false,
+      "mutated": false,
+      "expected": null,
+      "sameOnRepeat": true
+    },
+    {
+      "label": "四花色分散的一条龙且允许特殊牌型时申报",
+      "id": "natural:DRAGON",
+      "legal": true,
+      "delegated": false,
+      "mutated": false,
+      "expected": true,
+      "nativeId": "natural:DRAGON",
+      "nativeExpected": true,
+      "sameOnRepeat": true
+    }
+  ],
+  "allLegal": true,
+  "allRepeatable": true,
+  "mutatedInput": false,
+  "note": "Public diagnostics with cloned seat-scoped inputs. Static signals require manual inspection and provide no sandbox guarantee."
+}

@@ -1,0 +1,291 @@
+/* Bot 能力册：单页档案。沿用 styles.css 的令牌；记录（成绩）用实底纸面，依据与复验用压暗的次级纸面。 */
+.dossier {
+  max-width: 1100px;
+  margin: auto;
+  padding: clamp(16px, 4vw, 52px);
+  color: var(--text);
+}
+
+/* 刊头 */
+.mast {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 clamp(20px, 3vw, 32px);
+  padding-bottom: clamp(16px, 2.4vw, 24px);
+  border-bottom: 1px solid var(--line);
+}
+.mast h1 {
+  font-size: clamp(38px, 6vw, 70px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+.mast p { max-width: 60ch; }
+.mast p,
+.sheet .quiet { color: var(--muted); }
+.mast label {
+  display: grid;
+  gap: 6px;
+  min-width: 200px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--muted);
+}
+.mast select {
+  font: inherit;
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--line-strong);
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 10px;
+}
+.mast select:disabled { opacity: 0.7; }
+#status { color: var(--muted); margin: 0 0 16px; }
+
+/* 纸面 */
+.sheet {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: clamp(14px, 2.4vw, 22px);
+  padding: clamp(16px, 3vw, 30px);
+  overflow-wrap: anywhere;
+  min-width: 0;
+  margin-bottom: 16px;
+}
+.sheet h2,
+.sheet h3 { margin: 0 0 12px; text-wrap: balance; }
+.sheet h2 {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+.sheet h3 { font-size: var(--text-heading); }
+/* 同一纸面内的次级小节：细线分隔而不是再套一层卡片 */
+.sheet > h3:not(:first-child) {
+  font-size: var(--text-body);
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.sheet p,
+.sheet li { line-height: 1.75; max-width: 68ch; }
+.sheet p + p { margin-top: 0.5em; }
+.sheet ul { padding-left: 1.3em; margin: 12px 0 0; }
+.sheet li { margin: 0.4em 0; }
+.sheet li::marker { color: var(--muted); }
+.sheet a,
+.sheet summary { color: var(--accent); }
+.sheet a { text-decoration-color: rgba(255, 182, 39, 0.5); }
+.sheet a:hover { color: #ffd27a; text-decoration-color: currentColor; }
+.sheet a:focus-visible,
+.sheet summary:focus-visible,
+.mast select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* 档案头：名称 → 署名行 → 目标 → 去向 */
+#record > header.sheet { padding-block: clamp(20px, 3.4vw, 34px); }
+#record > header.sheet > h2 { margin-bottom: 8px; }
+#record > header.sheet > p.quiet {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.links {
+  display: flex;
+  gap: 4px 24px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+/* 独立对战记录：首句结论做成带金线的判词 */
+#record > section.sheet:first-of-type > h3:first-child + p {
+  font-weight: 700;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  margin: 0 0 18px;
+  padding: 2px 0 2px 14px;
+  border-inline-start: 3px solid var(--accent);
+}
+
+/* 事实表：每行一条细线，标签灰、数值实 */
+.sheet dl {
+  display: grid;
+  grid-template-columns: minmax(8em, 15em) minmax(0, 1fr);
+  gap: 0 20px;
+  margin: 0;
+}
+.sheet dt,
+.sheet dd {
+  padding: 9px 0;
+  border-top: 1px solid rgba(46, 99, 89, 0.7);
+}
+.sheet dt {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  padding-top: 11px;
+}
+.sheet dd {
+  margin: 0;
+  min-width: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sheet dl + p,
+.sheet dl + ul { margin-top: 16px; }
+.sheet > p.quiet { font-size: var(--text-sm); line-height: 1.7; }
+
+/* 算法与预算 */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.columns > .sheet > ul { margin-top: 0; }
+
+/* 依据与复验：次级纸面，记录与出处一眼可分 */
+#record > section.sheet:last-of-type {
+  background: rgba(0, 0, 0, 0.2);
+  border-color: rgba(74, 138, 125, 0.4);
+}
+#record > section.sheet:last-of-type > h3 { color: var(--muted); font-size: var(--text-body); }
+#record > section.sheet:last-of-type > p:not(.quiet) { font-weight: 600; margin-top: 14px; }
+#record > section.sheet:last-of-type > p + a:not(.source) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: var(--text-sm);
+}
+/* 指纹与提交号：等宽小字，任意处断行，不撑破窄屏 */
+#record > section.sheet:last-of-type > p.quiet,
+#record > section.sheet:last-of-type > dl dd {
+  font-family: var(--font-code);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.6;
+  word-break: break-all;
+}
+#record > section.sheet:last-of-type > p.quiet { margin: 18px 0 4px; max-width: none; }
+#record > section.sheet:last-of-type > dl { margin-bottom: 14px; }
+.sheet .source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  margin-right: 1.25em;
+  font-size: var(--text-sm);
+}
+
+/* 折叠区与作者原文 */
+.sheet details { margin: 16px 0 0; }
+.sheet summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding-block: 10px;
+  width: fit-content;
+  max-width: 100%;
+}
+.sheet details[open] > summary { margin-bottom: 4px; }
+.sheet pre {
+  white-space: pre-wrap;
+  font: inherit;
+  line-height: 1.8;
+  max-width: 72ch;
+  margin: 8px 0 0;
+  padding: 4px 0 4px 16px;
+  border-inline-start: 2px solid var(--line-strong);
+  overflow-wrap: anywhere;
+}
+
+/* 盲测总览 */
+#overview > summary { font-size: var(--text-body); }
+.compare-scroll {
+  overflow-x: auto;
+  margin-top: 1rem;
+  overscroll-behavior-x: contain;
+  background:
+    linear-gradient(90deg, var(--surface) 35%, rgba(22, 58, 52, 0)) left / 2.5rem 100%,
+    linear-gradient(270deg, var(--surface) 35%, rgba(22, 58, 52, 0)) right / 2.5rem 100%,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.42), transparent) left / 0.9rem 100%,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.42), transparent) right / 0.9rem 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+.compare {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 46rem;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+.compare th,
+.compare td {
+  text-align: left;
+  vertical-align: baseline;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid rgba(46, 99, 89, 0.7);
+}
+.compare thead th {
+  color: var(--muted);
+  vertical-align: bottom;
+  white-space: nowrap;
+  border-bottom-color: var(--line-strong);
+}
+.compare tbody tr:last-child > * { border-bottom: 0; }
+.compare tbody tr:hover { background-color: rgba(255, 255, 255, 0.035); }
+.compare th:first-child { min-width: 6em; padding-inline-start: 0; }
+.compare tbody th { font-weight: 700; }
+/* 两列数字右对齐，区间不折行；结论列给足中文行宽 */
+.compare :is(th, td):nth-child(2),
+.compare :is(th, td):nth-child(3) { text-align: right; white-space: nowrap; }
+.compare td:nth-child(4) { white-space: nowrap; font-weight: 600; }
+.compare :is(th, td):nth-child(5) { min-width: 12em; border-inline-start: 1px solid rgba(74, 138, 125, 0.32); }
+.compare td:last-child { min-width: 14em; }
+
+@media (max-width: 650px) {
+  .mast {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mast label { min-width: 0; }
+  .dossier { padding-top: 20px; }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  /* 事实表在窄屏改为标签在上、数值在下 */
+  .sheet dl { grid-template-columns: minmax(0, 1fr); }
+  .sheet dt { padding: 10px 0 0; }
+  .sheet dd { border-top: 0; padding: 2px 0 10px; }
+  /* 横向滚动时游戏名固定在左侧 */
+  .compare thead th:first-child,
+  .compare tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--surface);
+    box-shadow: inset -1px 0 0 var(--line);
+    padding-inline-end: 0.75rem;
+  }
+  .compare tbody th { max-width: 8.5em; white-space: normal; }
+}

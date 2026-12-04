@@ -1,0 +1,12 @@
+{
+  "game": "chinese-poker",
+  "phase": "confirm",
+  "candidateCommit": "0c6ee6ea72c7310b19458a7fff63d846355e2912",
+  "policySha256": "ed85202756c5b5c3297bc03e99f304ea6f936120e15558b8561f171e670e4a18",
+  "screeningGroupCount": 16,
+  "screeningPoints": 0.5625,
+  "screeningMetricDelta": 0.25,
+  "cohortCommitment": "571338a4abc737c4edee98a6d7db688d2af7a9119bd657091f411f49714bb470",
+  "reason": "Frozen engine, eight policy regressions, deterministic contract probes and a completed 16-group screen. All 32 decisions used the production champion. Freeze before inspecting confirmation results.",
+  "approvedUtc": "2026-12-02T17:36:12.169Z"
+}

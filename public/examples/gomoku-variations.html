@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>五子棋变招复盘 · 百局会所</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./gomoku-cup.css">
+  <style>
+    .variation-boards { display: grid; gap: 1rem; margin-block: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); }
+    .variation-boards .goban { width: min(100%, 28rem); }
+    .variation-boards h3 { font-size: 1rem; }
+    .variation-boards output { display: block; margin-block: .5rem; }
+    #losses { display: flex; gap: .4rem; flex-wrap: wrap; padding: 0; list-style: none; }
+    #losses button[aria-pressed=true] { border-color: var(--accent); }
+  </style>
+  <script type="module" src="./gomoku-variations.mjs"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/#/">百局<span>会所</span></a><a class="back-link" href="./gomoku-cup.html">原赛事棋谱</a></header>
+  <main id="cup">
+    <header class="page-head"><h1 class="display-sm">五子棋变招复盘</h1>
+      <p class="lede">从损失榜选择一手，同时查看实战落子和另一合法落子。两线随后由同一档 Bot 续演四手，成五即停。</p></header>
+    <p id="loading" role="status">读取公开赛事…</p>
+    <section class="cup-board" id="study" hidden>
+      <div class="cup-tools"><label>赛事轮次 <select id="round" class="input"></select></label></div>
+      <h2 class="section-h">决策损失榜</h2>
+      <p>数值为同一行动者在行动前的最佳估值减去实战估值，使用未校准的引擎分。</p>
+      <ol id="losses"></ol>
+      <output id="origin" aria-live="polite"></output>
+      <div class="variation-boards">
+        <section><h3>实战首手 · 同级 Bot 续演</h3><div id="played"></div><output id="played-label"></output></section>
+        <section><h3>替代首手 · 同级 Bot 续演</h3><div id="alternative"></div><output id="alternative-label"></output></section>
+      </div>
+      <label class="cup-slider"><output id="position" for="ply"></output><input type="range" min="0" step="1" id="ply" aria-label="双线推演步数"></label>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "name": "德州紧凶基础策略",
+  "game": "holdem",
+  "intelligence": 7,
+  "rules": [
+    {
+      "when": {
+        "all": [
+          { "signal": "streetIndex", "op": "eq", "value": 0 },
+          { "signal": "preflopStrength", "op": "gte", "value": 0.72 },
+          { "signal": "canRaise", "op": "eq", "value": 1 }
+        ]
+      },
+      "action": "raise:half-pot"
+    },
+    {
+      "when": {
+        "all": [
+          { "signal": "streetIndex", "op": "gte", "value": 1 },
+          { "signal": "madeHandCategory", "op": "gte", "value": 3 },
+          { "signal": "handEquity", "op": "gte", "value": 0.72 },
+          { "signal": "canRaise", "op": "eq", "value": 1 }
+        ]
+      },
+      "action": "raise:pot"
+    },
+    {
+      "when": {
+        "all": [
+          { "signal": "streetIndex", "op": "gte", "value": 1 },
+          { "signal": "handEquity", "op": "gte", "value": 0.62 },
+          { "signal": "canRaise", "op": "eq", "value": 1 }
+        ]
+      },
+      "action": "raise:half-pot"
+    },
+    {
+      "when": {
+        "all": [
+          { "signal": "canFold", "op": "eq", "value": 1 },
+          { "signal": "equityEdge", "op": "lt", "value": -0.08 },
+          { "signal": "hasFlushDraw", "op": "eq", "value": 0 },
+          { "signal": "hasStraightDraw", "op": "eq", "value": 0 }
+        ]
+      },
+      "action": "fold"
+    },
+    {
+      "when": {
+        "all": [
+          { "signal": "facingBet", "op": "eq", "value": 1 },
+          { "signal": "equityEdge", "op": "gte", "value": 0.02 },
+          { "signal": "canCall", "op": "eq", "value": 1 }
+        ]
+      },
+      "action": "call"
+    },
+    {
+      "when": { "signal": "canCheck", "op": "eq", "value": 1 },
+      "action": "check"
+    }
+  ],
+  "fallback": "check"
+}

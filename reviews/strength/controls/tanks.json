@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "game": "tanks",
+  "phase": "screen",
+  "start": 0,
+  "baselineCommit": "4aab833ee2a44e0494e0549bec0caaee97d0bed3",
+  "policy": {
+    "role": "frozen-self-control",
+    "commit": "4aab833ee2a44e0494e0549bec0caaee97d0bed3",
+    "dispatch": "identical-control"
+  },
+  "design": {
+    "game": "tanks",
+    "scenario": "primary",
+    "seatCount": 4,
+    "solo": false,
+    "board": false,
+    "options": {},
+    "metricUnit": "四席终局对其他三席平均引擎分差",
+    "targets": {
+      "screen": 8,
+      "confirm": 16,
+      "reserve": 16
+    }
+  },
+  "cohortCommitment": "b3807f2ade470e6eab554812385e144667bfd0ff66b6e711a72cde4c19435172",
+  "requested": 1,
+  "registeredTarget": 8,
+  "complete": true,
+  "groups": [
+    {
+      "index": 0,
+      "sequenceCommitment": "b2cfe08661967a6699d475474f211031673b7a8d64d127bab36ed3847af7483a",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 64,
+          "moveSha256": "c8b0b6911d26f65b0434c3263bcdf1404d55d491c61ffaaf2c03762fa0698fd7",
+          "scores": [
+            189,
+            10191,
+            189,
+            10191
+          ],
+          "winners": [
+            1,
+            3
+          ],
+          "stats": {
+            "decisions": 0,
+            "champion": 0,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 0
+          },
+          "abilities": {},
+          "compared": {
+            "decisions": 0,
+            "changed": 0
+          },
+          "points": 0.16666666666667,
+          "metricDelta": -6668
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 64,
+          "moveSha256": "c8b0b6911d26f65b0434c3263bcdf1404d55d491c61ffaaf2c03762fa0698fd7",
+          "scores": [
+            189,
+            10191,
+            189,
+            10191
+          ],
+          "winners": [
+            1,
+            3
+          ],
+          "stats": {
+            "decisions": 0,
+            "champion": 0,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 0
+          },
+          "abilities": {},
+          "compared": {
+            "decisions": 0,
+            "changed": 0
+          },
+          "points": 0.83333333333333,
+          "metricDelta": 6668
+        },
+        {
+          "candidateSeat": 2,
+          "plies": 64,
+          "moveSha256": "c8b0b6911d26f65b0434c3263bcdf1404d55d491c61ffaaf2c03762fa0698fd7",
+          "scores": [
+            189,
+            10191,
+            189,
+            10191
+          ],
+          "winners": [
+            1,
+            3
+          ],
+          "stats": {
+            "decisions": 0,
+            "champion": 0,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 0
+          },
+          "abilities": {},
+          "compared": {
+            "decisions": 0,
+            "changed": 0
+          },
+          "points": 0.16666666666667,
+          "metricDelta": -6668
+        },
+        {
+          "candidateSeat": 3,
+          "plies": 64,
+          "moveSha256": "c8b0b6911d26f65b0434c3263bcdf1404d55d491c61ffaaf2c03762fa0698fd7",
+          "scores": [
+            189,
+            10191,
+            189,
+            10191
+          ],
+          "winners": [
+            1,
+            3
+          ],
+          "stats": {
+            "decisions": 0,
+            "champion": 0,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 0
+          },
+          "abilities": {},
+          "compared": {
+            "decisions": 0,
+            "changed": 0
+          },
+          "points": 0.83333333333333,
+          "metricDelta": 6668
+        }
+      ],
+      "condition": "f3d2f3f8d5d6f2c185038ac3ee67777b5df8ff00e60a1b8a5178aea9fb7c13ad",
+      "points": 0.5,
+      "metricDelta": 0
+    }
+  ],
+  "summary": {
+    "groups": 1,
+    "distinctGroups": 1,
+    "failedGroups": 0,
+    "legs": 4,
+    "meanPoints": 0.5,
+    "confidence95": [
+      0,
+      1
+    ],
+    "familywise95": [
+      0,
+      1
+    ],
+    "meanMetricDelta": 0,
+    "groupRange": [
+      0,
+      0
+    ],
+    "groupOutcomes": {
+      "above": 0,
+      "tied": 1,
+      "below": 0
+    }
+  }
+}

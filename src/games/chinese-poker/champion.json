@@ -1,0 +1,46 @@
+{
+  "id": "chinese-poker-neon-champion",
+  "game": "chinese-poker",
+  "name": "十三水 · 霓虹冠军决策器（Neon Champion）",
+  "author": "Gemini 4 Neon X High",
+  "version": "1.0.0",
+  "rulesVersion": "chinese-poker.arena-house.v1",
+  "algorithm": "基于 39 张未知牌池三分整副对偶分块（Antithetic Block Partitioning）与公共随机数（CRN）的两阶段配对差分蒙特卡洛期望净水数最大化求解器，结合分层 24 尾墩校准对手模型（75% 校准十三水分布 + 25% 现行基线启发混合）与无对象分配精确零和清算引擎（覆盖单边胜墩加分、单对打枪 ×2、4 人全垒打 ×4、倒水过滤及 11 项特殊报道权衡）。",
+  "objective": "在严格遵守竞技场十三水具名规则版（chinese-poker.arena-house.v1）与信息隔离边界的前提下，于合法动作集合内最大化己方对未知对手分布的期望净水数（expected net units per hand），覆盖 2–4 人任意席位与 allowNaturals / royalties / scoopBonus 全部公开桌规开关组合。",
+  "abilities": {
+    "informationIsolation": "仅读取本席 13 张手牌、席位数与公开桌规，绝不读取他家隐藏手牌、摆墩、随机种子或系统时钟；随机种子与席位编号无关，满足严格座位对称不变性。",
+    "zeroFoulGuarantee": "逐一从动作 ID 独立解析并精确评估 3/5/5 牌型与倒水条件（尾墩 ≥ 中墩 ≥ 头墩）；只要合法列表中存在非倒水方案，自动排除一切倒水动作。",
+    "exactRuleScoring": "内嵌与 scoring.mjs 严格等价的无分配零和结算核，精确计入头墩冲三(+2)、中墩葫芦(+1)/铁支(+7)/同花顺(+9)、尾墩铁支(+3)/同花顺(+4)、单对打枪 ×2、4 人全垒打 ×4 与 11 项特殊牌型报道阶位压制。",
+    "naturalVsPlayTradeoff": "不盲目报道或盲目放弃特殊牌型，将 natural:<CODE> 与所有常规 set:... 方案置于同一精确零和蒙特卡洛期望框架下直接比较（如三分天下在开启加分与打枪时自动识别常规摆牌显著优于报道，关闭时自动切换报道）。",
+    "varianceReduction": "利用 39 = 3×13 整副未知牌池无放回三分对偶分块与公共随机数，在 2/3 人及关打枪 4 人局中单次洗牌同时评估 3 副互斥对手手牌并消除发牌强弱波动，在 4 人开打枪局中精确模拟同桌 3 家联合牌张移除与全垒打风险。",
+    "calibratedOpponentModel": "模拟对手扫描全部 C(13,5)=1287 组 5 张手牌，按牌型分层选取最多 24 组多样化尾墩（含多花色同花、最低踢脚保留及葫芦/铁支保留中墩同花张），并采用校准后的十三水单墩胜率曲线与 25% 基线启发混合以兼顾不同风格对手。",
+    "twoStagePairedRefinement": "阶段一以 150 组整副洗牌（450 副对手手牌）评估全部候选并计算各候选与领跑者的配对差分标准误；仅对处于配对误差窗口内的前 2–4 名接近候选追加 120 组洗牌（累计最高 270 组 / 810 副对手手牌）精炼排序。"
+  },
+  "budget": {
+    "competitiveLevel": 10,
+    "stage1Shuffles": 150,
+    "stage2ShufflesMax": 120,
+    "maxTotalShuffles": 270,
+    "opponentHandsPerShuffle": 3,
+    "maxOpponentHandsEvaluated": 810,
+    "maxMcCandidates": 18,
+    "maxStage2Contenders": 4,
+    "opponentBackCandidatesCap": 24,
+    "maxMiddleFrontSplitsPerBack": 56,
+    "maxEvaluationsPerOpponentSolve": 2631,
+    "clockDependent": false,
+    "mutableCrossMatchState": false,
+    "baselineInvocationsNormalPath": 0
+  },
+  "sources": [
+    "https://github.com/brianfaires/ChinesePoker",
+    "https://wsgc.wa.gov/sites/default/files/2023-11/31_chinese-poker.pdf"
+  ],
+  "limitations": [
+    "动作空间受限于服务端传入的 legal 合法动作列表（现行 presets.mjs 常规摆墩最多提供 10 组预设），无法在合法集之外自行构造新摆墩 ID，若某极端牌局的理论全局最优摆墩未被预设生成器收录，本策略仅能在已提供合法集中选优。",
+    "蒙特卡洛抽样预算固定有界（竞技档最多 270 次整副洗牌 / 810 副对手手牌），当两个候选摆墩真实期望差距极小（如小于 0.1 水）时仍存在有限抽样估计误差。",
+    "模拟对手采用固定混合分布（75% 校准静态 EV 求解器 + 25% 基线启发求解器），未针对特定对手的历史偏置或极端非理性博弈风格做跨局在线剥削适应（同时受无跨局可变状态约束）。",
+    "单墩静态胜率曲线用于模拟对手摆牌与超限候选预筛，属于十三水经验分布的解析近似，并非离线纳什均衡全表求解结果。",
+    "十三水为单轮封闭发牌不完全信息博弈，单局或小样本实测净水数受未知发牌与 4 人全垒打高方差事件支配，必须依赖换座配对与大样本统计才能分辨真实策略优势。"
+  ]
+}

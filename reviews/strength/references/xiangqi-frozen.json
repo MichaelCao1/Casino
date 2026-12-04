@@ -1,0 +1,1093 @@
+{
+  "protocol": "offline-reference-v1",
+  "game": "xiangqi",
+  "policy": {
+    "kind": "frozen-builtin",
+    "level": 10
+  },
+  "executable": "Pikafish-Windows-x86-64-universal.exe",
+  "executableSha256": "0d57d64c212e78f96cba9e5e4f140d8872f8faa42ea631a27ab6c5db08509da3",
+  "budget": {
+    "nodes": 100000,
+    "threads": 1,
+    "hashMiB": 32
+  },
+  "complete": true,
+  "legs": [
+    {
+      "engine": "Pikafish 2026-09-06",
+      "openingIndex": 0,
+      "opening": [],
+      "localSeat": 0,
+      "localPoints": 0,
+      "plies": 32,
+      "outcome": {
+        "winners": [
+          1
+        ],
+        "scores": [
+          0,
+          1
+        ],
+        "reason": "黑方将死红方，黑方胜"
+      },
+      "moves": [
+        {
+          "seat": 0,
+          "id": "b2c2"
+        },
+        {
+          "seat": 1,
+          "id": "h7e7",
+          "depth": 16,
+          "nodes": 100048,
+          "cp": 23,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "c2c6"
+        },
+        {
+          "seat": 1,
+          "id": "e7e3",
+          "depth": 15,
+          "nodes": 100048,
+          "cp": 381,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "b0c2"
+        },
+        {
+          "seat": 1,
+          "id": "e3e5",
+          "depth": 15,
+          "nodes": 100095,
+          "cp": 395,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "a0b0"
+        },
+        {
+          "seat": 1,
+          "id": "b7e7",
+          "depth": 15,
+          "nodes": 100078,
+          "cp": 398,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "h2i2"
+        },
+        {
+          "seat": 1,
+          "id": "b9a7",
+          "depth": 15,
+          "nodes": 100042,
+          "cp": 402,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "c6g6"
+        },
+        {
+          "seat": 1,
+          "id": "h9i7",
+          "depth": 16,
+          "nodes": 100087,
+          "cp": 464,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "g6a6"
+        },
+        {
+          "seat": 1,
+          "id": "a7c8",
+          "depth": 15,
+          "nodes": 100027,
+          "cp": 479,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "a6i6"
+        },
+        {
+          "seat": 1,
+          "id": "i9h9",
+          "depth": 15,
+          "nodes": 100108,
+          "cp": 503,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "b0b8"
+        },
+        {
+          "seat": 1,
+          "id": "a9a7",
+          "depth": 14,
+          "nodes": 100021,
+          "cp": 535,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "b8c8"
+        },
+        {
+          "seat": 1,
+          "id": "h9h2",
+          "depth": 15,
+          "nodes": 100002,
+          "cp": 525,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "c8c9"
+        },
+        {
+          "seat": 1,
+          "id": "h2c2",
+          "depth": 15,
+          "nodes": 100088,
+          "cp": 627,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "c3c4"
+        },
+        {
+          "seat": 1,
+          "id": "a7d7",
+          "depth": 15,
+          "nodes": 100041,
+          "cp": 835,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "c4c5"
+        },
+        {
+          "seat": 1,
+          "id": "d7d1",
+          "depth": 16,
+          "nodes": 100044,
+          "cp": null,
+          "mate": 6
+        },
+        {
+          "seat": 0,
+          "id": "i2g2"
+        },
+        {
+          "seat": 1,
+          "id": "c2e2",
+          "depth": 83,
+          "nodes": 100062,
+          "cp": null,
+          "mate": 3
+        },
+        {
+          "seat": 0,
+          "id": "f0e1"
+        },
+        {
+          "seat": 1,
+          "id": "e2e1",
+          "depth": 245,
+          "nodes": 17817,
+          "cp": null,
+          "mate": 2
+        },
+        {
+          "seat": 0,
+          "id": "e0f0"
+        },
+        {
+          "seat": 1,
+          "id": "d1d0",
+          "depth": 245,
+          "nodes": 9810,
+          "cp": null,
+          "mate": 1
+        }
+      ]
+    },
+    {
+      "engine": "Pikafish 2026-09-06",
+      "openingIndex": 0,
+      "opening": [],
+      "localSeat": 1,
+      "localPoints": 0,
+      "plies": 35,
+      "outcome": {
+        "winners": [
+          0
+        ],
+        "scores": [
+          1,
+          0
+        ],
+        "reason": "红方将死黑方，红方胜"
+      },
+      "moves": [
+        {
+          "seat": 0,
+          "id": "b2e2",
+          "depth": 15,
+          "nodes": 100097,
+          "cp": 26,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "b7e7"
+        },
+        {
+          "seat": 0,
+          "id": "b0c2",
+          "depth": 16,
+          "nodes": 100090,
+          "cp": 46,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "b9c7"
+        },
+        {
+          "seat": 0,
+          "id": "a0b0",
+          "depth": 17,
+          "nodes": 100030,
+          "cp": 43,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "h7g7"
+        },
+        {
+          "seat": 0,
+          "id": "h0i2",
+          "depth": 14,
+          "nodes": 100077,
+          "cp": 77,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "g7g3"
+        },
+        {
+          "seat": 0,
+          "id": "h2g2",
+          "depth": 15,
+          "nodes": 100004,
+          "cp": 175,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "g3g4"
+        },
+        {
+          "seat": 0,
+          "id": "f0e1",
+          "depth": 15,
+          "nodes": 100083,
+          "cp": 201,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "h9i7"
+        },
+        {
+          "seat": 0,
+          "id": "i0h0",
+          "depth": 15,
+          "nodes": 100057,
+          "cp": 200,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "a9a7"
+        },
+        {
+          "seat": 0,
+          "id": "c3c4",
+          "depth": 15,
+          "nodes": 100024,
+          "cp": 235,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "a7b7"
+        },
+        {
+          "seat": 0,
+          "id": "e2e6",
+          "depth": 19,
+          "nodes": 100061,
+          "cp": 514,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e7e3"
+        },
+        {
+          "seat": 0,
+          "id": "c2e3",
+          "depth": 15,
+          "nodes": 100102,
+          "cp": 586,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "b7b0"
+        },
+        {
+          "seat": 0,
+          "id": "e6e4",
+          "depth": 22,
+          "nodes": 100066,
+          "cp": 591,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "b0c0"
+        },
+        {
+          "seat": 0,
+          "id": "g2e2",
+          "depth": 24,
+          "nodes": 100012,
+          "cp": null,
+          "mate": 9
+        },
+        {
+          "seat": 1,
+          "id": "g4g3"
+        },
+        {
+          "seat": 0,
+          "id": "i2g3",
+          "depth": 27,
+          "nodes": 100039,
+          "cp": null,
+          "mate": 7
+        },
+        {
+          "seat": 1,
+          "id": "e9e8"
+        },
+        {
+          "seat": 0,
+          "id": "h0h8",
+          "depth": 29,
+          "nodes": 100044,
+          "cp": null,
+          "mate": 6
+        },
+        {
+          "seat": 1,
+          "id": "e8e7"
+        },
+        {
+          "seat": 0,
+          "id": "g3f5",
+          "depth": 31,
+          "nodes": 100036,
+          "cp": null,
+          "mate": 4
+        },
+        {
+          "seat": 1,
+          "id": "e7d7"
+        },
+        {
+          "seat": 0,
+          "id": "e4d4",
+          "depth": 53,
+          "nodes": 100083,
+          "cp": null,
+          "mate": 3
+        },
+        {
+          "seat": 1,
+          "id": "c0d0"
+        },
+        {
+          "seat": 0,
+          "id": "e1d0",
+          "depth": 245,
+          "nodes": 7197,
+          "cp": null,
+          "mate": 2
+        },
+        {
+          "seat": 1,
+          "id": "i9h9"
+        },
+        {
+          "seat": 0,
+          "id": "e3d5",
+          "depth": 245,
+          "nodes": 13238,
+          "cp": null,
+          "mate": 1
+        }
+      ]
+    },
+    {
+      "engine": "Pikafish 2026-09-06",
+      "openingIndex": 1,
+      "opening": [
+        "h2e2",
+        "h9g7"
+      ],
+      "localSeat": 0,
+      "localPoints": 0,
+      "plies": 46,
+      "outcome": {
+        "winners": [
+          1
+        ],
+        "scores": [
+          0,
+          1
+        ],
+        "reason": "黑方将死红方，黑方胜"
+      },
+      "moves": [
+        {
+          "seat": 0,
+          "id": "e2g2"
+        },
+        {
+          "seat": 1,
+          "id": "b7e7",
+          "depth": 14,
+          "nodes": 100038,
+          "cp": 56,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "g2g6"
+        },
+        {
+          "seat": 1,
+          "id": "e7e3",
+          "depth": 15,
+          "nodes": 100065,
+          "cp": 299,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "h0g2"
+        },
+        {
+          "seat": 1,
+          "id": "e3e5",
+          "depth": 15,
+          "nodes": 100117,
+          "cp": 298,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "i0h0"
+        },
+        {
+          "seat": 1,
+          "id": "i9h9",
+          "depth": 15,
+          "nodes": 100068,
+          "cp": 290,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "g6g9"
+        },
+        {
+          "seat": 1,
+          "id": "f9e8",
+          "depth": 14,
+          "nodes": 100088,
+          "cp": 445,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "h0h6"
+        },
+        {
+          "seat": 1,
+          "id": "g7f5",
+          "depth": 17,
+          "nodes": 100096,
+          "cp": 513,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "h6g6"
+        },
+        {
+          "seat": 1,
+          "id": "h7e7",
+          "depth": 15,
+          "nodes": 100024,
+          "cp": 595,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "g9d9"
+        },
+        {
+          "seat": 1,
+          "id": "e8d9",
+          "depth": 15,
+          "nodes": 100099,
+          "cp": 619,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "b2b5"
+        },
+        {
+          "seat": 1,
+          "id": "f5h4",
+          "depth": 15,
+          "nodes": 100098,
+          "cp": 677,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "g6e6"
+        },
+        {
+          "seat": 1,
+          "id": "b9c7",
+          "depth": 18,
+          "nodes": 100041,
+          "cp": 759,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e6e7"
+        },
+        {
+          "seat": 1,
+          "id": "c9e7",
+          "depth": 15,
+          "nodes": 100092,
+          "cp": 771,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "g2i1"
+        },
+        {
+          "seat": 1,
+          "id": "h4f3",
+          "depth": 14,
+          "nodes": 100000,
+          "cp": 805,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "a0a2"
+        },
+        {
+          "seat": 1,
+          "id": "f3g1",
+          "depth": 15,
+          "nodes": 100028,
+          "cp": 871,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e0e1"
+        },
+        {
+          "seat": 1,
+          "id": "a9b9",
+          "depth": 14,
+          "nodes": 100030,
+          "cp": 947,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "a2b2"
+        },
+        {
+          "seat": 1,
+          "id": "h9h1",
+          "depth": 18,
+          "nodes": 100016,
+          "cp": 1406,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "e1d1"
+        },
+        {
+          "seat": 1,
+          "id": "g1f3",
+          "depth": 17,
+          "nodes": 100007,
+          "cp": 1562,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "d0e1"
+        },
+        {
+          "seat": 1,
+          "id": "d9e8",
+          "depth": 20,
+          "nodes": 100123,
+          "cp": 1658,
+          "mate": null
+        },
+        {
+          "seat": 0,
+          "id": "d1d0"
+        },
+        {
+          "seat": 1,
+          "id": "b9d9",
+          "depth": 26,
+          "nodes": 100042,
+          "cp": null,
+          "mate": 6
+        },
+        {
+          "seat": 0,
+          "id": "e1d2"
+        },
+        {
+          "seat": 1,
+          "id": "f3d2",
+          "depth": 31,
+          "nodes": 100052,
+          "cp": null,
+          "mate": 5
+        },
+        {
+          "seat": 0,
+          "id": "b2d2"
+        },
+        {
+          "seat": 1,
+          "id": "d9d2",
+          "depth": 91,
+          "nodes": 100055,
+          "cp": null,
+          "mate": 3
+        },
+        {
+          "seat": 0,
+          "id": "d0e0"
+        },
+        {
+          "seat": 1,
+          "id": "d2d1",
+          "depth": 245,
+          "nodes": 32257,
+          "cp": null,
+          "mate": 2
+        },
+        {
+          "seat": 0,
+          "id": "b0c2"
+        },
+        {
+          "seat": 1,
+          "id": "h1e1",
+          "depth": 245,
+          "nodes": 13731,
+          "cp": null,
+          "mate": 1
+        }
+      ]
+    },
+    {
+      "engine": "Pikafish 2026-09-06",
+      "openingIndex": 1,
+      "opening": [
+        "h2e2",
+        "h9g7"
+      ],
+      "localSeat": 1,
+      "localPoints": 0,
+      "plies": 55,
+      "outcome": {
+        "winners": [
+          0
+        ],
+        "scores": [
+          1,
+          0
+        ],
+        "reason": "红方将死黑方，红方胜"
+      },
+      "moves": [
+        {
+          "seat": 0,
+          "id": "c3c4",
+          "depth": 14,
+          "nodes": 100107,
+          "cp": 21,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "b7e7"
+        },
+        {
+          "seat": 0,
+          "id": "b0c2",
+          "depth": 15,
+          "nodes": 100075,
+          "cp": 51,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "b9c7"
+        },
+        {
+          "seat": 0,
+          "id": "a0b0",
+          "depth": 15,
+          "nodes": 100023,
+          "cp": 42,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "h7h1"
+        },
+        {
+          "seat": 0,
+          "id": "i0i1",
+          "depth": 14,
+          "nodes": 100092,
+          "cp": 118,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "h1h5"
+        },
+        {
+          "seat": 0,
+          "id": "g3g4",
+          "depth": 15,
+          "nodes": 100100,
+          "cp": 166,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "h5b5"
+        },
+        {
+          "seat": 0,
+          "id": "b2a2",
+          "depth": 17,
+          "nodes": 100112,
+          "cp": 206,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "b5e5"
+        },
+        {
+          "seat": 0,
+          "id": "h0g2",
+          "depth": 15,
+          "nodes": 100060,
+          "cp": 301,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "i9h9"
+        },
+        {
+          "seat": 0,
+          "id": "i1f1",
+          "depth": 16,
+          "nodes": 100039,
+          "cp": 320,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "h9h2"
+        },
+        {
+          "seat": 0,
+          "id": "c2d4",
+          "depth": 16,
+          "nodes": 100104,
+          "cp": 359,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e5e2"
+        },
+        {
+          "seat": 0,
+          "id": "c0e2",
+          "depth": 16,
+          "nodes": 100112,
+          "cp": 381,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "a9a8"
+        },
+        {
+          "seat": 0,
+          "id": "d4c6",
+          "depth": 16,
+          "nodes": 100015,
+          "cp": 373,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e7e3"
+        },
+        {
+          "seat": 0,
+          "id": "d0e1",
+          "depth": 16,
+          "nodes": 100078,
+          "cp": 432,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e3g3"
+        },
+        {
+          "seat": 0,
+          "id": "f1f7",
+          "depth": 16,
+          "nodes": 100083,
+          "cp": 504,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "c7e8"
+        },
+        {
+          "seat": 0,
+          "id": "b0b8",
+          "depth": 16,
+          "nodes": 100044,
+          "cp": 571,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "a8b8"
+        },
+        {
+          "seat": 0,
+          "id": "c6b8",
+          "depth": 15,
+          "nodes": 100032,
+          "cp": 670,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e8d6"
+        },
+        {
+          "seat": 0,
+          "id": "b8d7",
+          "depth": 22,
+          "nodes": 100091,
+          "cp": 754,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e9e8"
+        },
+        {
+          "seat": 0,
+          "id": "f7f8",
+          "depth": 21,
+          "nodes": 100051,
+          "cp": 774,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e8e7"
+        },
+        {
+          "seat": 0,
+          "id": "g2e3",
+          "depth": 20,
+          "nodes": 100050,
+          "cp": 778,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "h2h3"
+        },
+        {
+          "seat": 0,
+          "id": "d7b6",
+          "depth": 15,
+          "nodes": 100114,
+          "cp": 846,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "e6e5"
+        },
+        {
+          "seat": 0,
+          "id": "e3d5",
+          "depth": 16,
+          "nodes": 100038,
+          "cp": 987,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "g3c3"
+        },
+        {
+          "seat": 0,
+          "id": "a2a6",
+          "depth": 20,
+          "nodes": 100060,
+          "cp": 1103,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "h3d3"
+        },
+        {
+          "seat": 0,
+          "id": "a6d6",
+          "depth": 24,
+          "nodes": 100042,
+          "cp": 1271,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "d3d5"
+        },
+        {
+          "seat": 0,
+          "id": "b6d5",
+          "depth": 25,
+          "nodes": 100092,
+          "cp": 1258,
+          "mate": null
+        },
+        {
+          "seat": 1,
+          "id": "g6g5"
+        },
+        {
+          "seat": 0,
+          "id": "d6d8",
+          "depth": 33,
+          "nodes": 100071,
+          "cp": null,
+          "mate": 4
+        },
+        {
+          "seat": 1,
+          "id": "e7d7"
+        },
+        {
+          "seat": 0,
+          "id": "d5b6",
+          "depth": 87,
+          "nodes": 100030,
+          "cp": null,
+          "mate": 3
+        },
+        {
+          "seat": 1,
+          "id": "d7e7"
+        },
+        {
+          "seat": 0,
+          "id": "d8d3",
+          "depth": 245,
+          "nodes": 23269,
+          "cp": null,
+          "mate": 2
+        },
+        {
+          "seat": 1,
+          "id": "g5g4"
+        },
+        {
+          "seat": 0,
+          "id": "b6d5",
+          "depth": 245,
+          "nodes": 10543,
+          "cp": null,
+          "mate": 1
+        }
+      ]
+    }
+  ],
+  "localPoints": 0
+}

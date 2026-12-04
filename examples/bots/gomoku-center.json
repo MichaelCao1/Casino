@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "五子棋 · 占中开局",
+  "game": "gomoku",
+  "intelligence": 5,
+  "fallback": "r7c8",
+  "rules": [
+    {
+      "when": { "signal": "centerEmpty", "op": "eq", "value": 1 },
+      "action": "r7c7"
+    }
+  ]
+}

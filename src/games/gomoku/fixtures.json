@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "1.0.0",
+  "gameId": "gomoku",
+  "ruleset": "freestyle-15x15",
+  "winFixtures": [
+    {
+      "name": "horizontal_win_seat0",
+      "description": "水平五连：0号位（黑方）在第8行连续五子获胜",
+      "moves": [
+        "r7c5",
+        "r0c0",
+        "r7c6",
+        "r0c1",
+        "r7c7",
+        "r0c2",
+        "r7c8",
+        "r0c3",
+        "r7c9"
+      ],
+      "expectedOutcome": {
+        "winners": [0],
+        "scores": [1, 0],
+        "reason": "黑方五连获胜"
+      },
+      "expectedDirection": "horizontal",
+      "expectedWinningLine": [
+        { "row": 7, "col": 5 },
+        { "row": 7, "col": 6 },
+        { "row": 7, "col": 7 },
+        { "row": 7, "col": 8 },
+        { "row": 7, "col": 9 }
+      ]
+    },
+    {
+      "name": "vertical_win_seat1",
+      "description": "垂直五连：1号位（白方）在第8列连续五子获胜",
+      "moves": [
+        "r0c0",
+        "r3c7",
+        "r0c1",
+        "r4c7",
+        "r0c2",
+        "r5c7",
+        "r0c3",
+        "r6c7",
+        "r14c14",
+        "r7c7"
+      ],
+      "expectedOutcome": {
+        "winners": [1],
+        "scores": [0, 1],
+        "reason": "白方五连获胜"
+      },
+      "expectedDirection": "vertical",
+      "expectedWinningLine": [
+        { "row": 3, "col": 7 },
+        { "row": 4, "col": 7 },
+        { "row": 5, "col": 7 },
+        { "row": 6, "col": 7 },
+        { "row": 7, "col": 7 }
+      ]
+    },
+    {
+      "name": "diag_down_win_seat0_middle",
+      "description": "主对角线五连：0号位（黑方）填补中空成五获胜",
+      "moves": [
+        "r4c4",
+        "r14c0",
+        "r5c5",
+        "r14c1",
+        "r7c7",
+        "r14c2",
+        "r8c8",
+        "r14c3",
+        "r6c6"
+      ],
+      "expectedOutcome": {
+        "winners": [0],
+        "scores": [1, 0],
+        "reason": "黑方五连获胜"
+      },
+      "expectedDirection": "diag-down",
+      "expectedWinningLine": [
+        { "row": 4, "col": 4 },
+        { "row": 5, "col": 5 },
+        { "row": 6, "col": 6 },
+        { "row": 7, "col": 7 },
+        { "row": 8, "col": 8 }
+      ]
+    },
+    {
+      "name": "diag_up_win_seat1_edge",
+      "description": "反对角线五连：1号位（白方）沿左上角边界五连获胜",
+      "moves": [
+        "r14c14",
+        "r0c4",
+        "r14c13",
+        "r1c3",
+        "r14c12",
+        "r2c2",
+        "r14c11",
+        "r3c1",
+        "r13c14",
+        "r4c0"
+      ],
+      "expectedOutcome": {
+        "winners": [1],
+        "scores": [0, 1],
+        "reason": "白方五连获胜"
+      },
+      "expectedDirection": "diag-up",
+      "expectedWinningLine": [
+        { "row": 0, "col": 4 },
+        { "row": 1, "col": 3 },
+        { "row": 2, "col": 2 },
+        { "row": 3, "col": 1 },
+        { "row": 4, "col": 0 }
+      ]
+    },
+    {
+      "name": "overline_six_win_seat0",
+      "description": "自由规则长连判胜：0号位（黑方）水平填缺成六连获胜",
+      "moves": [
+        "r7c3",
+        "r1c0",
+        "r7c4",
+        "r1c1",
+        "r7c5",
+        "r1c2",
+        "r7c7",
+        "r1c3",
+        "r7c8",
+        "r2c0",
+        "r7c6"
+      ],
+      "expectedOutcome": {
+        "winners": [0],
+        "scores": [1, 0],
+        "reason": "黑方长连获胜（6连）"
+      },
+      "expectedDirection": "horizontal",
+      "expectedWinningLine": [
+        { "row": 7, "col": 3 },
+        { "row": 7, "col": 4 },
+        { "row": 7, "col": 5 },
+        { "row": 7, "col": 6 },
+        { "row": 7, "col": 7 },
+        { "row": 7, "col": 8 }
+      ]
+    },
+    {
+      "name": "overline_seven_win_seat0_diag",
+      "description": "自由规则长连判胜：0号位（黑方）斜线填缺成七连获胜",
+      "moves": [
+        "r4c4",
+        "r0c14",
+        "r5c5",
+        "r0c13",
+        "r6c6",
+        "r0c12",
+        "r8c8",
+        "r0c11",
+        "r9c9",
+        "r1c14",
+        "r10c10",
+        "r1c13",
+        "r7c7"
+      ],
+      "expectedOutcome": {
+        "winners": [0],
+        "scores": [1, 0],
+        "reason": "黑方长连获胜（7连）"
+      },
+      "expectedDirection": "diag-down",
+      "expectedWinningLine": [
+        { "row": 4, "col": 4 },
+        { "row": 5, "col": 5 },
+        { "row": 6, "col": 6 },
+        { "row": 7, "col": 7 },
+        { "row": 8, "col": 8 },
+        { "row": 9, "col": 9 },
+        { "row": 10, "col": 10 }
+      ]
+    }
+  ],
+  "drawFixture": {
+    "name": "full_board_draw_225",
+    "description": "15x15满盘和棋：4x4周期无四连平铺（113黑+112白，任意方向最长连子<=3）",
+    "periodicTile4x4": [
+      [1, 1, 0, 0],
+      [0, 0, 1, 1],
+      [1, 0, 0, 1],
+      [0, 1, 1, 0]
+    ],
+    "expectedMoveCount": 225,
+    "expectedOutcome": {
+      "winners": [],
+      "scores": [0.5, 0.5],
+      "reason": "满盘和棋"
+    }
+  },
+  "tacticalFixtures": [
+    {
+      "name": "immediate_win_beats_block",
+      "description": "双方均有四连时优先完成己方五连绝杀",
+      "moves": [
+        "r7c4",
+        "r7c3",
+        "r7c5",
+        "r6c3",
+        "r7c6",
+        "r5c3",
+        "r7c7",
+        "r4c3"
+      ],
+      "expectedTurn": 0,
+      "expectedBotActions": ["r7c8"]
+    },
+    {
+      "name": "must_block_gapped_four",
+      "description": "必须防守对手跳冲四（XX.XX）唯一胜点",
+      "moves": [
+        "r7c5",
+        "r6c5",
+        "r7c6",
+        "r6c6",
+        "r7c8",
+        "r5c5",
+        "r7c9"
+      ],
+      "expectedTurn": 1,
+      "expectedBotActions": ["r7c7"]
+    },
+    {
+      "name": "create_unstoppable_open_four",
+      "description": "己方活三直接延伸为必胜活四",
+      "moves": [
+        "r7c6",
+        "r0c0",
+        "r7c7",
+        "r0c1",
+        "r7c8",
+        "r1c0"
+      ],
+      "expectedTurn": 0,
+      "expectedBotActions": ["r7c5", "r7c9"]
+    },
+    {
+      "name": "block_opponent_open_three",
+      "description": "抢先封堵对手活三防止形成活四",
+      "moves": [
+        "r7c6",
+        "r4c4",
+        "r7c7",
+        "r10c10",
+        "r7c8"
+      ],
+      "expectedTurn": 1,
+      "expectedBotActions": ["r7c5", "r7c9"]
+    },
+    {
+      "name": "four_three_fork_tactic",
+      "description": "构造冲四兼活三（四三杀棋）",
+      "moves": [
+        "r7c5",
+        "r7c4",
+        "r7c6",
+        "r0c0",
+        "r7c8",
+        "r0c1",
+        "r6c7",
+        "r1c0",
+        "r8c7",
+        "r1c1"
+      ],
+      "expectedTurn": 0,
+      "expectedBotActions": ["r7c7"]
+    }
+  ]
+}

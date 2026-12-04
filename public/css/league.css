@@ -1,0 +1,139 @@
+/* 排名联赛：开发者排名、参赛、公开排名局。全部限定在 .league 内，沿用 styles.css 令牌。 */
+.league { min-width: 0; }
+.league-roster ol { display: flex; flex-wrap: wrap; gap: .4rem 1rem; list-style: none; margin: 0 0 .65rem; padding: 0; }
+.league-roster li { max-width: 100%; overflow-wrap: anywhere; }
+.league button.seat-name { min-height: 24px; background: transparent; color: inherit; border: 0; padding: 0; font-family: inherit; cursor: pointer; }
+.league .seat-name .seat-no { flex: none; }
+.league .seat-name .seat-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.league .dock { position: static; }
+.league .dock:empty { display: none; }
+.league .league-head, .league-actions, .league-filters { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+.league .league-head { justify-content: space-between; align-items: end; row-gap: .5rem; }
+.league .league-head > .back-link { margin: 0; color: var(--accent); }
+.league .league-head > .back-link:hover { color: #ffd27a; }
+
+/* 标签：小号粗体灰字，控件本身保持正文字号 */
+.league .league-filters label, .league .league-form label { display: grid; gap: .32rem; min-width: 0; font-size: var(--text-sm); font-weight: 700; color: var(--muted); }
+.league label > .input { font-size: var(--text-body); font-weight: 400; color: var(--text); }
+
+/* 页头下的玩法与筛选：一条成组的托盘 */
+.league > .page-head { margin-bottom: 1.25rem; }
+.league > .league-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.75rem), 1fr));
+  gap: .75rem 1rem;
+  align-items: end;
+  margin: 0 0 1.25rem;
+  padding: .875rem 1rem 1rem;
+  background: rgba(0, 0, 0, .2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.league .league-panel .league-filters { align-items: end; margin: 1rem 0 .5rem; }
+.league .league-panel .league-filters > label { flex: 1 1 14rem; max-width: 26rem; }
+
+/* 面板 */
+.league .league-panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(.875rem, 2.2vw, 1.5rem); min-width: 0; margin-block: 0 1rem; }
+.league .league-panel > .league-head { margin-bottom: .5rem; }
+.league .league-panel > .league-head .section-h { margin: 0; }
+.league .league-panel > p.muted { max-width: 72ch; font-size: var(--text-sm); line-height: 1.7; }
+.league .league-panel :is(p, li, h2, h3, summary) { overflow-wrap: anywhere; }
+.league .league-panel h3.section-h { font-size: var(--text-body); margin: 1.5rem 0 .25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.league .league-panel [role=status] { display: block; margin-top: .5rem; font-size: var(--text-sm); }
+.league :not(.league-actions, .league-filters) > .btn + .btn { margin-inline-start: .5rem; }
+.league .league-actions { margin-block: .75rem; }
+.league .league-actions > .btn { white-space: normal; text-align: left; max-width: 100%; }
+
+/* 排名表：横向收纳，两侧滚动阴影提示还有列 */
+.league .league-data {
+  overflow-x: auto;
+  margin-top: 1rem;
+  overscroll-behavior-x: contain;
+  background:
+    linear-gradient(90deg, var(--surface) 35%, rgba(22, 58, 52, 0)) left / 2.5rem 100%,
+    linear-gradient(270deg, var(--surface) 35%, rgba(22, 58, 52, 0)) right / 2.5rem 100%,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .42), transparent) left / .9rem 100%,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .42), transparent) right / .9rem 100%;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+.league .league-data table { min-width: 46rem; }
+.league .league-data th, .league .league-data td { vertical-align: baseline; padding: .7rem .875rem; }
+.league .league-data thead th { vertical-align: bottom; font-size: var(--text-sm); color: var(--muted); padding-block: .5rem .6rem; border-bottom: 1px solid var(--line-strong); }
+.league .league-data tbody tr { transition: background-color 140ms var(--ease); }
+.league .league-data tbody tr:hover { background-color: rgba(255, 255, 255, .035); }
+.league .league-data tbody tr:last-child > * { border-bottom: 0; }
+/* 数字列右对齐；“已结算 · 胜和负”与“区间估计”两组之间用细线分组 */
+.league .league-data :is(th, td):nth-child(n+3) { text-align: right; }
+.league .league-data :is(th, td):nth-child(3),
+.league .league-data :is(th, td):nth-child(5) { border-inline-start: 1px solid rgba(74, 138, 125, .32); }
+.league .league-data td { font-weight: 600; color: var(--text); }
+.league .league-data :is(th, td):first-child { width: 3.5rem; padding-inline-start: .25rem; }
+.league .league-data td:first-child { font-weight: 700; }
+.league .league-data small { display: block; margin-top: .15rem; color: var(--muted); font-size: .8125rem; font-weight: 400; line-height: 1.45; max-width: 24rem; overflow-wrap: anywhere; white-space: normal; }
+.league .league-data td small { white-space: nowrap; max-width: none; }
+.league .league-data small[title] { font-family: var(--font-code); }
+/* 参赛者列：名字是主信息，作者与指纹降级为两行注记 */
+.league .league-data tbody th { white-space: normal; text-align: left; width: 30%; min-width: 13rem; }
+.league .league-data tbody th > .btn {
+  min-height: 2.75rem; max-width: 100%; padding: 0;
+  justify-content: flex-start; text-align: left; white-space: normal;
+  font-size: var(--text-body); color: var(--text);
+  background: none; border: 0; box-shadow: none;
+  text-decoration: underline; text-decoration-color: rgba(255, 182, 39, .4); text-underline-offset: 4px;
+}
+.league .league-data tbody th > .btn:hover { color: var(--accent); background: none; text-decoration-color: currentColor; }
+
+/* 列表：分隔行；链接把可点区域撑到整行高度 */
+.league .table-list { margin: .5rem 0 0; padding-left: 1.4rem; }
+.league .table-list li { margin: 0; padding: .6rem 0; line-height: 1.6; border-bottom: 1px solid rgba(46, 99, 89, .6); }
+.league .table-list li:last-child { border-bottom: 0; }
+.league .table-list li::marker { color: var(--muted); font-size: var(--text-sm); }
+.league .table-list .back-link { display: inline; min-height: 0; margin: 0; padding-block: .55rem; color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255, 182, 39, .45); }
+.league .table-list .back-link:hover { color: #ffd27a; text-decoration-color: currentColor; }
+.league .table-list .btn { white-space: normal; text-align: left; justify-content: flex-start; max-width: 100%; padding: .35rem .75rem; font-weight: 600; margin-inline-end: .25rem; }
+
+/* 折叠区 */
+.league details > summary { padding-block: .6rem; width: fit-content; max-width: 100%; cursor: pointer; font-weight: 700; color: var(--accent); }
+.league details > summary::marker { color: var(--accent); }
+
+/* 参赛表单 */
+.league .league-form { display: grid; gap: .875rem; max-width: 48rem; margin-block: 1rem; }
+.league .league-form > .btn { justify-self: start; }
+.league .league-form textarea { min-height: 12rem; font-family: var(--font-code); font-size: var(--text-sm); line-height: 1.55; tab-size: 2; }
+.league input[type=file].input { padding-block: .45rem; }
+.league input[type=file]::file-selector-button { font: inherit; font-weight: 700; color: var(--text); background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: .3rem .75rem; margin-inline-end: .75rem; cursor: pointer; }
+.league .league-private { border-inline-start: 3px solid var(--accent); padding-inline-start: .8rem; }
+.league [role=alert]:empty { display: none; }
+
+/* 排名局页面 */
+.league.match > .page-head { display: grid; gap: .25rem; }
+.league.match > .page-head > .back-link { justify-self: start; margin-bottom: .25rem; }
+.league.match > .page-head > [role=status] { color: var(--muted); font-weight: 600; }
+.league.match .league-panel > p.muted:first-child { font-weight: 700; }
+.league .league-stage { min-height: 6rem; margin-top: .75rem; }
+.league output { display: block; margin: .75rem 0 .5rem; font-size: var(--text-sm); font-weight: 700; color: var(--muted); }
+
+/* 当前估计：带金色侧线的浅底行，区别于下方已结算的历史流水 */
+.league .public-monitor { display: grid; gap: .75rem; min-width: 0; }
+.league .public-monitor > p:first-child { font-size: var(--text-sm); font-weight: 700; }
+.league .public-monitor > p { max-width: 72ch; }
+.league .public-monitor h3 { font-size: var(--text-body); margin-top: .5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.league .monitor-seats { list-style: none; margin: 0; padding: 0; display: grid; gap: .375rem; }
+.league .monitor-seats li { padding: .6rem .875rem; border: 0; border-inline-start: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: rgba(0, 0, 0, .2); }
+.league .monitor-seats strong { color: var(--text); }
+.league .monitor-drops { margin-top: 0; }
+
+/* 窄屏：参赛者列横向滚动时固定在左侧 */
+@media (max-width: 899px) {
+  .league .league-data th:nth-child(2) { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: inset -1px 0 0 var(--line); }
+  .league .league-data tbody tr:hover > th { background: #1e413b; }
+  .league .league-data tbody th { width: auto; min-width: 10.5rem; max-width: 12rem; }
+}
+@media (max-width: 650px) {
+  .topbar .nav { max-width: 100%; flex-wrap: wrap; }
+  .league .league-filters select { max-width: 100%; }
+  .league .league-data { max-width: 100%; }
+  .league > .league-filters { padding: .75rem; }
+  .league .league-panel .league-filters > label { flex-basis: 100%; max-width: none; }
+}

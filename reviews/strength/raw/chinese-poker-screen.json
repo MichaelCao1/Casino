@@ -1,0 +1,1507 @@
+{
+  "schemaVersion": 1,
+  "game": "chinese-poker",
+  "phase": "screen",
+  "start": 0,
+  "baselineCommit": "4aab833ee2a44e0494e0549bec0caaee97d0bed3",
+  "policy": {
+    "role": "candidate",
+    "commit": "0c6ee6ea72c7310b19458a7fff63d846355e2912",
+    "policySha256": "ed85202756c5b5c3297bc03e99f304ea6f936120e15558b8561f171e670e4a18",
+    "version": "1.0.0",
+    "productFingerprint": "f6ccbc103f2ca5332727f5cf0f20bbb053d36f15a81ff824d1a0530bd7c2d7e5",
+    "dispatch": "deployment-worker",
+    "runtimeCommit": "0408a74370252ffdb4f5a7907a2ef3e944488358",
+    "budgetMs": 650
+  },
+  "design": {
+    "game": "chinese-poker",
+    "scenario": "primary",
+    "seatCount": 2,
+    "solo": false,
+    "board": false,
+    "options": {},
+    "metricUnit": "双人单副结算分差",
+    "targets": {
+      "screen": 16,
+      "confirm": 48,
+      "reserve": 48
+    }
+  },
+  "cohortCommitment": "b3807f2ade470e6eab554812385e144667bfd0ff66b6e711a72cde4c19435172",
+  "requested": 16,
+  "registeredTarget": 16,
+  "complete": true,
+  "groups": [
+    {
+      "index": 0,
+      "sequenceCommitment": "33e4e8febdca952f843e159179896220b3207c1a3cd8daa90c339768e0df5ef0",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "3d1cac9451b3342223ceb34f95a4ebf34045370ea17bd6cdfc7455d2820562ac",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 77.6
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:JH,JC,TC|6C,5H,3H,3C,3D|AD,KD,TD,8D,4D",
+            "set:KS,9D,2D|JS,TS,8S,6S,5S|QH,TH,7H,6H,4H"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "3d1cac9451b3342223ceb34f95a4ebf34045370ea17bd6cdfc7455d2820562ac",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 26.6
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 0,
+          "metricDelta": -2,
+          "moveIds": [
+            "set:JH,JC,TC|6C,5H,3H,3C,3D|AD,KD,TD,8D,4D",
+            "set:KS,9D,2D|JS,TS,8S,6S,5S|QH,TH,7H,6H,4H"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "33e4e8febdca952f843e159179896220b3207c1a3cd8daa90c339768e0df5ef0",
+      "points": 0.5,
+      "metricDelta": 0
+    },
+    {
+      "index": 1,
+      "sequenceCommitment": "d4e010ffbe68a5e36ffc32ca4f9c6902d177f47dbd54dccd525774e9dde89d5b",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "791db5cd2b47d6e839fe368d3ac382a0f451cf74cad849a367d7b1676d06c42f",
+          "scores": [
+            -1,
+            1
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 46.7
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 0,
+          "metricDelta": -2,
+          "moveIds": [
+            "set:KC,2H,2D|JH,JD,8C,7H,3C|AS,QS,8S,6S,3S",
+            "set:TS,9H,9D|AH,AC,QH,4C,2S|8D,7S,6H,5D,4S"
+          ],
+          "finishReason": "1号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "791db5cd2b47d6e839fe368d3ac382a0f451cf74cad849a367d7b1676d06c42f",
+          "scores": [
+            -1,
+            1
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 45.7
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:KC,2H,2D|JH,JD,8C,7H,3C|AS,QS,8S,6S,3S",
+            "set:TS,9H,9D|AH,AC,QH,4C,2S|8D,7S,6H,5D,4S"
+          ],
+          "finishReason": "1号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "d4e010ffbe68a5e36ffc32ca4f9c6902d177f47dbd54dccd525774e9dde89d5b",
+      "points": 0.5,
+      "metricDelta": 0
+    },
+    {
+      "index": 2,
+      "sequenceCommitment": "a3e10ef5fd22618edfae701707a14ec38baa774784fc6f2dd206f8b5defb7bd4",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "a3341364ef974b6b12c5ced49314ecd2eb642923284a03ecc8d82eac8c08af9d",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 26.5
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:AH,AD,JC|TD,7D,2S,2H,2D|KS,JS,7S,6S,5S",
+            "set:AS,QH,2C|TS,TC,9S,9C,5C|4S,4H,4D,3S,3H"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "a3341364ef974b6b12c5ced49314ecd2eb642923284a03ecc8d82eac8c08af9d",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 46.8
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 0,
+          "metricDelta": -2,
+          "moveIds": [
+            "set:AH,AD,JC|TD,7D,2S,2H,2D|KS,JS,7S,6S,5S",
+            "set:AS,QH,2C|TS,TC,9S,9C,5C|4S,4H,4D,3S,3H"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "a3e10ef5fd22618edfae701707a14ec38baa774784fc6f2dd206f8b5defb7bd4",
+      "points": 0.5,
+      "metricDelta": 0
+    },
+    {
+      "index": 3,
+      "sequenceCommitment": "ab65537874c293623815b97a274436f8a4ba65b8546d30184fbce4bfee37da49",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "6a30c907cf97794ca64e65e7d69deb24ac4d194562bd4c6de7ef2c3bda609d4b",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 26.5
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:QS,JS,JC|KS,KC,8H,5D,3C|9S,9H,4S,4H,2S",
+            "set:AS,6S,6C|9D,7H,7D,5S,3D|QH,JH,TD,9C,8S"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "f32dbace268925b39af57c9cb037380c13c475bbf2acbd0de463b59b394b78fe",
+          "scores": [
+            -1,
+            1
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 44.8
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 1
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:QS,JS,JC|KS,KC,8H,5D,3C|9S,9H,4S,4H,2S",
+            "set:AS,9D,3D|7H,7D,6S,6C,5S|QH,JH,TD,9C,8S"
+          ],
+          "finishReason": "1号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "ab65537874c293623815b97a274436f8a4ba65b8546d30184fbce4bfee37da49",
+      "points": 1,
+      "metricDelta": 2
+    },
+    {
+      "index": 4,
+      "sequenceCommitment": "b0f4c2946dbd3ad494841ccf474a0cb714322bd46382ed5cbeb5a3da2d71bdd4",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "00fe5c9b01655298d4f7783cb1e7e6aa2285afaccabf69ced51880b8e869352e",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 46.4
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:KH,KC,JD|7S,7H,7D,6H,5C|TS,TH,TC,4H,4D",
+            "set:9H,2C,2D|AS,5H,4C,3C,2H|QH,JH,TD,9S,8H"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "00fe5c9b01655298d4f7783cb1e7e6aa2285afaccabf69ced51880b8e869352e",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 25.9
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 0,
+          "metricDelta": -2,
+          "moveIds": [
+            "set:KH,KC,JD|7S,7H,7D,6H,5C|TS,TH,TC,4H,4D",
+            "set:9H,2C,2D|AS,5H,4C,3C,2H|QH,JH,TD,9S,8H"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "b0f4c2946dbd3ad494841ccf474a0cb714322bd46382ed5cbeb5a3da2d71bdd4",
+      "points": 0.5,
+      "metricDelta": 0
+    },
+    {
+      "index": 5,
+      "sequenceCommitment": "351456acf023c7af55c38dc06a2e8d166c39ab4f2e7fa0cd18ff435ee0ba5a1b",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "b3a0425640a687114511ecc7c58085df8669c045b6dc213308dee128593cb991",
+          "scores": [
+            6,
+            -6
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 47
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 1,
+          "metricDelta": 12,
+          "moveIds": [
+            "set:AH,AD,KD|6S,4S,4C,4D,3C|8S,8C,8D,2H,2C",
+            "set:QC,JD,3H|TH,9H,7H,6C,6D|AS,JS,9S,5S,2S"
+          ],
+          "finishReason": "0号位获胜（净胜 +6 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "b3a0425640a687114511ecc7c58085df8669c045b6dc213308dee128593cb991",
+          "scores": [
+            6,
+            -6
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 44.4
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 0,
+          "metricDelta": -12,
+          "moveIds": [
+            "set:AH,AD,KD|6S,4S,4C,4D,3C|8S,8C,8D,2H,2C",
+            "set:QC,JD,3H|TH,9H,7H,6C,6D|AS,JS,9S,5S,2S"
+          ],
+          "finishReason": "0号位获胜（净胜 +6 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "351456acf023c7af55c38dc06a2e8d166c39ab4f2e7fa0cd18ff435ee0ba5a1b",
+      "points": 0.5,
+      "metricDelta": 0
+    },
+    {
+      "index": 6,
+      "sequenceCommitment": "318a1040d55fd59eb064c86e72e99a79ddcc01c84e93e4287c06306145d8c658",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "57b40656d49700d81399688a1443307650310c5a23977b53c325448b23f779af",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 26.4
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:6D,2C,2D|AH,QH,JH,6H,5H|AS,KS,6S,4S,2S",
+            "set:KH,TS,6C|JS,JC,8H,5S,5D|4H,4C,4D,3S,3H"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "392a1dd9da96f5e5e5a1c654a1d01e94bea80eb5d1953e7c9628beab5fbc4da7",
+          "scores": [
+            -1,
+            1
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 45.6
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 1
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:6D,2C,2D|AH,QH,JH,6H,5H|AS,KS,6S,4S,2S",
+            "set:KH,5S,5D|JS,JC,TS,8H,6C|4H,4C,4D,3S,3H"
+          ],
+          "finishReason": "1号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "318a1040d55fd59eb064c86e72e99a79ddcc01c84e93e4287c06306145d8c658",
+      "points": 1,
+      "metricDelta": 2
+    },
+    {
+      "index": 7,
+      "sequenceCommitment": "7571679f34bc25470e1d2208d15e86bacfce4cea7d824bd22c858d65c4f05977",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "e2c683a44dafb6b2f341a5123176641f0e8791ecd085d3b97f22f356e060bc4c",
+          "scores": [
+            -6,
+            6
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 44.5
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 1
+          },
+          "points": 0,
+          "metricDelta": -12,
+          "moveIds": [
+            "set:AC,7C,7D|QH,QD,JH,TD,9D|KS,KH,5S,4H,3S",
+            "set:KC,KD,TH|9S,5C,5D,3H,3C|AH,8H,8D,2S,2C"
+          ],
+          "finishReason": "1号位获胜（净胜 +6 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "e5ef2bf9ce657dc2726a4051596392cb59b42326d798560b8b0edc0846d8aef9",
+          "scores": [
+            -1,
+            1
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 45.8
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 1
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:AC,KH,3S|QD,7C,7D,5S,4H|KS,QH,JH,TD,9D",
+            "set:KC,KD,TH|9S,5C,5D,2S,2C|AH,8H,8D,3H,3C"
+          ],
+          "finishReason": "1号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "7571679f34bc25470e1d2208d15e86bacfce4cea7d824bd22c858d65c4f05977",
+      "points": 0.5,
+      "metricDelta": -5
+    },
+    {
+      "index": 8,
+      "sequenceCommitment": "be16b2836f4242bc66b63d368b267dd3c313b6154ebb266347def6704120c985",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "95e4df56aabc975c2adaab734b19ddc9962d6cb1c3245265e6768800de648756",
+          "scores": [
+            -1,
+            1
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 25.4
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 0,
+          "metricDelta": -2,
+          "moveIds": [
+            "set:9S,9D,5S|6C,6D,4S,3S,3H|KH,KC,TC,2H,2C",
+            "set:KD,QC,QD|AS,AD,TD,5H,4H|8S,8H,7H,7C,7D"
+          ],
+          "finishReason": "1号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "b6fbf4f533e178f1ed7a7db5d2e96a1f59ce276c04450fda5b5044bf39e85b4e",
+          "scores": [
+            -1,
+            1
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 46.4
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 1
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:9S,9D,5S|6C,6D,4S,3S,3H|KH,KC,TC,2H,2C",
+            "set:QC,QD,TD|AS,AD,KD,5H,4H|8S,8H,7H,7C,7D"
+          ],
+          "finishReason": "1号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "be16b2836f4242bc66b63d368b267dd3c313b6154ebb266347def6704120c985",
+      "points": 0.5,
+      "metricDelta": 0
+    },
+    {
+      "index": 9,
+      "sequenceCommitment": "5be43f46d7322762c210457e3500a39c5f33c9418ce10ed9f21f781107cc09af",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "46542adc8d7cbb248bba1bfa16db772b6a803c261ea512950edb715370e20dea",
+          "scores": [
+            -1,
+            1
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 25
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 1
+          },
+          "points": 0,
+          "metricDelta": -2,
+          "moveIds": [
+            "set:TC,2S,2D|9C,5S,5D,4S,3C|AH,JD,8S,6S,6H",
+            "set:KD,JC,3S|TS,9S,7S,7C,7D|KH,QH,9H,5H,4H"
+          ],
+          "finishReason": "1号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "0ed6d9809a4049abb31d3a791cc57b421834b4862cde3c07ff6f836da184c856",
+          "scores": [
+            -6,
+            6
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 25.7
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 1,
+          "metricDelta": 12,
+          "moveIds": [
+            "set:JD,TC,2D|AH,9C,6H,5D,3C|8S,6S,5S,4S,2S",
+            "set:KD,JC,3S|TS,9S,7S,7C,7D|KH,QH,9H,5H,4H"
+          ],
+          "finishReason": "1号位获胜（净胜 +6 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "5be43f46d7322762c210457e3500a39c5f33c9418ce10ed9f21f781107cc09af",
+      "points": 0.5,
+      "metricDelta": 5
+    },
+    {
+      "index": 10,
+      "sequenceCommitment": "20788bd14991e8bd427fe47cbda75cccf9262cfd32f12b5b3e4131ea886e78d1",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "68d7be80a5271b8552e07fe29f88401ad20a1c8fa96e7b582e7c8e08c6b7accd",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 45.4
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 1
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:AS,AD,KD|QH,QC,QD,TH,6C|7S,6H,5C,4C,3H",
+            "set:JS,JH,7H|KH,KC,QS,4S,3D|TS,TC,8S,8H,8C"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "a8feaf112439e922a60b727083b3e4affe20af780efa8b913f945702a6028916",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 47
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 0,
+          "metricDelta": -2,
+          "moveIds": [
+            "set:KD,TH,6C|7S,6H,5C,4C,3H|AS,AD,QH,QC,QD",
+            "set:JS,JH,7H|KH,KC,QS,4S,3D|TS,TC,8S,8H,8C"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "20788bd14991e8bd427fe47cbda75cccf9262cfd32f12b5b3e4131ea886e78d1",
+      "points": 0.5,
+      "metricDelta": 0
+    },
+    {
+      "index": 11,
+      "sequenceCommitment": "4919421d6d1bc6dc4edc1adfe48fd65a11bd50943f4b55e570c4656fe0da7ecd",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "a748b9ad2d5b7d9737bdcf933ada8a20ad10ad2b7094a2317318863bf11b381a",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 45.5
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 1
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:AC,QC,3H|KS,KD,TC,9C,4S|TH,9S,8C,7D,6S",
+            "set:AD,JS,JC|KC,QS,QD,9H,8S|6D,5D,4D,3C,2C"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "94a1bff899fee5077cfec1176cdeb1301ec9ed37a3299965aa3e667db9222bde",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 44.9
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 0,
+          "metricDelta": -2,
+          "moveIds": [
+            "set:TH,9S,3H|KS,KD,7D,6S,4S|AC,QC,TC,9C,8C",
+            "set:AD,JS,JC|KC,QS,QD,9H,8S|6D,5D,4D,3C,2C"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "4919421d6d1bc6dc4edc1adfe48fd65a11bd50943f4b55e570c4656fe0da7ecd",
+      "points": 0.5,
+      "metricDelta": 0
+    },
+    {
+      "index": 12,
+      "sequenceCommitment": "aa3637935952ed82c4259e60e7316befd0a06e9a57eb7ec16d867193c9e36931",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "fcc2f6092170afec38e42d6a1b96c61e30132ea66c6fa8269eb890a247071b66",
+          "scores": [
+            -6,
+            6
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 44.2
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 0,
+          "metricDelta": -12,
+          "moveIds": [
+            "set:AC,TD,3D|QS,QD,8C,6C,4S|AH,KH,9H,8H,2H",
+            "set:AS,KD,6S|8S,8D,7D,4C,4D|TS,TH,TC,3S,3C"
+          ],
+          "finishReason": "1号位获胜（净胜 +6 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "fcc2f6092170afec38e42d6a1b96c61e30132ea66c6fa8269eb890a247071b66",
+          "scores": [
+            -6,
+            6
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 25.3
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 1,
+          "metricDelta": 12,
+          "moveIds": [
+            "set:AC,TD,3D|QS,QD,8C,6C,4S|AH,KH,9H,8H,2H",
+            "set:AS,KD,6S|8S,8D,7D,4C,4D|TS,TH,TC,3S,3C"
+          ],
+          "finishReason": "1号位获胜（净胜 +6 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "aa3637935952ed82c4259e60e7316befd0a06e9a57eb7ec16d867193c9e36931",
+      "points": 0.5,
+      "metricDelta": 0
+    },
+    {
+      "index": 13,
+      "sequenceCommitment": "c7671d69fb57589bcdb5834a2c28587775cf03cbcd5e45d8adca875d38c1daa5",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "ee7e13f41ef9e35b48ca67e12c6e6392905e4bfc01799c806661a6ae330cf215",
+          "scores": [
+            4,
+            -4
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 25.4
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            },
+            "可报特殊牌型时申报": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 1,
+          "metricDelta": 8,
+          "moveIds": [
+            "natural:THREE_STRAIGHTS",
+            "set:AH,7H,2D|6D,4S,4H,4D,3H|KC,QC,9C,8C,7C"
+          ],
+          "finishReason": "0号位获胜（净胜 +4 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "ee7e13f41ef9e35b48ca67e12c6e6392905e4bfc01799c806661a6ae330cf215",
+          "scores": [
+            4,
+            -4
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 25.3
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 0,
+          "metricDelta": -8,
+          "moveIds": [
+            "natural:THREE_STRAIGHTS",
+            "set:AH,7H,2D|6D,4S,4H,4D,3H|KC,QC,9C,8C,7C"
+          ],
+          "finishReason": "0号位获胜（净胜 +4 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "c7671d69fb57589bcdb5834a2c28587775cf03cbcd5e45d8adca875d38c1daa5",
+      "points": 0.5,
+      "metricDelta": 0
+    },
+    {
+      "index": 14,
+      "sequenceCommitment": "e7115f6a8e44be97b47ccc8105d1996c842d4d68c4e234ba21d7910550d7f970",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "057be0e010e348f0d7316132c07f37df089731b55a138451932d9cb21e038db0",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 45.7
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 1,
+          "metricDelta": 2,
+          "moveIds": [
+            "set:KS,KH,JC|9S,9H,8H,7H,7C|AS,QS,QD,6S,6C",
+            "set:KC,KD,TS|7S,6H,6D,2H,2D|AC,QC,TC,4C,2C"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "057be0e010e348f0d7316132c07f37df089731b55a138451932d9cb21e038db0",
+          "scores": [
+            1,
+            -1
+          ],
+          "winners": [
+            0
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 26.4
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 0,
+          "metricDelta": -2,
+          "moveIds": [
+            "set:KS,KH,JC|9S,9H,8H,7H,7C|AS,QS,QD,6S,6C",
+            "set:KC,KD,TS|7S,6H,6D,2H,2D|AC,QC,TC,4C,2C"
+          ],
+          "finishReason": "0号位获胜（净胜 +1 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "e7115f6a8e44be97b47ccc8105d1996c842d4d68c4e234ba21d7910550d7f970",
+      "points": 0.5,
+      "metricDelta": 0
+    },
+    {
+      "index": 15,
+      "sequenceCommitment": "3d661ee0720b47604f527557808c71ede5a4ec07829b6bfa7fd8555905e2dc2e",
+      "opening": [],
+      "legs": [
+        {
+          "candidateSeat": 0,
+          "plies": 2,
+          "moveSha256": "7f6abdecb1e897b8dacfb605862bbc12b87d86eae1d6651af09a32dbef0cd01a",
+          "scores": [
+            -6,
+            6
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 26
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 0,
+          "metricDelta": -12,
+          "moveIds": [
+            "set:AS,KD,6H|TD,5S,5H,3S,3H|8C,7C,5C,4C,2C",
+            "set:QC,QD,TC|9H,9C,9D,3C,2S|JS,JH,JD,4S,4D"
+          ],
+          "finishReason": "1号位获胜（净胜 +6 水）",
+          "settlementMethod": null
+        },
+        {
+          "candidateSeat": 1,
+          "plies": 2,
+          "moveSha256": "7f6abdecb1e897b8dacfb605862bbc12b87d86eae1d6651af09a32dbef0cd01a",
+          "scores": [
+            -6,
+            6
+          ],
+          "winners": [
+            1
+          ],
+          "stats": {
+            "decisions": 1,
+            "champion": 1,
+            "baseline": 0,
+            "invalid": 0,
+            "error": 0,
+            "timeout": 0,
+            "busy": 0,
+            "maxMs": 46.2
+          },
+          "abilities": {
+            "合法正常分墩且未倒水": {
+              "opportunities": 1,
+              "selected": 1
+            }
+          },
+          "compared": {
+            "decisions": 1,
+            "changed": 0
+          },
+          "points": 1,
+          "metricDelta": 12,
+          "moveIds": [
+            "set:AS,KD,6H|TD,5S,5H,3S,3H|8C,7C,5C,4C,2C",
+            "set:QC,QD,TC|9H,9C,9D,3C,2S|JS,JH,JD,4S,4D"
+          ],
+          "finishReason": "1号位获胜（净胜 +6 水）",
+          "settlementMethod": null
+        }
+      ],
+      "condition": "3d661ee0720b47604f527557808c71ede5a4ec07829b6bfa7fd8555905e2dc2e",
+      "points": 0.5,
+      "metricDelta": 0
+    }
+  ],
+  "summary": {
+    "groups": 16,
+    "distinctGroups": 16,
+    "failedGroups": 0,
+    "legs": 32,
+    "meanPoints": 0.5625,
+    "confidence95": [
+      0.2229746210648451,
+      0.9020253789351549
+    ],
+    "familywise95": [
+      0.11539369080105283,
+      1
+    ],
+    "meanMetricDelta": 0.25,
+    "groupRange": [
+      -5,
+      5
+    ],
+    "groupOutcomes": {
+      "above": 2,
+      "tied": 14,
+      "below": 0
+    }
+  },
+  "traceProvenance": "逐手记录来自同冻结版本重复对局。每局原始着法 SHA-256、实际裁判终态和策略决策计数全部一致。首测的执行时长仍保留。"
+}

@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "4aab833ee2a44e0494e0549bec0caaee97d0bed3",
+  "protocol": "reviews/strength/protocol.md",
+  "confidenceMethod": "Two-sided Hoeffding on distinct groups, Bonferroni 15 for familywise95; fixed opening panels are descriptive.",
+  "rows": [
+    {
+      "game": "chess",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "棋局双方得分差",
+      "limitations": [
+        "小样本与有限局面无法校准全球 Elo，冻结 28,000 节点旧版可能显著慢于线上时限。"
+      ],
+      "raw": null,
+      "references": [
+        {
+          "game": "chess",
+          "engine": "Stockfish 19",
+          "role": "frozen-builtin",
+          "policySha256": null,
+          "candidateCommit": null,
+          "referenceSha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+          "level": 10,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4,
+          "complete": true,
+          "distinctOpenings": 2,
+          "budget": {
+            "nodes": 100000,
+            "threads": 1,
+            "hashMiB": 32
+          },
+          "raw": "reviews/strength/references/chess-frozen.json"
+        }
+      ],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "xiangqi",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "棋局双方得分差",
+      "limitations": [
+        "包含比赛长将判例的覆盖范围取决于实际棋谱，固定开局不能代表全部棋型。"
+      ],
+      "raw": null,
+      "references": [
+        {
+          "game": "xiangqi",
+          "engine": "Pikafish 2026-09-06",
+          "role": "frozen-builtin",
+          "policySha256": null,
+          "candidateCommit": null,
+          "referenceSha256": "0d57d64c212e78f96cba9e5e4f140d8872f8faa42ea631a27ab6c5db08509da3",
+          "level": 10,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4,
+          "complete": true,
+          "distinctOpenings": 2,
+          "budget": {
+            "nodes": 100000,
+            "threads": 1,
+            "hashMiB": 32
+          },
+          "raw": "reviews/strength/references/xiangqi-frozen.json"
+        }
+      ],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "go",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "9路终局引擎分差",
+      "limitations": [
+        "9路为主要分数。19路按另列的空棋盘和两组前缀判读。"
+      ],
+      "raw": null,
+      "references": [],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "gomoku",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "棋局双方得分差",
+      "limitations": [
+        "使用自由五子棋的长连获胜规则与15路棋盘。"
+      ],
+      "raw": null,
+      "references": [
+        {
+          "game": "gomoku",
+          "engine": "Rapfi 0.43.01",
+          "role": "frozen-builtin",
+          "policySha256": null,
+          "candidateCommit": null,
+          "referenceSha256": "1e02497433fb765626f954c895b0b92e057ac12a76c76318abe74d4050914e8e",
+          "level": 10,
+          "wins": 0,
+          "draws": 0,
+          "losses": 4,
+          "complete": true,
+          "distinctOpenings": 2,
+          "budget": {
+            "turnMs": 600,
+            "threads": 1,
+            "rule": "freestyle"
+          },
+          "raw": "reviews/strength/references/gomoku-frozen.json"
+        }
+      ],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "holdem",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "单手两席末筹码差",
+      "limitations": [
+        "单手发牌方差大。六人桌另与五个冻结10级轮换，每百手净大盲按实际筹码折算。"
+      ],
+      "raw": null,
+      "references": [],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "blackjack",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "同靴单手净筹码差",
+      "limitations": [
+        "单人对庄、每手新牌靴、平注10。加倍、分牌、自然黑杰克仍可改变净额；这里未测跨鞋下注偏差。"
+      ],
+      "raw": null,
+      "references": [],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "chinese-poker",
+      "scenario": "primary",
+      "policySha256": "ed85202756c5b5c3297bc03e99f304ea6f936120e15558b8561f171e670e4a18",
+      "candidateCommit": "0c6ee6ea72c7310b19458a7fff63d846355e2912",
+      "productFingerprint": "f6ccbc103f2ca5332727f5cf0f20bbb053d36f15a81ff824d1a0530bd7c2d7e5",
+      "phase": "confirm",
+      "status": "确认样本领先，区间包含0.5",
+      "metricConclusion": "配对样本平均收益较低，区间包含零",
+      "metricConfidence95": [
+        -0.5208333333333334,
+        0.3958333333333333
+      ],
+      "metricIntervalMethod": "按完整独立组等权重采样10000次的百分位95%区间；探索性原单位比较",
+      "registeredTarget": 48,
+      "complete": true,
+      "dispatch": "deployment-worker",
+      "runtimeCommit": "0408a74370252ffdb4f5a7907a2ef3e944488358",
+      "budgetMs": 650,
+      "groups": 48,
+      "distinctGroups": 48,
+      "failedGroups": 0,
+      "legs": 96,
+      "meanPoints": 0.51041666666667,
+      "confidence95": [
+        0.31439159774174863,
+        0.7064417355915913
+      ],
+      "familywise95": [
+        0.25227971869427773,
+        0.7685536146390621
+      ],
+      "meanMetricDelta": -0.0625,
+      "groupRange": [
+        -5,
+        5
+      ],
+      "groupOutcomes": {
+        "above": 1,
+        "tied": 47,
+        "below": 0
+      },
+      "seatRotations": 2,
+      "opponent": "1个冻结内置10级",
+      "unit": "每个独立条件先汇总全部换座对局，两两胜1、和0.5、负0；同靴/同块按最终原单位比较",
+      "metricUnit": "双人单副结算分差",
+      "decisionSources": {
+        "decisions": 96,
+        "champion": 96,
+        "baseline": 0,
+        "invalid": 0,
+        "error": 0,
+        "timeout": 0,
+        "busy": 0
+      },
+      "maxObservedDecisionMs": 85.4,
+      "abilities": {
+        "合法正常分墩且未倒水": {
+          "opportunities": 96,
+          "selected": 96
+        }
+      },
+      "sameViewComparison": {
+        "decisions": 96,
+        "changed": 21
+      },
+      "singleGame": {
+        "values": {
+          "count": 96,
+          "mean": -0.03125,
+          "median": 1,
+          "min": -14,
+          "max": 14,
+          "empiricalMiddle95": [
+            -6,
+            6
+          ],
+          "sampleSd": 4.258621286655799
+        },
+        "unit": "席位结算值",
+        "pairedDifferences": {
+          "count": 48,
+          "mean": -0.0625,
+          "median": 0,
+          "min": -5,
+          "max": 5,
+          "empiricalMiddle95": [
+            -5,
+            4.474999999999987
+          ],
+          "sampleSd": 1.655503394548529
+        }
+      },
+      "limitations": [
+        "主样本为双人具名规则版，四人全垒打的收益仍需四人桌独立比较。"
+      ],
+      "raw": "reviews/strength/raw/chinese-poker-confirm.json",
+      "references": [],
+      "rawHistory": [
+        {
+          "phase": "confirm",
+          "candidateCommit": "0c6ee6ea72c7310b19458a7fff63d846355e2912",
+          "raw": "reviews/strength/raw/chinese-poker-confirm.json"
+        },
+        {
+          "phase": "screen",
+          "candidateCommit": "0c6ee6ea72c7310b19458a7fff63d846355e2912",
+          "raw": "reviews/strength/raw/chinese-poker-screen.json"
+        }
+      ],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "mj-riichi",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "对其他三席平均净分差",
+      "limitations": [
+        "按单局结算，未评价半庄末局守位与跨局棒。"
+      ],
+      "raw": null,
+      "references": [],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "mj-sichuan",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "对其他三席平均净分差",
+      "limitations": [
+        "血战可有多家先后胡，按最后净分比较，组内四次轮换共同计一次。"
+      ],
+      "raw": null,
+      "references": [],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "mj-guangdong",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "对其他三席平均净分差",
+      "limitations": [
+        "只适用于本站广州鸡平胡番表、过水和封顶配置。"
+      ],
+      "raw": null,
+      "references": [],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "mj-tuidaohu",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "对其他三席平均净分差",
+      "limitations": [
+        "只适用于本站太原推倒胡规则和杠分结算配置。"
+      ],
+      "raw": null,
+      "references": [],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "mj-hunan",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "对其他三席平均净分差",
+      "limitations": [
+        "只适用于本站岳阳红中、抓鸟与赖子规则。"
+      ],
+      "raw": null,
+      "references": [],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "mj-changsha",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "对其他三席平均净分差",
+      "limitations": [
+        "只适用于本站长沙规则、258将、大胡及扎鸟配置。"
+      ],
+      "raw": null,
+      "references": [],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "tanks",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "四席终局对其他三席平均引擎分差",
+      "limitations": [
+        "四席公开地图及规则引擎终局分，未测试六席与其他地图。"
+      ],
+      "raw": null,
+      "references": [],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    },
+    {
+      "game": "tetris",
+      "policySha256": null,
+      "candidateCommit": null,
+      "status": "待冻结候选实测",
+      "groups": 0,
+      "distinctGroups": 0,
+      "legs": 0,
+      "seatRotations": null,
+      "opponent": "冻结内置10级",
+      "meanPoints": null,
+      "confidence95": null,
+      "familywise95": null,
+      "meanMetricDelta": null,
+      "metricUnit": "同序列单局得分差",
+      "limitations": [
+        "classic 60块上限，得分同时受消行、打法与积累状态影响；长局与竞速另需评估。"
+      ],
+      "raw": null,
+      "references": [],
+      "rawHistory": [],
+      "otherEvaluations": [],
+      "supplementary": []
+    }
+  ]
+}

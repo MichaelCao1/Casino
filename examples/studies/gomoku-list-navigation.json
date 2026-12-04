@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "tournamentId": "bcf2755c-a9f4-4ecd-bae7-47c6af3c5ec9",
+  "archiveHash": "b5593181fab9e94499320868f97701d449cd7c70390d7e5054a60a5c014b327d",
+  "engineVersion": "1.0.0@bd048db06c0a1cdc6608757cbaeee95d44b682d2a34ba8a0c9b68b6a41dec776",
+  "node": "v24.14.1",
+  "browser": "158.0.8127.91",
+  "platform": "win32",
+  "viewport": [
+    1440,
+    900
+  ],
+  "repetitions": 6,
+  "threshold": 0.3,
+  "rankMedianMs": 33.27,
+  "eventListMedianMs": 33.34,
+  "reduction": 0.0024,
+  "meetsTimingTarget": false,
+  "ui": [
+    {
+      "width": 360,
+      "targets": 28
+    },
+    {
+      "width": 1440,
+      "targets": 28
+    }
+  ],
+  "samples": [
+    {
+      "round": 1,
+      "archivedMatch": "6fb9260c61e5447b757127a654705631",
+      "sequence": 5,
+      "seat": 0,
+      "targetFrame": 4,
+      "loss": 0.12889999999999996,
+      "rankClicks": 1,
+      "eventListClicks": 1,
+      "trials": [
+        {
+          "first": "rank",
+          "rank": 33.1,
+          "eventList": 33.26
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.22,
+          "rank": 33.19
+        },
+        {
+          "first": "rank",
+          "rank": 33.19,
+          "eventList": 33.41
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.28,
+          "rank": 33.14
+        },
+        {
+          "first": "rank",
+          "rank": 33.39,
+          "eventList": 33.27
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.33,
+          "rank": 33.27
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "archivedMatch": "6fb9260c61e5447b757127a654705631",
+      "sequence": 2,
+      "seat": 1,
+      "targetFrame": 1,
+      "loss": 0.0398,
+      "rankClicks": 1,
+      "eventListClicks": 1,
+      "trials": [
+        {
+          "first": "eventList",
+          "eventList": 33.34,
+          "rank": 33.31
+        },
+        {
+          "first": "rank",
+          "rank": 33.37,
+          "eventList": 33.16
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.56,
+          "rank": 33.51
+        },
+        {
+          "first": "rank",
+          "rank": 33.24,
+          "eventList": 33.13
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.7,
+          "rank": 33.09
+        },
+        {
+          "first": "rank",
+          "rank": 33.23,
+          "eventList": 33.32
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "archivedMatch": "cf35ec9449cc620c0c2a9bea8b121ab9",
+      "sequence": 6,
+      "seat": 1,
+      "targetFrame": 5,
+      "loss": 0.14590000000000003,
+      "rankClicks": 1,
+      "eventListClicks": 1,
+      "trials": [
+        {
+          "first": "eventList",
+          "eventList": 47.1,
+          "rank": 32.96
+        },
+        {
+          "first": "rank",
+          "rank": 33.36,
+          "eventList": 33.03
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.31,
+          "rank": 33.36
+        },
+        {
+          "first": "rank",
+          "rank": 33.18,
+          "eventList": 33.3
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.35,
+          "rank": 33.45
+        },
+        {
+          "first": "rank",
+          "rank": 33.33,
+          "eventList": 33.43
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "archivedMatch": "cf35ec9449cc620c0c2a9bea8b121ab9",
+      "sequence": 4,
+      "seat": 1,
+      "targetFrame": 3,
+      "loss": 0.11539999999999995,
+      "rankClicks": 1,
+      "eventListClicks": 1,
+      "trials": [
+        {
+          "first": "rank",
+          "rank": 33.4,
+          "eventList": 33.36
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.44,
+          "rank": 33.23
+        },
+        {
+          "first": "rank",
+          "rank": 33.33,
+          "eventList": 33.39
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.33,
+          "rank": 32.99
+        },
+        {
+          "first": "rank",
+          "rank": 33.38,
+          "eventList": 33.44
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.55,
+          "rank": 33.2
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "archivedMatch": "761c62daed2283174e9de580992e4e53",
+      "sequence": 5,
+      "seat": 0,
+      "targetFrame": 4,
+      "loss": 0.09970000000000001,
+      "rankClicks": 1,
+      "eventListClicks": 1,
+      "trials": [
+        {
+          "first": "rank",
+          "rank": 47.43,
+          "eventList": 47.69
+        },
+        {
+          "first": "eventList",
+          "eventList": 47.49,
+          "rank": 33.17
+        },
+        {
+          "first": "rank",
+          "rank": 33.62,
+          "eventList": 33.54
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.46,
+          "rank": 33.44
+        },
+        {
+          "first": "rank",
+          "rank": 33.14,
+          "eventList": 33.19
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.5,
+          "rank": 33.18
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "archivedMatch": "761c62daed2283174e9de580992e4e53",
+      "sequence": 2,
+      "seat": 1,
+      "targetFrame": 1,
+      "loss": 0.042200000000000015,
+      "rankClicks": 1,
+      "eventListClicks": 1,
+      "trials": [
+        {
+          "first": "eventList",
+          "eventList": 33.09,
+          "rank": 33.46
+        },
+        {
+          "first": "rank",
+          "rank": 33.36,
+          "eventList": 33.57
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.47,
+          "rank": 33.26
+        },
+        {
+          "first": "rank",
+          "rank": 33.22,
+          "eventList": 33.24
+        },
+        {
+          "first": "eventList",
+          "eventList": 33.25,
+          "rank": 33.15
+        },
+        {
+          "first": "rank",
+          "rank": 33.55,
+          "eventList": 33.2
+        }
+      ]
+    }
+  ]
+}

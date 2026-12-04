@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f2622">
+  <title>五子棋三席循环赛 · 百局会所</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./gomoku-cup.css">
+  <script type="module" src="./gomoku-cup.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#cup">跳到赛事回放</a>
+  <header class="topbar">
+    <a href="/#/" class="brand" aria-label="百局会所大厅">百局<span>会所</span></a>
+    <a href="/#/tournament" class="back-link">返回赛事</a>
+  </header>
+  <main id="cup">
+    <header class="page-head">
+      <h1 class="display-sm">五子棋三席循环赛</h1>
+      <p class="lede">三名 Bot 各自执黑、执白一局。胜一局得 1 分，和局得 0.5 分。</p>
+    </header>
+    <p id="load" role="status">正在读取赛事棋谱…</p>
+    <div class="cup-grid" id="content" hidden>
+      <section class="cup-board" aria-label="棋局回放">
+        <div class="cup-tools">
+          <label>选择对局 <select id="match" class="input"></select></label>
+          <span id="score"></span>
+        </div>
+        <div id="board"></div>
+        <div class="cup-controls">
+          <button type="button" id="prev" class="btn btn-quiet">上一手</button>
+          <button type="button" id="play" class="btn btn-primary">播放</button>
+          <button type="button" id="next" class="btn btn-quiet">下一手</button>
+        </div>
+        <label class="cup-slider"><output id="position" for="step"></output>
+          <input type="range" id="step" class="range" min="0" step="1" aria-label="回放进度">
+        </label>
+      </section>
+      <aside class="cup-table">
+        <h2 class="section-h">最终排名</h2>
+        <table class="data">
+          <thead><tr><th scope="col">名次</th><th scope="col">选手</th><th scope="col">胜局</th><th scope="col">积分</th></tr></thead>
+          <tbody id="standings"></tbody>
+        </table>
+        <h2 class="section-h">赛果</h2>
+        <ol id="results"></ol>
+        <a href="./gomoku-variations.html?match=6fb9260c61e5447b757127a654705631&amp;move=5&amp;ply=1">对比首轮第 5 手的实战 I8 与变招 G7</a>
+        <details>
+          <summary>棋谱来源</summary>
+          <p id="source" class="muted"></p>
+          <a href="./gomoku-cup.json" download>下载公开棋谱 JSON</a>
+        </details>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

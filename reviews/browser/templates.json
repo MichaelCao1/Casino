@@ -1,0 +1,146 @@
+{
+  "uiSource": {
+    "baseCommit": "8d0bd7b2c052a703ccb5949bf429ee3aa013d6d3",
+    "rendererCommits": [],
+    "modified": false,
+    "sha256": "8da5e8bc4e2e8111886d1c47e4a65fdbdc79e92b3a320c3346f0d1901851940e"
+  },
+  "serverCommit": "6e4c1f6f8766721f6940b3ad008e2924737c62a4",
+  "tests": [
+    {
+      "game": "go",
+      "engineVersion": "chinese-area-19x19-v1@5d390d3aace50f6110cf51e0d320553f7e75ec853df65fa768a0c449ef3f829b",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "63b0f44b52032e96274148ee39bd6970940cdd23bef7ae92ae1e145a12051e10",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "gomoku",
+      "engineVersion": "1.0.0@bd048db06c0a1cdc6608757cbaeee95d44b682d2a34ba8a0c9b68b6a41dec776",
+      "compiledRules": 1,
+      "textExample": true,
+      "profileHash": "3e0064b0aefbc8fc04c1394a707d9efe948c5f198752e745d61152b03041d6b6",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "mj-riichi",
+      "engineVersion": "1.0.0@e4ad6d76c994079faf9f3822299fd6fd5fbc6a5643f315070811d1156d1da08e",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "af511cb0b56de5d580ef9445f1bca9d7638697801f619fd3ca3521629d6e3bcb",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "mj-sichuan",
+      "engineVersion": "1.0.0@c9f5fcd500594eb86fe2b179d347990af1e42382757b9c9dc86dfe48c26019d0",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "4b6a2a7adb311e40232ab2a6f7deb5a99db0c48cdd7d3b06039017532e73b268",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "mj-guangdong",
+      "engineVersion": "1.0.0@cf8928057661e9dde7a52555ba139318ef15d5ede33d88308c92a0cf3c6dad75",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "d4e429fb5a96eacf5060a06a7319a1744c2d7150ac24283893356a66b4edbefa",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "mj-tuidaohu",
+      "engineVersion": "1.0.0@bbb9ceb44bc45c7f3ad5b60379d161d14e777d8b94bb2e4853720bc35d98187c",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "8814db631abd0a979ee645a0973415205a944c16d3dfe3f6e465de8456f904ac",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "mj-hunan",
+      "engineVersion": "1.0.0@bbd2e7075e7a70d91bdc8253561c6520a0aa49c695b32aa56876c03e9b316588",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "f31120f7e1d0491066219a2afe9e2e8cc30460e7cb7c4bda2be8838fc4cb40a8",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "mj-changsha",
+      "engineVersion": "1.0.0@6f1ddc7e443dcc391088b7e27176fc5f1d0f7562a7e56541eec52d268b46461e",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "8995c4de6511ba8ab43b2e387c2147c1426f110acf25a721f793d300e8de80d3",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "tanks",
+      "engineVersion": "1.0.0@edc5437e1eb85b1743d6a2469822900d1d5a995bd68749e11283bcdae6511d8a",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "e91e86aec9883c0ecc17f9854a139a8ea2af56a6533f2f89da09c3770b26c6bd",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "xiangqi",
+      "engineVersion": "cxq-2020-v1@821d6eb4e77e505df62d37a16f77e8915c0a442f6bc33cdd85cced36759de1dc",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "007da365509ad4b1d8f8ca1a31f0b0df54ace2e56eec22e73b9bcfafa44d4c4e",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "chess",
+      "engineVersion": "1.0.0@ff6de1aea4cee86a3afe708bc6195fdb8c999f8d299a7e894f31ddcbe8d921a8",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "1a3c8d8d5e62e03e62ab32072a1a1589b39c5c08d98f535f496877c4de8ac50a",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "holdem",
+      "engineVersion": "1.0.0@c0bf863f7bec91ab1f1bb231683e7a284d77a5f6b8d347bfb422315abca32fbd",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "e58d05ceb7c31d7c8f9c4f8ce0486dd5b0dfb5ffe5fae37a3c6d6e4fca758363",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "blackjack",
+      "engineVersion": "1.0.0@0eab47ae721b910add6c1cd3ade55f308cd6682d517c8982298c783eec6fe289",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "a40cc615808fe5957393c70f9a994b20def3a985770cbea62fea3cd38364037e",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "chinese-poker",
+      "engineVersion": "chinese-poker.arena-house.v1@2991a0100d97c37fbc615771f21b9741a28f546f4d6a360273826ca50cf88d27",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "4bd5aa1eabf554dff4bebe3d44683f6a781d0d10e40939faac1b80f4d1c44097",
+      "downloadImport": true,
+      "passed": true
+    },
+    {
+      "game": "tetris",
+      "engineVersion": "tetris-srs-7bag-v1@9c3637f5f2d3e23e5884e41e14802601c674ffdb84c5d5df0135b8d81e036104",
+      "compiledRules": 2,
+      "textExample": true,
+      "profileHash": "0f3afa941d4860e68cb0e2a8f36416441514e3fcfc77f296fcaa3edafa516fc3",
+      "downloadImport": true,
+      "passed": true
+    }
+  ]
+}

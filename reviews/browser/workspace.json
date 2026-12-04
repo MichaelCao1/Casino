@@ -1,0 +1,222 @@
+{
+  "uiSource": {
+    "baseCommit": "1f607852fef4de3aa9c73e0cbe7999a13223393c",
+    "rendererCommits": [],
+    "modified": false,
+    "sha256": "4304a1f59b7939f59664f2c4a6b9d169337233bc342bf4df6216be0f59b80676"
+  },
+  "cases": [
+    {
+      "name": "compile",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "passed": true,
+      "game": "gomoku",
+      "fingerprint": "2eff9bf9036734495f9d8084632a907ba3c2c8b4119aab38bb1977297caa8248"
+    },
+    {
+      "name": "compile",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": true,
+      "game": "gomoku",
+      "fingerprint": "2eff9bf9036734495f9d8084632a907ba3c2c8b4119aab38bb1977297caa8248"
+    },
+    {
+      "name": "compile",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "passed": true,
+      "game": "gomoku",
+      "fingerprint": "2eff9bf9036734495f9d8084632a907ba3c2c8b4119aab38bb1977297caa8248"
+    },
+    {
+      "name": "compile",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passed": true,
+      "game": "gomoku",
+      "fingerprint": "2eff9bf9036734495f9d8084632a907ba3c2c8b4119aab38bb1977297caa8248"
+    },
+    {
+      "name": "importAndPlay",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "passed": true,
+      "game": "gomoku",
+      "replayId": "b6e6a7d8-764c-469e-803a-3c12408418af",
+      "sequence": 2,
+      "fingerprint": "be555781eacfb91e68dc6a1f73424f9b080f75b841faeccbda104afc2059b733"
+    },
+    {
+      "name": "importAndPlay",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": true,
+      "game": "gomoku",
+      "replayId": "925cea81-337d-4c42-a0cb-8881d83f246e",
+      "sequence": 2,
+      "fingerprint": "be555781eacfb91e68dc6a1f73424f9b080f75b841faeccbda104afc2059b733"
+    },
+    {
+      "name": "importAndPlay",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "passed": true,
+      "game": "gomoku",
+      "replayId": "14956582-d974-4129-bf88-6fffde029a52",
+      "sequence": 2,
+      "fingerprint": "be555781eacfb91e68dc6a1f73424f9b080f75b841faeccbda104afc2059b733"
+    },
+    {
+      "name": "importAndPlay",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passed": true,
+      "game": "gomoku",
+      "replayId": "45cdaeda-00d8-4135-be12-79c00050ee24",
+      "sequence": 2,
+      "fingerprint": "be555781eacfb91e68dc6a1f73424f9b080f75b841faeccbda104afc2059b733"
+    },
+    {
+      "name": "tournament",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "passed": true,
+      "game": "gomoku",
+      "tournamentId": "164e059a-f534-4f50-9908-5c71789b5d94",
+      "childReplayId": "d9704619c13f44142fca137d6cb4cb34",
+      "completed": 1
+    },
+    {
+      "name": "tournament",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": true,
+      "game": "gomoku",
+      "tournamentId": "31da75e4-5d51-4c30-badf-08fac2eadad9",
+      "childReplayId": "c24b844fee63154e5d3adc46faf1ee75",
+      "completed": 1
+    },
+    {
+      "name": "tournament",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "passed": true,
+      "game": "gomoku",
+      "tournamentId": "4b045977-25d2-40d5-aee8-4267db191fe2",
+      "childReplayId": "d7a4d7e150d631246d37abadd2602b1f",
+      "completed": 1
+    },
+    {
+      "name": "tournament",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passed": true,
+      "game": "gomoku",
+      "tournamentId": "c4b5f761-ea71-4910-aaf2-2df9c3ccdf98",
+      "childReplayId": "1f475f0e7f956fac79e9ce778f9e090e",
+      "completed": 1
+    },
+    {
+      "name": "historical",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "passed": true,
+      "game": "chinese-poker",
+      "replayId": "0d162a1f-3d6e-488e-9f1f-7afc9e4a3c6e",
+      "cohorts": 2,
+      "samples": [
+        1,
+        1
+      ],
+      "reportedRates": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "historical",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passed": true,
+      "game": "chinese-poker",
+      "replayId": "0d162a1f-3d6e-488e-9f1f-7afc9e4a3c6e",
+      "cohorts": 2,
+      "samples": [
+        1,
+        1
+      ],
+      "reportedRates": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "historical",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "passed": true,
+      "game": "chinese-poker",
+      "replayId": "0d162a1f-3d6e-488e-9f1f-7afc9e4a3c6e",
+      "cohorts": 2,
+      "samples": [
+        1,
+        1
+      ],
+      "reportedRates": [
+        1,
+        0
+      ]
+    },
+    {
+      "name": "historical",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "passed": true,
+      "game": "chinese-poker",
+      "replayId": "0d162a1f-3d6e-488e-9f1f-7afc9e4a3c6e",
+      "cohorts": 2,
+      "samples": [
+        1,
+        1
+      ],
+      "reportedRates": [
+        1,
+        0
+      ]
+    }
+  ]
+}

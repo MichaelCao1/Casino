@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bot 能力册 · 百局会所</title>
+    <meta name="theme-color" content="#102a26" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/strength/dossier.css" />
+    <script type="module" src="/strength/dossier.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳到能力档案</a>
+    <header class="topbar">
+      <a class="brand" href="/#/">百局<span>会所</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="/#/">大厅</a><a href="/#/bots">Bot 工作台</a
+        ><a href="/#/tournament">赛事</a><a href="/#/league">排名联赛</a
+        ><a href="/#/matches">对局记录</a>
+      </nav>
+    </header>
+    <main id="content" class="dossier">
+      <header class="mast">
+        <div>
+          <h1>Bot 能力册</h1>
+          <p>逐款查看决策算法、资源预算和独立对战成绩。</p>
+        </div>
+        <label>游戏<select id="games" disabled></select></label>
+      </header>
+      <p role="status" id="status">正在读取验收记录…</p>
+      <details id="overview" class="sheet" hidden><summary>15 款 Bot 的盲测总览</summary></details>
+      <section id="record" hidden></section>
+    </main>
+  </body>
+</html>

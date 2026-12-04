@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "tournamentId": "bcf2755c-a9f4-4ecd-bae7-47c6af3c5ec9",
+  "archiveHash": "b5593181fab9e94499320868f97701d449cd7c70390d7e5054a60a5c014b327d",
+  "engineVersion": "1.0.0@bd048db06c0a1cdc6608757cbaeee95d44b682d2a34ba8a0c9b68b6a41dec776",
+  "node": "v24.14.1",
+  "browser": "158.0.8127.91",
+  "platform": "win32",
+  "viewport": [
+    1440,
+    900
+  ],
+  "repetitions": 6,
+  "threshold": 0.3,
+  "rankMedianMs": 33.62,
+  "manualMedianMs": 107.74,
+  "reduction": 0.688,
+  "meetsTimingTarget": true,
+  "ui": [
+    {
+      "width": 360,
+      "targets": 28
+    },
+    {
+      "width": 1440,
+      "targets": 28
+    }
+  ],
+  "samples": [
+    {
+      "round": 1,
+      "archivedMatch": "6fb9260c61e5447b757127a654705631",
+      "sequence": 5,
+      "seat": 0,
+      "targetFrame": 4,
+      "loss": 0.12889999999999996,
+      "rankClicks": 1,
+      "manualClicks": 4,
+      "trials": [
+        {
+          "first": "rank",
+          "rank": 33.32,
+          "manual": 121.89
+        },
+        {
+          "first": "manual",
+          "manual": 121.98,
+          "rank": 33.55
+        },
+        {
+          "first": "rank",
+          "rank": 33.62,
+          "manual": 121.6
+        },
+        {
+          "first": "manual",
+          "manual": 126.65,
+          "rank": 33.34
+        },
+        {
+          "first": "rank",
+          "rank": 33.32,
+          "manual": 122.08
+        },
+        {
+          "first": "manual",
+          "manual": 128.5,
+          "rank": 34.04
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "archivedMatch": "6fb9260c61e5447b757127a654705631",
+      "sequence": 2,
+      "seat": 1,
+      "targetFrame": 1,
+      "loss": 0.0398,
+      "rankClicks": 1,
+      "manualClicks": 1,
+      "trials": [
+        {
+          "first": "manual",
+          "manual": 38.56,
+          "rank": 32.83
+        },
+        {
+          "first": "rank",
+          "rank": 33.64,
+          "manual": 39.03
+        },
+        {
+          "first": "manual",
+          "manual": 39.02,
+          "rank": 31.94
+        },
+        {
+          "first": "rank",
+          "rank": 34.83,
+          "manual": 39.21
+        },
+        {
+          "first": "manual",
+          "manual": 38.97,
+          "rank": 33.85
+        },
+        {
+          "first": "rank",
+          "rank": 38.88,
+          "manual": 39.49
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "archivedMatch": "cf35ec9449cc620c0c2a9bea8b121ab9",
+      "sequence": 6,
+      "seat": 1,
+      "targetFrame": 5,
+      "loss": 0.14590000000000003,
+      "rankClicks": 1,
+      "manualClicks": 5,
+      "trials": [
+        {
+          "first": "manual",
+          "manual": 141.95,
+          "rank": 33.32
+        },
+        {
+          "first": "rank",
+          "rank": 32.87,
+          "manual": 148.67
+        },
+        {
+          "first": "manual",
+          "manual": 148.48,
+          "rank": 34.14
+        },
+        {
+          "first": "rank",
+          "rank": 38.66,
+          "manual": 150.06
+        },
+        {
+          "first": "manual",
+          "manual": 149.67,
+          "rank": 33.62
+        },
+        {
+          "first": "rank",
+          "rank": 33.78,
+          "manual": 150.02
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "archivedMatch": "cf35ec9449cc620c0c2a9bea8b121ab9",
+      "sequence": 4,
+      "seat": 1,
+      "targetFrame": 3,
+      "loss": 0.11539999999999995,
+      "rankClicks": 1,
+      "manualClicks": 3,
+      "trials": [
+        {
+          "first": "rank",
+          "rank": 33.32,
+          "manual": 94.01
+        },
+        {
+          "first": "manual",
+          "manual": 94.27,
+          "rank": 33.43
+        },
+        {
+          "first": "rank",
+          "rank": 33.45,
+          "manual": 93.35
+        },
+        {
+          "first": "manual",
+          "manual": 93.11,
+          "rank": 33.49
+        },
+        {
+          "first": "rank",
+          "rank": 34.14,
+          "manual": 94.58
+        },
+        {
+          "first": "manual",
+          "manual": 101.48,
+          "rank": 35.06
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "archivedMatch": "761c62daed2283174e9de580992e4e53",
+      "sequence": 5,
+      "seat": 0,
+      "targetFrame": 4,
+      "loss": 0.09970000000000001,
+      "rankClicks": 1,
+      "manualClicks": 4,
+      "trials": [
+        {
+          "first": "rank",
+          "rank": 40,
+          "manual": 149.52
+        },
+        {
+          "first": "manual",
+          "manual": 128.35,
+          "rank": 34.59
+        },
+        {
+          "first": "rank",
+          "rank": 33.19,
+          "manual": 122.35
+        },
+        {
+          "first": "manual",
+          "manual": 121.74,
+          "rank": 33.34
+        },
+        {
+          "first": "rank",
+          "rank": 34.16,
+          "manual": 121.77
+        },
+        {
+          "first": "manual",
+          "manual": 114,
+          "rank": 35.08
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "archivedMatch": "761c62daed2283174e9de580992e4e53",
+      "sequence": 2,
+      "seat": 1,
+      "targetFrame": 1,
+      "loss": 0.042200000000000015,
+      "rankClicks": 1,
+      "manualClicks": 1,
+      "trials": [
+        {
+          "first": "manual",
+          "manual": 38.44,
+          "rank": 33.85
+        },
+        {
+          "first": "rank",
+          "rank": 38.6,
+          "manual": 38.85
+        },
+        {
+          "first": "manual",
+          "manual": 39.34,
+          "rank": 33.54
+        },
+        {
+          "first": "rank",
+          "rank": 33.32,
+          "manual": 38.05
+        },
+        {
+          "first": "manual",
+          "manual": 38.87,
+          "rank": 39.79
+        },
+        {
+          "first": "rank",
+          "rank": 32.98,
+          "manual": 38.41
+        }
+      ]
+    }
+  ]
+}

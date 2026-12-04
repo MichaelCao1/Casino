@@ -1,0 +1,641 @@
+{
+  "protocol": "offline-reference-v1",
+  "game": "gomoku",
+  "policy": {
+    "kind": "frozen-builtin",
+    "level": 10
+  },
+  "executable": "pbrain-rapfi-windows-avx2.exe",
+  "executableSha256": "1e02497433fb765626f954c895b0b92e057ac12a76c76318abe74d4050914e8e",
+  "budget": {
+    "turnMs": 600,
+    "threads": 1,
+    "rule": "freestyle"
+  },
+  "complete": true,
+  "legs": [
+    {
+      "engine": "name=\"Rapfi\", version=\"0.43.01 (clang++ 19.1.5 on Windows SSE41 AVX2)\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+      "openingIndex": 0,
+      "opening": [],
+      "localSeat": 0,
+      "localPoints": 0,
+      "plies": 48,
+      "outcome": {
+        "winners": [
+          1
+        ],
+        "scores": [
+          0,
+          1
+        ],
+        "reason": "白方五连获胜"
+      },
+      "moves": [
+        {
+          "seat": 0,
+          "id": "r7c7"
+        },
+        {
+          "seat": 1,
+          "id": "r5c7"
+        },
+        {
+          "seat": 0,
+          "id": "r7c6"
+        },
+        {
+          "seat": 1,
+          "id": "r6c8"
+        },
+        {
+          "seat": 0,
+          "id": "r7c5"
+        },
+        {
+          "seat": 1,
+          "id": "r7c8"
+        },
+        {
+          "seat": 0,
+          "id": "r4c6"
+        },
+        {
+          "seat": 1,
+          "id": "r7c3"
+        },
+        {
+          "seat": 0,
+          "id": "r5c8"
+        },
+        {
+          "seat": 1,
+          "id": "r6c6"
+        },
+        {
+          "seat": 0,
+          "id": "r6c7"
+        },
+        {
+          "seat": 1,
+          "id": "r8c5"
+        },
+        {
+          "seat": 0,
+          "id": "r8c7"
+        },
+        {
+          "seat": 1,
+          "id": "r4c7"
+        },
+        {
+          "seat": 0,
+          "id": "r9c8"
+        },
+        {
+          "seat": 1,
+          "id": "r10c9"
+        },
+        {
+          "seat": 0,
+          "id": "r4c9"
+        },
+        {
+          "seat": 1,
+          "id": "r3c10"
+        },
+        {
+          "seat": 0,
+          "id": "r6c5"
+        },
+        {
+          "seat": 1,
+          "id": "r5c4"
+        },
+        {
+          "seat": 0,
+          "id": "r9c7"
+        },
+        {
+          "seat": 1,
+          "id": "r10c7"
+        },
+        {
+          "seat": 0,
+          "id": "r9c6"
+        },
+        {
+          "seat": 1,
+          "id": "r9c9"
+        },
+        {
+          "seat": 0,
+          "id": "r10c6"
+        },
+        {
+          "seat": 1,
+          "id": "r8c6"
+        },
+        {
+          "seat": 0,
+          "id": "r7c9"
+        },
+        {
+          "seat": 1,
+          "id": "r8c8"
+        },
+        {
+          "seat": 0,
+          "id": "r5c9"
+        },
+        {
+          "seat": 1,
+          "id": "r3c9"
+        },
+        {
+          "seat": 0,
+          "id": "r8c9"
+        },
+        {
+          "seat": 1,
+          "id": "r6c9"
+        },
+        {
+          "seat": 0,
+          "id": "r4c8"
+        },
+        {
+          "seat": 1,
+          "id": "r5c10"
+        },
+        {
+          "seat": 0,
+          "id": "r4c11"
+        },
+        {
+          "seat": 1,
+          "id": "r4c10"
+        },
+        {
+          "seat": 0,
+          "id": "r9c5"
+        },
+        {
+          "seat": 1,
+          "id": "r9c4"
+        },
+        {
+          "seat": 0,
+          "id": "r6c10"
+        },
+        {
+          "seat": 1,
+          "id": "r3c7"
+        },
+        {
+          "seat": 0,
+          "id": "r7c11"
+        },
+        {
+          "seat": 1,
+          "id": "r8c12"
+        },
+        {
+          "seat": 0,
+          "id": "r3c8"
+        },
+        {
+          "seat": 1,
+          "id": "r1c7"
+        },
+        {
+          "seat": 0,
+          "id": "r2c7"
+        },
+        {
+          "seat": 1,
+          "id": "r2c8"
+        },
+        {
+          "seat": 0,
+          "id": "r5c11"
+        },
+        {
+          "seat": 1,
+          "id": "r0c6"
+        }
+      ]
+    },
+    {
+      "engine": "name=\"Rapfi\", version=\"0.43.01 (clang++ 19.1.5 on Windows SSE41 AVX2)\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+      "openingIndex": 0,
+      "opening": [],
+      "localSeat": 1,
+      "localPoints": 0,
+      "plies": 21,
+      "outcome": {
+        "winners": [
+          0
+        ],
+        "scores": [
+          1,
+          0
+        ],
+        "reason": "黑方五连获胜"
+      },
+      "moves": [
+        {
+          "seat": 0,
+          "id": "r7c7"
+        },
+        {
+          "seat": 1,
+          "id": "r5c7"
+        },
+        {
+          "seat": 0,
+          "id": "r6c6"
+        },
+        {
+          "seat": 1,
+          "id": "r5c5"
+        },
+        {
+          "seat": 0,
+          "id": "r6c8"
+        },
+        {
+          "seat": 1,
+          "id": "r5c6"
+        },
+        {
+          "seat": 0,
+          "id": "r5c8"
+        },
+        {
+          "seat": 1,
+          "id": "r6c5"
+        },
+        {
+          "seat": 0,
+          "id": "r7c8"
+        },
+        {
+          "seat": 1,
+          "id": "r4c8"
+        },
+        {
+          "seat": 0,
+          "id": "r8c6"
+        },
+        {
+          "seat": 1,
+          "id": "r5c3"
+        },
+        {
+          "seat": 0,
+          "id": "r5c4"
+        },
+        {
+          "seat": 1,
+          "id": "r9c5"
+        },
+        {
+          "seat": 0,
+          "id": "r8c5"
+        },
+        {
+          "seat": 1,
+          "id": "r8c8"
+        },
+        {
+          "seat": 0,
+          "id": "r7c6"
+        },
+        {
+          "seat": 1,
+          "id": "r7c5"
+        },
+        {
+          "seat": 0,
+          "id": "r6c7"
+        },
+        {
+          "seat": 1,
+          "id": "r4c9"
+        },
+        {
+          "seat": 0,
+          "id": "r9c4"
+        }
+      ]
+    },
+    {
+      "engine": "name=\"Rapfi\", version=\"0.43.01 (clang++ 19.1.5 on Windows SSE41 AVX2)\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+      "openingIndex": 1,
+      "opening": [
+        "r7c7",
+        "r7c8"
+      ],
+      "localSeat": 0,
+      "localPoints": 0,
+      "plies": 44,
+      "outcome": {
+        "winners": [
+          1
+        ],
+        "scores": [
+          0,
+          1
+        ],
+        "reason": "白方五连获胜"
+      },
+      "moves": [
+        {
+          "seat": 0,
+          "id": "r6c8"
+        },
+        {
+          "seat": 1,
+          "id": "r6c7"
+        },
+        {
+          "seat": 0,
+          "id": "r8c6"
+        },
+        {
+          "seat": 1,
+          "id": "r9c5"
+        },
+        {
+          "seat": 0,
+          "id": "r5c6"
+        },
+        {
+          "seat": 1,
+          "id": "r6c6"
+        },
+        {
+          "seat": 0,
+          "id": "r5c9"
+        },
+        {
+          "seat": 1,
+          "id": "r4c10"
+        },
+        {
+          "seat": 0,
+          "id": "r8c9"
+        },
+        {
+          "seat": 1,
+          "id": "r5c8"
+        },
+        {
+          "seat": 0,
+          "id": "r8c7"
+        },
+        {
+          "seat": 1,
+          "id": "r8c8"
+        },
+        {
+          "seat": 0,
+          "id": "r7c6"
+        },
+        {
+          "seat": 1,
+          "id": "r6c5"
+        },
+        {
+          "seat": 0,
+          "id": "r7c9"
+        },
+        {
+          "seat": 1,
+          "id": "r9c9"
+        },
+        {
+          "seat": 0,
+          "id": "r4c6"
+        },
+        {
+          "seat": 1,
+          "id": "r6c4"
+        },
+        {
+          "seat": 0,
+          "id": "r6c3"
+        },
+        {
+          "seat": 1,
+          "id": "r5c7"
+        },
+        {
+          "seat": 0,
+          "id": "r7c5"
+        },
+        {
+          "seat": 1,
+          "id": "r4c9"
+        },
+        {
+          "seat": 0,
+          "id": "r7c3"
+        },
+        {
+          "seat": 1,
+          "id": "r7c4"
+        },
+        {
+          "seat": 0,
+          "id": "r8c3"
+        },
+        {
+          "seat": 1,
+          "id": "r3c10"
+        },
+        {
+          "seat": 0,
+          "id": "r2c11"
+        },
+        {
+          "seat": 1,
+          "id": "r9c3"
+        },
+        {
+          "seat": 0,
+          "id": "r4c3"
+        },
+        {
+          "seat": 1,
+          "id": "r5c3"
+        },
+        {
+          "seat": 0,
+          "id": "r4c5"
+        },
+        {
+          "seat": 1,
+          "id": "r4c7"
+        },
+        {
+          "seat": 0,
+          "id": "r4c4"
+        },
+        {
+          "seat": 1,
+          "id": "r4c2"
+        },
+        {
+          "seat": 0,
+          "id": "r7c2"
+        },
+        {
+          "seat": 1,
+          "id": "r4c8"
+        },
+        {
+          "seat": 0,
+          "id": "r4c11"
+        },
+        {
+          "seat": 1,
+          "id": "r2c10"
+        },
+        {
+          "seat": 0,
+          "id": "r3c9"
+        },
+        {
+          "seat": 1,
+          "id": "r1c10"
+        },
+        {
+          "seat": 0,
+          "id": "r5c10"
+        },
+        {
+          "seat": 1,
+          "id": "r0c10"
+        }
+      ]
+    },
+    {
+      "engine": "name=\"Rapfi\", version=\"0.43.01 (clang++ 19.1.5 on Windows SSE41 AVX2)\", author=\"Rapfi developers (see AUTHORS file)\", country=\"China\"",
+      "openingIndex": 1,
+      "opening": [
+        "r7c7",
+        "r7c8"
+      ],
+      "localSeat": 1,
+      "localPoints": 0,
+      "plies": 25,
+      "outcome": {
+        "winners": [
+          0
+        ],
+        "scores": [
+          1,
+          0
+        ],
+        "reason": "黑方五连获胜"
+      },
+      "moves": [
+        {
+          "seat": 0,
+          "id": "r6c9"
+        },
+        {
+          "seat": 1,
+          "id": "r6c7"
+        },
+        {
+          "seat": 0,
+          "id": "r5c6"
+        },
+        {
+          "seat": 1,
+          "id": "r5c8"
+        },
+        {
+          "seat": 0,
+          "id": "r7c6"
+        },
+        {
+          "seat": 1,
+          "id": "r6c8"
+        },
+        {
+          "seat": 0,
+          "id": "r8c8"
+        },
+        {
+          "seat": 1,
+          "id": "r6c6"
+        },
+        {
+          "seat": 0,
+          "id": "r6c5"
+        },
+        {
+          "seat": 1,
+          "id": "r8c9"
+        },
+        {
+          "seat": 0,
+          "id": "r7c5"
+        },
+        {
+          "seat": 1,
+          "id": "r3c8"
+        },
+        {
+          "seat": 0,
+          "id": "r4c8"
+        },
+        {
+          "seat": 1,
+          "id": "r7c4"
+        },
+        {
+          "seat": 0,
+          "id": "r5c5"
+        },
+        {
+          "seat": 1,
+          "id": "r9c10"
+        },
+        {
+          "seat": 0,
+          "id": "r10c11"
+        },
+        {
+          "seat": 1,
+          "id": "r8c5"
+        },
+        {
+          "seat": 0,
+          "id": "r5c4"
+        },
+        {
+          "seat": 1,
+          "id": "r5c3"
+        },
+        {
+          "seat": 0,
+          "id": "r4c3"
+        },
+        {
+          "seat": 1,
+          "id": "r8c7"
+        },
+        {
+          "seat": 0,
+          "id": "r3c2"
+        }
+      ]
+    }
+  ],
+  "localPoints": 0
+}

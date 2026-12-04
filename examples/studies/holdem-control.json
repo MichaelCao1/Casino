@@ -1,0 +1,105 @@
+{
+  "game": "holdem",
+  "engine": "1.0.0@be1c662d950bf8235ee1b3cdae8fdc91bbb5092cf9ddc55bf510084f2b390df9",
+  "policies": [
+    "@2",
+    "@2"
+  ],
+  "trials": 16,
+  "handsPerEstimate": 8,
+  "expectedPoints": 0.5,
+  "paired": {
+    "mean": 0.5,
+    "rootMeanSquaredError": 0,
+    "min": 0.5,
+    "max": 0.5
+  },
+  "independent": {
+    "mean": 0.546875,
+    "rootMeanSquaredError": 0.13258252147247765,
+    "min": 0.25,
+    "max": 0.75
+  },
+  "groups": [
+    {
+      "trial": 1,
+      "paired": 0.5,
+      "independent": 0.625
+    },
+    {
+      "trial": 2,
+      "paired": 0.5,
+      "independent": 0.75
+    },
+    {
+      "trial": 3,
+      "paired": 0.5,
+      "independent": 0.625
+    },
+    {
+      "trial": 4,
+      "paired": 0.5,
+      "independent": 0.6875
+    },
+    {
+      "trial": 5,
+      "paired": 0.5,
+      "independent": 0.5
+    },
+    {
+      "trial": 6,
+      "paired": 0.5,
+      "independent": 0.5625
+    },
+    {
+      "trial": 7,
+      "paired": 0.5,
+      "independent": 0.5
+    },
+    {
+      "trial": 8,
+      "paired": 0.5,
+      "independent": 0.5
+    },
+    {
+      "trial": 9,
+      "paired": 0.5,
+      "independent": 0.25
+    },
+    {
+      "trial": 10,
+      "paired": 0.5,
+      "independent": 0.4375
+    },
+    {
+      "trial": 11,
+      "paired": 0.5,
+      "independent": 0.375
+    },
+    {
+      "trial": 12,
+      "paired": 0.5,
+      "independent": 0.625
+    },
+    {
+      "trial": 13,
+      "paired": 0.5,
+      "independent": 0.625
+    },
+    {
+      "trial": 14,
+      "paired": 0.5,
+      "independent": 0.6875
+    },
+    {
+      "trial": 15,
+      "paired": 0.5,
+      "independent": 0.5
+    },
+    {
+      "trial": 16,
+      "paired": 0.5,
+      "independent": 0.5
+    }
+  ]
+}

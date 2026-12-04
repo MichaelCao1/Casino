@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "baseline": "4aab833ee2a44e0494e0549bec0caaee97d0bed3",
+  "createdUtc": "2026-12-02T16:50:57.271Z",
+  "cohorts": {
+    "screen": "b3807f2ade470e6eab554812385e144667bfd0ff66b6e711a72cde4c19435172",
+    "confirm": "571338a4abc737c4edee98a6d7db688d2af7a9119bd657091f411f49714bb470",
+    "reserve": "2875e50be9901b5b95786ecd8536ded328ee58b2fe7ca14e1265c550ed814fff"
+  }
+}

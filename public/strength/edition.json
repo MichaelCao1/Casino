@@ -1,0 +1,910 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "4aab833ee2a44e0494e0549bec0caaee97d0bed3",
+  "generatedAt": "2026-12-03T16:39:56.438Z",
+  "rows": [
+    {
+      "game": "go",
+      "title": "围棋",
+      "name": "围棋 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "cd692a9f4d8834441d6a43e7aebc4dec5ebaa826bdb63709589fc247c8f84984",
+      "receipt": null,
+      "objective": [
+        "在 围棋 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "有限候选战术阅读与数子收官启发式"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 600ms 预算"
+      ],
+      "limitations": [
+        "9路为主要分数。19路按另列的空棋盘和两组前缀判读。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 围棋 内置基准决策器\n\n- 算法概览：有限候选战术阅读与数子收官启发式\n- 决策预算：每步 600ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "9路终局引擎分差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "9路为主要分数。19路按另列的空棋盘和两组前缀判读。"
+        ],
+        "references": []
+      }
+    },
+    {
+      "game": "gomoku",
+      "title": "五子棋",
+      "name": "五子棋 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "5fd3287f3664088351c6f0a7f416b1747616233785a41a21a6bb89071955a8b7",
+      "receipt": null,
+      "objective": [
+        "在 五子棋 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "精确棋型识别与带先手权重的 Alpha-Beta 搜索"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 450ms 预算"
+      ],
+      "limitations": [
+        "使用自由五子棋的长连获胜规则与15路棋盘。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 五子棋 内置基准决策器\n\n- 算法概览：精确棋型识别与带先手权重的 Alpha-Beta 搜索\n- 决策预算：每步 450ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "棋局双方得分差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "使用自由五子棋的长连获胜规则与15路棋盘。"
+        ],
+        "references": [
+          {
+            "engine": "Rapfi 0.43.01",
+            "role": "frozen-builtin",
+            "wins": 0,
+            "draws": 0,
+            "losses": 4,
+            "budget": "turnMs · 600；threads · 1；rule · freestyle",
+            "policySha256": null,
+            "complete": true,
+            "distinctOpenings": 2,
+            "raw": "/strength/evidence/gomoku-frozen.json"
+          }
+        ]
+      }
+    },
+    {
+      "game": "chess",
+      "title": "国际象棋",
+      "name": "国际象棋 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "535cd786a61ea639cfe6e4eee5e818b1d5dc5b5b42b708cc5dc09f23e6a1c8af",
+      "receipt": null,
+      "objective": [
+        "在 国际象棋 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "迭代加深 Alpha-Beta、静态交换与子力位置评估"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 750ms 预算"
+      ],
+      "limitations": [
+        "小样本与有限局面无法校准全球 Elo，冻结 28,000 节点旧版可能显著慢于线上时限。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 国际象棋 内置基准决策器\n\n- 算法概览：迭代加深 Alpha-Beta、静态交换与子力位置评估\n- 决策预算：每步 750ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "棋局双方得分差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "小样本与有限局面无法校准全球 Elo，冻结 28,000 节点旧版可能显著慢于线上时限。"
+        ],
+        "references": [
+          {
+            "engine": "Stockfish 19",
+            "role": "frozen-builtin",
+            "wins": 0,
+            "draws": 0,
+            "losses": 4,
+            "budget": "nodes · 100000；threads · 1；hashMiB · 32",
+            "policySha256": null,
+            "complete": true,
+            "distinctOpenings": 2,
+            "raw": "/strength/evidence/chess-frozen.json"
+          }
+        ]
+      }
+    },
+    {
+      "game": "xiangqi",
+      "title": "中国象棋",
+      "name": "中国象棋 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "eb9cf29fb73da329a08f3c92e8cd047091fae8e8a3845fe14a2eee3a6c7f2619",
+      "receipt": null,
+      "objective": [
+        "在 中国象棋 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "迭代加深搜索、将帅安全与长将规避检测"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 750ms 预算"
+      ],
+      "limitations": [
+        "包含比赛长将判例的覆盖范围取决于实际棋谱，固定开局不能代表全部棋型。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 中国象棋 内置基准决策器\n\n- 算法概览：迭代加深搜索、将帅安全与长将规避检测\n- 决策预算：每步 750ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "棋局双方得分差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "包含比赛长将判例的覆盖范围取决于实际棋谱，固定开局不能代表全部棋型。"
+        ],
+        "references": [
+          {
+            "engine": "Pikafish 2026-09-06",
+            "role": "frozen-builtin",
+            "wins": 0,
+            "draws": 0,
+            "losses": 4,
+            "budget": "nodes · 100000；threads · 1；hashMiB · 32",
+            "policySha256": null,
+            "complete": true,
+            "distinctOpenings": 2,
+            "raw": "/strength/evidence/xiangqi-frozen.json"
+          }
+        ]
+      }
+    },
+    {
+      "game": "holdem",
+      "title": "德州扑克",
+      "name": "德州扑克 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "d60f77fd231de95d8b0d774c0e6b33ce0c020edb02c0da531aa02a8e4f98c5ce",
+      "receipt": null,
+      "objective": [
+        "在 德州扑克 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "可见牌蒙特卡洛胜率估计与位置/加注层数感知决策"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 420ms 预算"
+      ],
+      "limitations": [
+        "单手发牌方差大。六人桌另与五个冻结10级轮换，每百手净大盲按实际筹码折算。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 德州扑克 内置基准决策器\n\n- 算法概览：可见牌蒙特卡洛胜率估计与位置/加注层数感知决策\n- 决策预算：每步 420ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "单手两席末筹码差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "单手发牌方差大。六人桌另与五个冻结10级轮换，每百手净大盲按实际筹码折算。"
+        ],
+        "references": []
+      }
+    },
+    {
+      "game": "blackjack",
+      "title": "二十一点",
+      "name": "二十一点 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "d79f02c549f69f489d9969270440238efec77d0aa23faf7fde880229b221a645",
+      "receipt": null,
+      "objective": [
+        "在 二十一点 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "公开牌靴余牌计数、S17/DAS 组合近似 DP 与基本策略"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 420ms 预算"
+      ],
+      "limitations": [
+        "单人对庄、每手新牌靴、平注10。加倍、分牌、自然黑杰克仍可改变净额；这里未测跨鞋下注偏差。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 二十一点 内置基准决策器\n\n- 算法概览：公开牌靴余牌计数、S17/DAS 组合近似 DP 与基本策略\n- 决策预算：每步 420ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "同靴单手净筹码差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "单人对庄、每手新牌靴、平注10。加倍、分牌、自然黑杰克仍可改变净额；这里未测跨鞋下注偏差。"
+        ],
+        "references": []
+      }
+    },
+    {
+      "game": "chinese-poker",
+      "title": "十三水",
+      "name": "十三水 · 霓虹冠军决策器（Neon Champion）",
+      "author": "Gemini 4 Neon X High",
+      "version": "1.0.0",
+      "policySha256": "ed85202756c5b5c3297bc03e99f304ea6f936120e15558b8561f171e670e4a18",
+      "receipt": null,
+      "objective": [
+        "在严格遵守竞技场十三水具名规则版（chinese-poker.arena-house.v1）与信息隔离边界的前提下，于合法动作集合内最大化己方对未知对手分布的期望净水数（expected net units per hand），覆盖 2–4 人任意席位与 allowNaturals / royalties / scoopBonus 全部公开桌规开关组合。"
+      ],
+      "algorithm": [
+        "基于 39 张未知牌池三分整副对偶分块（Antithetic Block Partitioning）与公共随机数（CRN）的两阶段配对差分蒙特卡洛期望净水数最大化求解器，结合分层 24 尾墩校准对手模型（75% 校准十三水分布 + 25% 现行基线启发混合）与无对象分配精确零和清算引擎（覆盖单边胜墩加分、单对打枪 ×2、4 人全垒打 ×4、倒水过滤及 11 项特殊报道权衡）。"
+      ],
+      "abilities": [
+        "informationIsolation · 仅读取本席 13 张手牌、席位数与公开桌规，绝不读取他家隐藏手牌、摆墩、随机种子或系统时钟；随机种子与席位编号无关，满足严格座位对称不变性。",
+        "zeroFoulGuarantee · 逐一从动作 ID 独立解析并精确评估 3/5/5 牌型与倒水条件（尾墩 ≥ 中墩 ≥ 头墩）；只要合法列表中存在非倒水方案，自动排除一切倒水动作。",
+        "exactRuleScoring · 内嵌与 scoring.mjs 严格等价的无分配零和结算核，精确计入头墩冲三(+2)、中墩葫芦(+1)/铁支(+7)/同花顺(+9)、尾墩铁支(+3)/同花顺(+4)、单对打枪 ×2、4 人全垒打 ×4 与 11 项特殊牌型报道阶位压制。",
+        "naturalVsPlayTradeoff · 不盲目报道或盲目放弃特殊牌型，将 natural:<CODE> 与所有常规 set:... 方案置于同一精确零和蒙特卡洛期望框架下直接比较（如三分天下在开启加分与打枪时自动识别常规摆牌显著优于报道，关闭时自动切换报道）。",
+        "varianceReduction · 利用 39 = 3×13 整副未知牌池无放回三分对偶分块与公共随机数，在 2/3 人及关打枪 4 人局中单次洗牌同时评估 3 副互斥对手手牌并消除发牌强弱波动，在 4 人开打枪局中精确模拟同桌 3 家联合牌张移除与全垒打风险。",
+        "calibratedOpponentModel · 模拟对手扫描全部 C(13,5)=1287 组 5 张手牌，按牌型分层选取最多 24 组多样化尾墩（含多花色同花、最低踢脚保留及葫芦/铁支保留中墩同花张），并采用校准后的十三水单墩胜率曲线与 25% 基线启发混合以兼顾不同风格对手。",
+        "twoStagePairedRefinement · 阶段一以 150 组整副洗牌（450 副对手手牌）评估全部候选并计算各候选与领跑者的配对差分标准误；仅对处于配对误差窗口内的前 2–4 名接近候选追加 120 组洗牌（累计最高 270 组 / 810 副对手手牌）精炼排序。"
+      ],
+      "budget": [
+        "competitiveLevel · 10",
+        "stage1Shuffles · 150",
+        "stage2ShufflesMax · 120",
+        "maxTotalShuffles · 270",
+        "opponentHandsPerShuffle · 3",
+        "maxOpponentHandsEvaluated · 810",
+        "maxMcCandidates · 18",
+        "maxStage2Contenders · 4",
+        "opponentBackCandidatesCap · 24",
+        "maxMiddleFrontSplitsPerBack · 56",
+        "maxEvaluationsPerOpponentSolve · 2631",
+        "clockDependent · false",
+        "mutableCrossMatchState · false",
+        "baselineInvocationsNormalPath · 0"
+      ],
+      "limitations": [
+        "动作空间受限于服务端传入的 legal 合法动作列表（现行 presets.mjs 常规摆墩最多提供 10 组预设），无法在合法集之外自行构造新摆墩 ID，若某极端牌局的理论全局最优摆墩未被预设生成器收录，本策略仅能在已提供合法集中选优。",
+        "蒙特卡洛抽样预算固定有界（竞技档最多 270 次整副洗牌 / 810 副对手手牌），当两个候选摆墩真实期望差距极小（如小于 0.1 水）时仍存在有限抽样估计误差。",
+        "模拟对手采用固定混合分布（75% 校准静态 EV 求解器 + 25% 基线启发求解器），未针对特定对手的历史偏置或极端非理性博弈风格做跨局在线剥削适应（同时受无跨局可变状态约束）。",
+        "单墩静态胜率曲线用于模拟对手摆牌与超限候选预筛，属于十三水经验分布的解析近似，并非离线纳什均衡全表求解结果。",
+        "十三水为单轮封闭发牌不完全信息博弈，单局或小样本实测净水数受未知发牌与 4 人全垒打高方差事件支配，必须依赖换座配对与大样本统计才能分辨真实策略优势。"
+      ],
+      "sources": [
+        "https://github.com/brianfaires/ChinesePoker",
+        "https://wsgc.wa.gov/sites/default/files/2023-11/31_chinese-poker.pdf"
+      ],
+      "abilityDocument": "# 十三水（`chinese-poker`）能力说明书 · Neon Champion v1.0.0\r\n\r\n- **策略标识（`id`）**：`chinese-poker-neon-champion`\r\n- **适用游戏**：`chinese-poker`（十三水 / 十三点）\r\n- **适用规则版本**：`chinese-poker.arena-house.v1`（竞技场十三水具名规则版，支持 2–4 人与全部公开桌规开关 `allowNaturals` / `royalties` / `scoopBonus`）\r\n- **作者署名**：`Gemini 4 Neon X High`\r\n- **版本号**：`1.0.0`\r\n- **代码入口**：`src/games/chinese-poker/champion.mjs`（导出同步纯函数 `chooseChampion(observation, legal, context = {})`）\r\n- **结构化能力档**：`src/games/chinese-poker/champion.json`\r\n- **自检测试集**：`src/games/chinese-poker/champion.test.mjs`\r\n\r\n---\r\n\r\n## 一、参考来源与本地规则核对边界\r\n\r\n本策略的规则实现与算法设计严格锚定以下公开一手来源及本仓库规则卡（`src/games/chinese-poker/RULES.md`）：\r\n\r\n1. **十三张排墩求解参考实现**：[brianfaires/ChinesePoker](https://github.com/brianfaires/ChinesePoker)\r\n   - **借鉴点**：十三张牌三墩联合优化的核心思想——不能孤立追求尾墩最大，而应以全三墩（头/中/尾）在对手分布下的期望净收益（包含打枪与加分耦合）作为排墩目标；对同一核心牌型保留低踢脚版本以释放高牌给头/中墩。\r\n   - **本仓库取舍**：离线开源求解器可自由搜索全合法拆分并预存概率表；本策略在线运行严格遵循竞技场接口契约，仅在服务端传入的 `legal` 合法动作集内决胜，不加载外部模型文件，也不依赖任何运行期外部查询。\r\n2. **核心玩法一手规则出处**：[Washington State Gambling Commission — Chinese Poker (Game Rule #31)](https://wsgc.wa.gov/sites/default/files/2023-11/31_chinese-poker.pdf)\r\n   - **支持范围**：52 张无王扑克、2–4 人各 13 张、3/5/5 分墩、标准 5 张牌型与 3 张头墩（无三张顺子/同花）、花色不破同分、暗牌同时摆放后两两逐墩比较。\r\n3. **本仓库具名房规（`chinese-poker.arena-house.v1`）精确对齐**：\r\n   - **本地等值防倒水边界**：允许中墩与尾墩牌力完全相等（`尾墩 ≥ 中墩 ≥ 头墩` 合法，区别于 WSGC 原文第 1 页第 5 条严格递增要求）。\r\n   - **单边胜墩加分表（`royalties: true`）**：仅胜墩方获加分——头墩冲三 `+2`（共 3 水）；中墩葫芦 `+1`（共 2 水）、铁支 `+7`（共 8 水）、同花顺/皇家同花顺 `+9`（共 10 水）；尾墩铁支 `+3`（共 4 水）、同花顺/皇家同花顺 `+4`（共 5 水）。\r\n   - **打枪与 4 人全垒打（`scoopBonus: true`）**：单对严格 3 胜 0 负 0 和触发打枪 `×2`（任一和墩阻断打枪）；仅 4 人局一家同时打枪其余 3 家触发全垒打再 `×2`（总计 `×4`，2/3 人局永不触发）；正常方对倒水方触发打枪并计入全垒打，双倒水互免 0 水。\r\n   - **11 项特殊牌型报道（`allowNaturals: true`）**：至尊青龙(`+26`)、一条龙(`+13`)、十二皇族(`+12`)、三同花顺(`+10`)、三分天下(`+10`)、全大(`+8`)、全小(`+8`)、四套三条(`+6`)、三顺子(`+4`)、三同花(`+3`)、六对半(`+3`)，按阶位压制且优先级高于常规比墩与倒水。\r\n\r\n---\r\n\r\n## 二、可观测信号与信息隔离边界（程序保证）\r\n\r\n### 1. 允许读取的公开/本席可见信息\r\n`chooseChampion(observation, legal, context)` 严格仅消费以下字段：\r\n- **本席 13 张手牌**：`observation.handIds`（优先）或 `observation.hand`，经 `cards.mjs` 的 `parseCardId` 与 `sortCardIds` 规范化并校验 13 张唯一性；\r\n- **桌人数**：`observation.seats`（限定 `2..4`，缺省按 `2` 处理）；\r\n- **公开桌规开关**：`observation.options` 中的 `allowNaturals`、`royalties`、`scoopBonus`；\r\n- **真实合法动作列表**：`legal` 中各项的规范 `id`（`set:F1,F2,F3|M1,M2,M3,M4,M5|B1,B2,B3,B4,B5` 或 `natural:<CODE>`），所有牌型、倒水状态与加分均从 `id` 独立解析，不盲信外部附加的启发分；\r\n- **可选上下文**：仅读取 `context.level` 映射固定运算档位；仅在观察视图缺失合法 13 张手牌的极端容错分支下才可能尝试调用 `context.baseline()` 并再次校验返回 ID 属于 `legal`。正常对局路径下**调用 `baseline()` 次数恒为 0**，且绝不递归调用自身。\r\n\r\n### 2. 严格禁止与程序保证\r\n- **零隐藏信息泄露**：不读取 `observation.table.players` 中其他席位的任何字段，隐藏对手换牌对本策略输出完全零影响。\r\n- **座位对称不变性**：抽样种子由 `(策略版本, 席位数, 排序后本席 13 张牌, 三项桌规开关, 预算参数)` 拼接生成，**不包含 `observation.seat`**；同一副 13 张手牌在 0/1/2/3 号位给出严格一致的决策。\r\n- **零倒水保证**：只要 `legal` 中存在至少一个不倒水的合法动作，任何 `foul: true` 的动作都会在评估前被过滤排除。\r\n- **纯函数与无时钟依赖**：无任何模块级可变状态，不访问 `Date.now()`、`performance.now()`、`Math.random()`、文件系统、子进程或网络；相同输入必然产生完全可复现的相同输出。\r\n- **合法性兜底**：空合法集返回 `null`；单动作集直接返回该唯一动作 ID；任意非空合法集保证返回 `legal` 中真实存在的字符串 ID。\r\n\r\n---\r\n\r\n## 三、核心算法与替代方案取舍\r\n\r\n### 1. 原版 L10 基线（`bot.mjs`）暴露的核心弱点\r\n检查 `src/games/chinese-poker/bot.mjs` 与 `src/games/chinese-poker/presets.mjs` 可确认现行最强档（`level = 10` → 映射至 `tier = 4`）存在四个明确瓶颈：\r\n1. **样本量过低导致高方差**：仅运行 `56` 次蒙特卡洛抽样；在含加分、打枪 `×2` 与 4 人全垒打 `×4` 的重尾计分结构下，相邻候选期望差常在 `0.15–0.80` 水之间，`56` 样本的配对标准误偏大，容易在关键决策点随机选错。\r\n2. **模拟对手截断过窄**：`fastArrangeForSimulation` 仅取前 `14` 个尾墩候选（按 `coreKey` 从高牌型向下填满），面对多同花、多顺子或葫芦/两对并存手牌时经常漏掉拆尾保中/保头的强解，使模拟对手偏弱或失真。\r\n3. **静态单墩胜率曲线偏差**：原 `estimateLaneWinProb` 对尾墩两对/三条/顺子偏乐观、对头墩对子与高牌 A 偏保守，且未纳入 4 人全垒打激励。\r\n4. **内层高频对象分配限制吞吐**：原 `evaluate()` 每次候选比较都完整调用 `settleTable()` 构造字符串与明细对象，且重复计算与己方候选无关的对手互比，导致少量样本即消耗可观 CPU。\r\n\r\n### 2. Neon Champion 算法架构\r\n1. **整副 39 张三分对偶分块（Antithetic Block Partitioning）与公共随机数（CRN）**：\r\n   - 除去本席 13 张牌后剩余恰好 `39 = 3 × 13` 张未知牌。每次无偏 Fisher–Yates 洗牌将 39 张牌无放回地切分为 3 副互斥的 13 张对手手牌 `(O0, O1, O2)`。\r\n   - **2 人局、3 人局及关闭 `scoopBonus` 的 4 人局**：因无全垒打非线性项，期望净水数对各对手严格可加。对 3 副互斥手牌求平均再乘 `(seats - 1)` 在数学上严格无偏，同时让整副 39 张未知牌的大牌/小牌分布在同一块内相互抵消，显著降低蒙特卡洛方差。\r\n   - **4 人且开启 `scoopBonus` 的对局**：`(O0, O1, O2)` 构成真实同桌三家；每局先只计算一次 3 对对手互比以识别是否存在已打枪其余两家的潜在全垒打威胁席（`hrThreatOpp`），再对每个候选精确应用单对打枪 `×2` 与双向全垒打 `×4`。\r\n2. **无对象分配精确零和清算核**：\r\n   - `compareCompactPacked` 将净水数与打枪标志位打包为单个 32 位有符号整数，与 `scoring.mjs` 的全部 4 类分支（特殊报道、双倒水、单倒水、正常比墩含单边加分与打枪）逐条等价，消除了内层全部临时对象和中文标签字符串分配。\r\n3. **分层 24 尾墩校准混合对手模型**：\r\n   - 模拟对手在纯整型数组上扫描全部 `C(13, 5) = 1,287` 组 5 张牌，按牌型分层（同花顺、铁支、葫芦、全花色同花、顺子、三条、两对、一对、高牌）选出最多 `24` 组尾墩（始终包含全局最强 5 张牌以数学保证必然存在合法不倒水拆分），并在葫芦/铁支尾墩同分时优先选择少占主同花花色的组合以保留中墩同花潜力；随后穷举剩余 8 张牌全部 `C(8, 5) = 56` 组中/头拆分，并精确检测 11 项特殊牌型决定是否报道。\r\n   - 对手静态评分按确定性节奏混合 **75% 校准十三水分布模型**（含 4 人全垒打激励）与 **25% 现行基线启发模型**，既逼近强离线 EV 求解器，也兼容竞技场原生 L10 对手风格。\r\n4. **两阶段配对差分精炼（Two-Stage Paired Refinement）**：\r\n   - 阶段一对全部候选（最多 `18` 个；标准 `legal()` 最多 11 个，故 100% 全量评估）运行 `150` 次整副洗牌（`450` 副对手手牌），利用 CRN 计算每个候选相对领跑者的配对差分标准误 `pairedSE`。\r\n   - 若所有非领跑候选均落后超过 `max(0.28, 2.25 × pairedSE)`，直接落子节省算力；否则仅对前 `2..4` 名接近候选沿同一确定性随机流追加 `120` 次整副洗牌（累计 `270` 次洗牌 / `810` 副对手手牌）精炼决胜。\r\n\r\n### 3. 备选方案与放弃原因\r\n- **纯静态启发打分（无蒙特卡洛）**：虽然最快，但无法捕捉头/中/尾跨墩相关性、牌张移除效应（如己方持 AA 降低对手持 A 概率）、特殊报道对决概率以及 4 人全垒打非线性交互，容易在关键权衡局面系统性失分，故仅作为超长合法集（>18）的预筛与模拟对手子模型。\r\n- **在合法集外自行生成全新 `set:...` 动作**：服务端 `matches.mjs` 对 Bot 步骤严格校验返回 ID 必须存在于 `legal` 中，越界动作会被判为 `bot-fallback` 回退到 `legal[0]`；因此本策略严格在真实 `legal` 内最大化期望净水数，绝不伪造未列入 `legal` 的动作 ID。\r\n- **基于真实时钟的 deadline 循环**：违反可复现性与无时钟依赖要求，会在不同主机负载下产生非确定性决策，故坚决放弃，采用纯固定确定性计数预算。\r\n\r\n---\r\n\r\n## 四、数值预算与配置量表（Configuration vs Guarantees）\r\n\r\n> 以下数字均为代码中的**确定性配置上限（Configuration）**，而非实测胜率或延时承诺。\r\n\r\n| 参数项 | 竞技档（`level = 10` / 默认） | 中高档（`level = 6..9`） | 基础档（`level = 1..5`） | 单位 / 说明 |\r\n|---|---:|---:|---:|---|\r\n| 阶段一洗牌块数（`stage1Shuffles`） | `150` | `96` | `48` | 次整副 39 张洗牌 |\r\n| 阶段二追加洗牌上限（`stage2Shuffles`） | `120` | `64` | `24` | 次整副 39 张洗牌（仅接近候选触发） |\r\n| 单手最大总洗牌块数 | `270` | `160` | `72` | 次整副 39 张洗牌 |\r\n| 单块对手手牌数 | `3` | `3` | `3` | 副互斥 13 张手牌（`39 = 3×13`） |\r\n| 单手最大评估对手手牌数 | `810` | `480` | `216` | 副对手手牌（2/3 人对偶；4 人开打枪为 `270` 桌精确 4 人局） |\r\n| 蒙特卡洛最大候选数（`MAX_MC_CANDIDATES`） | `18` | `18` | `18` | 个动作（现行 `legal()` 上限为 11，默认 100% 全评） |\r\n| 阶段二最大精炼候选数 | `4` | `4` | `4` | 个接近候选（领跑者 + 最多 3 名配对误差窗口内候选） |\r\n| 模拟对手尾墩分层上限（`oppBackLimit`） | `24` | `20` | `16` | 组 5 张尾墩（从 `C(13,5)=1,287` 组中分层提取） |\r\n| 每尾墩中/头穷举数 | `56` | `56` | `56` | 组（`C(8,5) = 56` 全穷举） |\r\n| 单次对手求解最大牌型评估数 | `2,631` | `2,407` | `2,183` | 次评估（`1,287 + oppBackLimit × 56`） |\r\n| 常规路径 `context.baseline()` 调用次数 | `0` | `0` | `0` | 次（仅缺失手牌的异常兜底分支才会尝试调用） |\r\n\r\n---\r\n\r\n## 五、可观察行为特征与战术回归核验点\r\n\r\n在真实引擎观察视图与合法动作集合下，本策略在以下典型场景呈现明确、可复测的强行为特征（详见 `src/games/chinese-poker/champion.test.mjs`）：\r\n\r\n1. **大对上头 vs 堆砌中墩陷阱**：持 `AA` + 顺子 + 同花（如 `KS,QS,TS,7S,3S,8H,7D,6C,5H,4D,AH,AD,JC`）或 `AA` + 两低对 + 同花（如 `KS,QS,TS,7S,3S,AH,AD,9H,9C,6H,6D,JD,4C`）时，优先将 `AA` 置于头墩（头墩高胜率 + 防被反打枪 + 放大打枪收益），中墩摆顺子/两对、尾墩摆同花，拒绝把 `AA` 塞入中墩而留单张高牌上头的低 EV 方案。\r\n2. **冲三头墩加分与三墩均衡**：持冲三 + 顺子 + 同花（如 `AH,KH,QH,JH,8H,TC,9S,8D,7C,6S,5S,5C,5D`）时，准确识别冲三头墩（`+2` 加分且打枪翻倍）搭配中顺尾花的巨大期望净水优势，而非拆成弱头墩葫芦。\r\n3. **双加分均衡大牌（中墩葫芦 + 尾墩铁支 + 大对头墩）**：持 `9999 + AAA + KK + QQ + 7C + 4D` 时，保持尾墩铁支（`+3`）、中墩 A 葫芦（`+1`）与大对 `KK` 头墩，拒绝拆铁支追头墩冲三而摧毁中尾的伪高加分陷阱。\r\n4. **特殊牌型报道与常规摆牌的桌规敏感切换**：持 `THREE_QUADS`（`AAAA, KKKK, 9999, 2S`）时，在 `royalties: true, scoopBonus: true` 下识别冲三 9(`+2`) + 中墩铁支 K(`+7`) + 尾墩铁支 A(`+3`) 配合打枪/全垒打的期望净水远超报道 `+10`，果断放弃报道改打常规；而在 `royalties: false, scoopBonus: false` 下常规封顶仅 `+3`，立即切换选择 `natural:THREE_QUADS`（`+10`）。对 `SIX_PAIRS_PLUS` 等常规弱牌则稳定选择直接报道。\r\n5. **显式倒水陷阱防御与本地等值边界兼容**：当测试合法集人为混入倒水动作（含位于首位的高诱惑倒水）时绝不误选；在中/尾同分（如 `A-K-Q-8-6` 异花等值）局面下严格遵守本项目 `尾墩 ≥ 中墩 ≥ 头墩` 合法规则。\r\n\r\n---\r\n\r\n## 六、可衡量胜负目标与实测声明（无编造数据）\r\n\r\n> **诚实声明**：本能力档由作者在纯文件编写阶段随代码一并产出，**不包含任何未实际运行的编造胜率、净水数或耗时数字**。一切胜负结论均须以独立监工在固定种子、换座配对与相同运算预算下的真实运行记录为准。\r\n\r\n### 1. 推荐可复测目标与计量单位\r\n- **主收益指标**：每手平均净水数（`mean net units / hand`），按 `2` 人局与 `4` 人局、默认全开规则与开关对照分别汇报，并附带基于配对差分的 95% 置信区间（或标明样本不足）。\r\n- **辅助名次指标**：单局第一名率（分别报告单独夺冠率与并列第一率）及全垒打触发/被触发率（仅 4 人局）。\r\n- **核心对照对象**：\r\n  1. 冻结的现行最强内置基线：`src/games/chinese-poker/bot.mjs`（`level = 10`，即 `tier = 4` / `56` 样本）；\r\n  2. 离线开源参考求解器或全合法集静态/蒙特卡洛强对手（须离线记录对手源码版本、规则映射、预算、硬件与完整牌谱）。\r\n- **复验命令（由独立监工执行）**：\r\n  - 单元测试与战术回归：`node --test src/games/chinese-poker/champion.test.mjs src/games/chinese-poker/chinese-poker.test.mjs`\r\n  - 对抗评估：使用固定种子池并执行全席位轮换（2 人局 2 轮换，4 人局 4 轮换或循环置换），确保同一副牌在各策略间公平互换座位，分离手牌运气与策略净优势。\r\n\r\n---\r\n\r\n## 七、已知局限、随机性与不确定性说明\r\n\r\n1. **预设动作空间天花板**：在平台标准对局中，`chooseChampion` 只能从 `legal(state, seat)` 提供的预设（当前最多 10 个常规摆墩 + 1 个报道）中择优；若极少数复杂手牌的全局最优 3/5/5 拆分未被 `presets.mjs` 生成，本策略无法越界提交预设之外的动作 ID。\r\n2. **有限蒙特卡洛抽样误差**：虽然通过 39 张三分对偶分块、公共随机数与两阶段配对差分将误差大幅压低，但在两个方案真实 EV 差距极微（`< 0.1` 水）时，有限样本（最多 270 块 / 810 副对手手牌）仍可能出现小概率排序翻转。\r\n3. **对手分布先验假设与无在线剥削**：本策略固定使用 75% 校准强求解器 + 25% 原版基线启发的混合对手分布，且受纯函数约束不跨局记忆对手习惯；若面对极端怪异摆牌风格（例如故意极度激进头墩或高频倒水的对手），无法像有状态自适应策略那样在多局后针对性偏离均衡去剥削。\r\n4. **十三水固有的高方差与运气成分**：\r\n   - 十三水属于单轮封闭不完全信息博弈，所有决策在亮牌前一次性完成，不存在后续街道的补救空间。\r\n   - 单局净水数高度受未知对手发牌、11 项高额特殊报道（单次最高 `±26` 水/家）以及 4 人局全垒打 `×4`（单局可波动 `±80` 水以上）支配。\r\n   - 因此，单盘或几十盘的输赢高度可能由抽样波动造成，判断本版本是否真实优于基线或离线强敌，**必须**采用同一发牌序列换座配对（paired duplicate deals）与足够大的独立保留测试集，并如实保留平局、小样本差距与负例。\r\n",
+      "supplement": null,
+      "audit": {
+        "status": "确认样本领先，区间包含0.5",
+        "groups": 48,
+        "distinctGroups": 48,
+        "legs": 96,
+        "opponent": "1个冻结内置10级",
+        "unit": "每个独立条件先汇总全部换座对局，两两胜1、和0.5、负0；同靴/同块按最终原单位比较",
+        "meanPoints": 0.51041666666667,
+        "confidence95": [
+          0.31439159774174863,
+          0.7064417355915913
+        ],
+        "familywise95": [
+          0.25227971869427773,
+          0.7685536146390621
+        ],
+        "metricUnit": "双人单副结算分差",
+        "meanMetricDelta": -0.0625,
+        "metricConfidence95": [
+          -0.5208333333333334,
+          0.3958333333333333
+        ],
+        "metricConclusion": "配对样本平均收益较低，区间包含零",
+        "metricIntervalMethod": "按完整独立组等权重采样10000次的百分位95%区间；探索性原单位比较",
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": {
+          "decisions": 96,
+          "changed": 21
+        },
+        "abilities": {
+          "合法正常分墩且未倒水": {
+            "opportunities": 96,
+            "selected": 96
+          }
+        },
+        "singleGame": {
+          "values": {
+            "count": 96,
+            "mean": -0.03125,
+            "median": 1,
+            "min": -14,
+            "max": 14,
+            "empiricalMiddle95": [
+              -6,
+              6
+            ],
+            "sampleSd": 4.258621286655799
+          },
+          "unit": "席位结算值",
+          "pairedDifferences": {
+            "count": 48,
+            "mean": -0.0625,
+            "median": 0,
+            "min": -5,
+            "max": 5,
+            "empiricalMiddle95": [
+              -5,
+              4.474999999999987
+            ],
+            "sampleSd": 1.655503394548529
+          }
+        },
+        "supplementary": [],
+        "limitations": [
+          "主样本为双人具名规则版，四人全垒打的收益仍需四人桌独立比较。"
+        ],
+        "references": []
+      }
+    },
+    {
+      "game": "mj-riichi",
+      "title": "日本立直麻将",
+      "name": "日本立直麻将 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "ce2424b246af70ee2384c0ca81fcb980f37010c570d80448b7a9fc8a4f84f70a",
+      "receipt": null,
+      "objective": [
+        "在 日本立直麻将 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "向听数、有效进张（Ukeire）、役种与振听防御"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 420ms 预算"
+      ],
+      "limitations": [
+        "按单局结算，未评价半庄末局守位与跨局棒。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 日本立直麻将 内置基准决策器\n\n- 算法概览：向听数、有效进张（Ukeire）、役种与振听防御\n- 决策预算：每步 420ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "对其他三席平均净分差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "按单局结算，未评价半庄末局守位与跨局棒。"
+        ],
+        "references": []
+      }
+    },
+    {
+      "game": "mj-sichuan",
+      "title": "四川麻将",
+      "name": "四川麻将 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "8b47dcee5330217c2b9910299bbdcd8074cd9bfe2625222bf52303d990a1aab1",
+      "receipt": null,
+      "objective": [
+        "在 四川麻将 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "定缺优先、血战续局收益与杠牌即时收益评估"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 420ms 预算"
+      ],
+      "limitations": [
+        "血战可有多家先后胡，按最后净分比较，组内四次轮换共同计一次。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 四川麻将 内置基准决策器\n\n- 算法概览：定缺优先、血战续局收益与杠牌即时收益评估\n- 决策预算：每步 420ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "对其他三席平均净分差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "血战可有多家先后胡，按最后净分比较，组内四次轮换共同计一次。"
+        ],
+        "references": []
+      }
+    },
+    {
+      "game": "mj-guangdong",
+      "title": "广东麻将",
+      "name": "广东麻将 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "d0f1a80dfb704f0d913ddbb94628f9d77c971b365730beb6140abd611e38568d",
+      "receipt": null,
+      "objective": [
+        "在 广东麻将 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "番数门槛校验、封顶权衡与听牌效率评估"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 420ms 预算"
+      ],
+      "limitations": [
+        "只适用于本站广州鸡平胡番表、过水和封顶配置。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 广东麻将 内置基准决策器\n\n- 算法概览：番数门槛校验、封顶权衡与听牌效率评估\n- 决策预算：每步 420ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "对其他三席平均净分差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "只适用于本站广州鸡平胡番表、过水和封顶配置。"
+        ],
+        "references": []
+      }
+    },
+    {
+      "game": "mj-tuidaohu",
+      "title": "太原推倒胡",
+      "name": "太原推倒胡 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "0c5d94195f6dac7bf8e740f78f928869d097d94bb5fcf7ea5f741d46cd569470",
+      "receipt": null,
+      "objective": [
+        "在 太原推倒胡 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "禁吃速胡、杠分优化与点炮防守评估"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 420ms 预算"
+      ],
+      "limitations": [
+        "只适用于本站太原推倒胡规则和杠分结算配置。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 太原推倒胡 内置基准决策器\n\n- 算法概览：禁吃速胡、杠分优化与点炮防守评估\n- 决策预算：每步 420ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "对其他三席平均净分差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "只适用于本站太原推倒胡规则和杠分结算配置。"
+        ],
+        "references": []
+      }
+    },
+    {
+      "game": "mj-hunan",
+      "title": "湖南麻将",
+      "name": "湖南麻将 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "ea5a94ad31601eda83f95b337e91ac86240051bba482a959f7b0b4e02deb1021",
+      "receipt": null,
+      "objective": [
+        "在 湖南麻将 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "红中癞子组合向听优化与自摸抓鸟价值估计"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 420ms 预算"
+      ],
+      "limitations": [
+        "只适用于本站岳阳红中、抓鸟与赖子规则。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 湖南麻将 内置基准决策器\n\n- 算法概览：红中癞子组合向听优化与自摸抓鸟价值估计\n- 决策预算：每步 420ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "对其他三席平均净分差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "只适用于本站岳阳红中、抓鸟与赖子规则。"
+        ],
+        "references": []
+      }
+    },
+    {
+      "game": "mj-changsha",
+      "title": "长沙麻将",
+      "name": "长沙麻将 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "68ac5cd406bc689ac41015f3c5917910b73ad8cc2dbdad21891eee63a2b90bdc",
+      "receipt": null,
+      "objective": [
+        "在 长沙麻将 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "二五八将眼保留、大胡门清判断与扎鸟收益权衡"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 420ms 预算"
+      ],
+      "limitations": [
+        "只适用于本站长沙规则、258将、大胡及扎鸟配置。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 长沙麻将 内置基准决策器\n\n- 算法概览：二五八将眼保留、大胡门清判断与扎鸟收益权衡\n- 决策预算：每步 420ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "对其他三席平均净分差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "只适用于本站长沙规则、258将、大胡及扎鸟配置。"
+        ],
+        "references": []
+      }
+    },
+    {
+      "game": "tanks",
+      "title": "坦克大战",
+      "name": "坦克大战 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "5991f8c3741af283e6994ee471c2276dd8cf6f50ae1fa9309ad021d595e529bc",
+      "receipt": null,
+      "objective": [
+        "在 坦克大战 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "全向实时避弹、提前量弹道拦截与跳弹伏击控制器"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "实时 20Hz / 5ms 预算"
+      ],
+      "limitations": [
+        "四席公开地图及规则引擎终局分，未测试六席与其他地图。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 坦克大战 内置基准决策器\n\n- 算法概览：全向实时避弹、提前量弹道拦截与跳弹伏击控制器\n- 决策预算：实时 20Hz / 5ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "四席终局对其他三席平均引擎分差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "四席公开地图及规则引擎终局分，未测试六席与其他地图。"
+        ],
+        "references": []
+      }
+    },
+    {
+      "game": "tetris",
+      "title": "俄罗斯方块",
+      "name": "俄罗斯方块 内置决策器（V2 基线）",
+      "author": "百局会所权威引擎",
+      "version": "2.0.0",
+      "policySha256": "7a8df88c073a0b96e5befcf0a140c8715c0e895b50f599e0482235dafd622af2",
+      "receipt": null,
+      "objective": [
+        "在 俄罗斯方块 规则可见信息约束与有限算力预算下最大化期望对局表现。"
+      ],
+      "algorithm": [
+        "Dellacherie/El-Tetris 落点启发式与多步预览前瞻"
+      ],
+      "abilities": [
+        "仅消费权威服务端本席可见投影，零隐藏信息泄露，支持确定性重放。"
+      ],
+      "budget": [
+        "每步 260ms 预算"
+      ],
+      "limitations": [
+        "classic 60块上限，得分同时受消行、打法与积累状态影响；长局与竞速另需评估。"
+      ],
+      "sources": [],
+      "abilityDocument": "# 俄罗斯方块 内置基准决策器\n\n- 算法概览：Dellacherie/El-Tetris 落点启发式与多步预览前瞻\n- 决策预算：每步 260ms 预算\n- 说明：当前展示本仓库真实可运行的内置基准引擎档案，可在排名联赛中与用户上传策略/算法实机对抗。",
+      "supplement": null,
+      "audit": {
+        "status": "待冻结候选实测",
+        "groups": 0,
+        "distinctGroups": 0,
+        "legs": 0,
+        "opponent": "冻结内置10级",
+        "unit": null,
+        "meanPoints": null,
+        "confidence95": null,
+        "familywise95": null,
+        "metricUnit": "同序列单局得分差",
+        "meanMetricDelta": null,
+        "metricConfidence95": null,
+        "metricConclusion": "以排名联赛实战样本为准",
+        "metricIntervalMethod": null,
+        "netBigBlindsPer100": null,
+        "netBigBlindsPer100Confidence95": null,
+        "sameViewComparison": null,
+        "abilities": {},
+        "singleGame": null,
+        "supplementary": [],
+        "limitations": [
+          "classic 60块上限，得分同时受消行、打法与积累状态影响；长局与竞速另需评估。"
+        ],
+        "references": []
+      }
+    }
+  ]
+}

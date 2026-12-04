@@ -1,0 +1,4 @@
+node_modules/
+.arena-local/
+*.log
+*.tmp
