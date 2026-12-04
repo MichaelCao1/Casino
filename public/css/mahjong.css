@@ -5,32 +5,32 @@
 
 .mj,
 .mj-dock {
-  --mj-jade-hi: #2a8a66;
-  --mj-jade: #156147;
-  --mj-jade-lo: #0b3d2e;
-  --mj-wood-hi: #74301f;
-  --mj-wood: #4a1910;
-  --mj-wood-lo: #2b0c07;
-  --mj-brass: #c9a24a;
-  --mj-brass-hi: #ecd28b;
-  --mj-ivory-1: #fffdf6;
-  --mj-ivory-2: #ece2ca;
-  --mj-ivory-edge: #d6c6a1;
+  --mj-jade-hi: #1f5c49;
+  --mj-jade: #154537;
+  --mj-jade-lo: #0e3026;
+  --mj-wood-hi: #2c2c2e;
+  --mj-wood: #1c1c1e;
+  --mj-wood-lo: #121214;
+  --mj-brass: rgba(255, 255, 255, 0.14);
+  --mj-brass-hi: rgba(255, 255, 255, 0.28);
+  --mj-ivory-1: #fffdf8;
+  --mj-ivory-2: #ede6d6;
+  --mj-ivory-edge: #d8ceb8;
   --mj-back-hi: #3b8fb8;
   --mj-back: #1f5f82;
   --mj-back-lo: #144461;
-  --mj-ink: #1b2533;
-  --mj-blue: #1d4f91;
-  --mj-green: #13704a;
-  --mj-red: #c3262e;
-  --mj-gold: #f3c24f;
-  --mj-led: #ffb547;
-  --mj-panel: #0f1417;
-  --mj-on-dark: #f6f1e4;
-  --mj-on-dark-muted: #d2cab6;
-  --mj-up: #8fe0a6;
-  --mj-down: #ff9e92;
-  --mj-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mj-ink: #1c1c1e;
+  --mj-blue: #0a64c8;
+  --mj-green: #157a4f;
+  --mj-red: #c42b2b;
+  --mj-gold: #ffd60a;
+  --mj-led: #ffd60a;
+  --mj-panel: #141416;
+  --mj-on-dark: #ffffff;
+  --mj-on-dark-muted: rgba(235, 235, 245, 0.65);
+  --mj-up: #30d158;
+  --mj-down: #ff453a;
+  --mj-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --mj-glyph: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
 }
 
@@ -42,69 +42,57 @@
 }
 
 .mj-stage {
-  /* 牌桌边长：桌面端充分放大牌桌（至少 520px+），手机端自适应全宽 */
-  --mj-w: min(100%, max(22rem, 100svh - var(--mj-chrome, 9.5rem)), 46rem);
-  width: var(--mj-w);
+  /* 宽手牌托盘 + 紧凑居中牌桌：保证 1280x712 下牌桌、14 张手牌与出牌栏完整同屏 */
+  width: min(100%, 42rem);
   container: mjstage / inline-size;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  align-items: center;
+  gap: 0.45rem;
 }
 
-/* 六大麻将变体独立桌布与边框气质 */
+/* 六大麻将变体克制桌布色相区分 */
 .mj.mj-v-mj-riichi {
-  --mj-jade-hi: #258764;
-  --mj-jade: #125c44;
-  --mj-jade-lo: #0a3a2b;
-  --mj-brass: #d4ae52;
+  --mj-jade-hi: #1f5c49;
+  --mj-jade: #154537;
+  --mj-jade-lo: #0e3026;
 }
 .mj.mj-v-mj-sichuan {
-  --mj-jade-hi: #28856b;
-  --mj-jade: #165e4c;
-  --mj-jade-lo: #0c3b30;
-  --mj-wood-hi: #872b1e;
-  --mj-wood: #581810;
-  --mj-brass: #e09c4a;
+  --mj-jade-hi: #215f4e;
+  --mj-jade: #16483b;
+  --mj-jade-lo: #0f3229;
 }
 .mj.mj-v-mj-guangdong {
-  --mj-jade-hi: #227f7a;
-  --mj-jade: #125857;
-  --mj-jade-lo: #0a3638;
-  --mj-wood-hi: #6c3322;
-  --mj-brass: #d2aa56;
+  --mj-jade-hi: #1c5b5c;
+  --mj-jade: #134447;
+  --mj-jade-lo: #0c2f32;
 }
 .mj.mj-v-mj-tuidaohu {
-  --mj-jade-hi: #2d7d63;
-  --mj-jade: #1b5746;
-  --mj-jade-lo: #10382e;
-  --mj-wood-hi: #643924;
-  --mj-wood: #3e2214;
+  --mj-jade-hi: #225a4b;
+  --mj-jade: #174439;
+  --mj-jade-lo: #0f2f28;
 }
 .mj.mj-v-mj-hunan {
-  --mj-jade-hi: #248458;
-  --mj-jade: #145b3c;
-  --mj-jade-lo: #0a3825;
-  --mj-wood-hi: #82281c;
-  --mj-brass: #dfaa4e;
+  --mj-jade-hi: #1d5d44;
+  --mj-jade: #144633;
+  --mj-jade-lo: #0d3023;
 }
 .mj.mj-v-mj-changsha {
-  --mj-jade-hi: #1f7a56;
-  --mj-jade: #114e39;
-  --mj-jade-lo: #083024;
-  --mj-wood-hi: #6d3019;
-  --mj-brass: #c99d44;
+  --mj-jade-hi: #1b5843;
+  --mj-jade: #124031;
+  --mj-jade-lo: #0b2b21;
 }
 
 .mj-rule-badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.1rem 0.45rem;
+  padding: 0.12rem 0.5rem;
   border-radius: 999px;
   font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--ink-soft, #4b5563);
-  background: var(--surface-2, rgba(0, 0, 0, 0.06));
-  border: 1px solid var(--line, rgba(0, 0, 0, 0.1));
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--fill);
+  border: 0;
 }
 
 .mj-alert-badge {
@@ -113,56 +101,60 @@
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #fff;
-  background: var(--mj-red);
+  background: var(--danger);
 }
 
 .mj-deadwall-chip {
   font-size: 0.75rem;
-  color: var(--ink-soft, #5a6472);
+  color: var(--muted);
 }
 
 /* ---------- 标题行 ---------- */
 
 .mj-head {
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.15rem 0.6rem;
-  font-size: 0.875rem;
-  line-height: 1.4;
+  justify-content: center;
+  gap: 0.15rem 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--muted);
 }
 
 .mj-title {
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
   letter-spacing: -0.01em;
 }
 
 .mj-phase {
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--text);
 }
 
 .mj-phase::before,
 .mj-msg::before {
   content: "·";
-  margin-right: 0.6rem;
+  margin-right: 0.5rem;
 }
 
 /* ---------- 牌桌 ---------- */
 
 .mj-table {
   position: relative;
-  width: 100%;
+  width: min(100%, max(17.5rem, calc(100dvh - var(--mj-chrome, 24.5rem))), 30rem);
   aspect-ratio: 1 / 1;
   container: mjtable / inline-size;
-  border-radius: 2.6cqi;
-  background: radial-gradient(120% 120% at 28% 18%, var(--mj-wood-hi), var(--mj-wood) 55%, var(--mj-wood-lo));
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--mj-wood-hi), var(--mj-wood) 55%, var(--mj-wood-lo));
   box-shadow:
-    inset 0 0 0 0.25cqi rgba(255, 214, 160, 0.22),
-    inset 0 -0.6cqi 1.2cqi rgba(0, 0, 0, 0.45),
-    0 1.2cqi 3cqi rgba(0, 0, 0, 0.32);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 12px 34px rgba(0, 0, 0, 0.36);
   overflow: hidden;
   isolation: isolate;
   user-select: none;
@@ -171,18 +163,14 @@
 
 .mj-felt {
   position: absolute;
-  inset: 1.8cqi;
-  border-radius: 1.4cqi;
+  inset: 1.3cqi;
+  border-radius: 12px;
   background:
-    linear-gradient(45deg, transparent calc(50% - 0.12cqi), rgba(0, 0, 0, 0.17) 50%, transparent calc(50% + 0.12cqi)),
-    linear-gradient(-45deg, transparent calc(50% - 0.12cqi), rgba(0, 0, 0, 0.17) 50%, transparent calc(50% + 0.12cqi)),
-    radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.1), transparent 62%),
-    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.022) 0 0.25cqi, transparent 0.25cqi 0.6cqi),
-    linear-gradient(160deg, var(--mj-jade-hi), var(--mj-jade) 45%, var(--mj-jade-lo));
+    radial-gradient(circle at 50% 46%, rgba(255, 255, 255, 0.06), transparent 62%),
+    linear-gradient(160deg, var(--mj-jade-hi), var(--mj-jade) 48%, var(--mj-jade-lo));
   box-shadow:
-    inset 0 0 0 0.32cqi var(--mj-brass),
-    inset 0 0 0 0.7cqi rgba(0, 0, 0, 0.28),
-    inset 0 0 7cqi rgba(0, 0, 0, 0.42);
+    inset 0 0 0 1px var(--mj-brass),
+    inset 0 0 6cqi rgba(0, 0, 0, 0.34);
 }
 
 /* 座位层：整层绕牌桌中心旋转，本家在下，下家在右，对家在上，上家在左 */
@@ -482,22 +470,22 @@
   align-self: center;
   display: flex;
   flex-direction: column;
-  gap: 0.15cqi;
-  max-width: 20cqi;
-  padding: 0.6cqi 1cqi 0.6cqi 1.3cqi;
-  border-radius: 1cqi;
-  background: rgba(6, 22, 17, 0.76);
-  box-shadow: inset 0.5cqi 0 0 var(--seat-color);
+  gap: 0.12cqi;
+  max-width: 30cqi;
+  padding: 0.45cqi 1.3cqi;
+  border-radius: 10px;
+  background: rgba(20, 20, 22, 0.82);
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
   color: var(--mj-on-dark);
-  font-size: max(0.8125rem, 2.2cqi);
+  font-size: max(0.75rem, 2cqi);
   line-height: 1.2;
 }
 
 .mj-tag-name {
   display: flex;
   align-items: center;
-  gap: 0.6cqi;
-  font-weight: 700;
+  gap: 0.5cqi;
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -517,14 +505,12 @@
 
 .mj-seat.is-turn .mj-tag,
 .mj-seat.is-respond .mj-tag {
-  box-shadow:
-    inset 0.5cqi 0 0 var(--seat-color),
-    0 0 0 0.3cqi var(--mj-gold),
-    0 0 2.2cqi rgba(243, 194, 79, 0.55);
+  border-color: var(--accent, #0a84ff);
+  box-shadow: 0 0 0 2px rgba(10, 132, 255, 0.35);
 }
 
 .mj-seat.is-won .mj-tag {
-  background: linear-gradient(135deg, #8a1d1a, #4b0f0d);
+  background: rgba(196, 43, 43, 0.88);
 }
 
 .mj-seat.is-out .mj-concealed { opacity: 0.55; }
@@ -537,14 +523,12 @@
   top: 36%;
   width: 28%;
   height: 28%;
-  border-radius: 2cqi;
+  border-radius: 12px;
   color: var(--mj-on-dark);
-  background: radial-gradient(circle at 50% 38%, #27323b, var(--mj-panel) 72%);
+  background: rgba(20, 20, 22, 0.9);
   box-shadow:
-    inset 0 0 0 0.3cqi var(--mj-brass),
-    inset 0 0 0 0.75cqi #090c0e,
-    inset 0 0 0 0.9cqi rgba(201, 162, 74, 0.4),
-    0 0.8cqi 2.4cqi rgba(0, 0, 0, 0.5);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 6px 20px rgba(0, 0, 0, 0.42);
 }
 
 .mj-edge-band {
@@ -745,51 +729,48 @@
 /* ---------- 手牌托盘 ---------- */
 
 .mj-rack {
-  --hw: min(3.75rem, calc((100cqi - 1.6rem) / 14.9));
+  width: 100%;
+  --hw: min(2.45rem, calc((100cqi - 1.6rem) / 14.9));
   --w: var(--hw);
   position: relative;
-  padding: 0.55rem 0.8rem 1.4rem;
-  border-radius: 1.6cqi;
-  color: var(--mj-on-dark);
-  background: linear-gradient(180deg, #521c12, var(--mj-wood-lo));
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 214, 160, 0.18),
-    inset 0 0.5rem 1rem rgba(0, 0, 0, 0.45),
-    0 0.6rem 1.6rem rgba(0, 0, 0, 0.28);
+  padding: 0.38rem 0.75rem 0.65rem;
+  border-radius: 16px;
+  color: var(--text);
+  background: var(--surface);
+  border: 0.5px solid var(--card-border);
+  box-shadow: var(--shadow);
 }
 
 .mj-rack.is-acting {
-  box-shadow:
-    inset 0 0 0 2px var(--mj-gold),
-    inset 0 0.5rem 1rem rgba(0, 0, 0, 0.45),
-    0 0.6rem 1.6rem rgba(0, 0, 0, 0.28);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent), var(--shadow);
 }
 
 .mj-rack-cap {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.9rem;
-  font-size: 0.875rem;
-  line-height: 1.35;
+  gap: 0.2rem 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.3;
 }
 
 .mj-rack-who {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   font-weight: 600;
 }
 
 .mj-rack-wind {
   font-family: var(--mj-glyph);
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--seat-color);
 }
 
 .mj-rack-st {
   font-weight: 600;
-  color: var(--mj-gold);
+  color: var(--accent);
 }
 
 .mj-rack-recv,
@@ -797,11 +778,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.875rem;
-  color: var(--mj-on-dark-muted);
+  font-size: 0.8125rem;
+  color: var(--muted);
 }
 
-.mj-swaptray { margin-top: 0.4rem; }
+.mj-swaptray { margin-top: 0.35rem; }
 
 .mj-mini {
   --w: 1.25rem;
@@ -816,7 +797,7 @@
   justify-content: center;
   align-items: flex-end;
   gap: calc(var(--hw) * 0.05);
-  padding-top: calc(var(--hw) * 0.42 + 1.15rem);
+  padding-top: calc(var(--hw) * 0.36 + 0.65rem);
 }
 
 .mj-hand-empty {
