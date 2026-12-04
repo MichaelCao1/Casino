@@ -2,8 +2,9 @@
 // 与国际象棋（8x8 坐标棋盘 + 高对比 SVG 矢量棋子 + 拖拽走子 + 四子升变弹窗 + 末手/将军高亮 + 吃子区）。
 import { h, s, setChildren } from '../dom.mjs';
 import { normalizeGrid } from '../models/grid.mjs';
+import { cleanSeatText, isTurnMessage } from '../models/common.mjs';
 import { moveSquares, labelOf } from '../actions.mjs';
-import { genericDock, allActionsDetails } from './dock.mjs';
+import { genericDock } from './dock.mjs';
 
 const CHESS_FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 const XQ_RED_FILES = ['九', '八', '七', '六', '五', '四', '三', '二', '一'];
@@ -292,11 +293,12 @@ function renderChess(el, ctx) {
 
   const topColor = flipped ? 'w' : 'b';
   const botColor = flipped ? 'b' : 'w';
+  const cleanMsg = v.message && typeof v.message === 'string' && !isTurnMessage(v.message) ? cleanSeatText(v.message, ctx.snapshot) : null;
   const toolbar = h('div', { class: 'rb-toolbar' },
     h('span', { class: 'rb-meta' }, [
       v.fullmoveNumber != null ? `第 ${v.fullmoveNumber} 回合` : null,
       inCheckColor ? `${inCheckColor === 'w' ? '白方' : '黑方'}被将军` : null,
-      v.message && typeof v.message === 'string' ? v.message : null,
+      cleanMsg,
     ].filter(Boolean).join(' · ')),
     h('button', {
       type: 'button', class: 'btn btn-quiet btn-sm',
@@ -502,12 +504,13 @@ function renderXiangqi(el, ctx) {
     h('span', { class: 'rb-tray-who' }, title),
     h('span', { class: 'rb-tray-pieces' }, items.map((x) => h('span', { class: 'rb-cap-chip' }, capText(x))))));
 
+  const cleanMsg = v.message && typeof v.message === 'string' && !isTurnMessage(v.message) ? cleanSeatText(v.message, ctx.snapshot) : null;
   const toolbar = h('div', { class: 'rb-toolbar' },
     h('span', { class: 'rb-meta' }, [
       v.fullMove != null ? `第 ${v.fullMove} 回合` : null,
       redCheck ? '红方被将军' : blackCheck ? '黑方被将军' : null,
       v.longCheckWarning ? '长将警告：须变着' : null,
-      v.message && typeof v.message === 'string' ? v.message : null,
+      cleanMsg,
     ].filter(Boolean).join(' · ')),
     h('button', {
       type: 'button', class: 'btn btn-quiet btn-sm',
@@ -524,14 +527,14 @@ function renderXiangqi(el, ctx) {
 function dockRoyal(el, ctx) {
   const mapped = ctx.state.mappedIds || new Set();
   const extra = ctx.legal.filter((a) => !mapped.has(a.id));
+  if (ctx.legal.length && mapped.size && !extra.length) {
+    el.replaceChildren();
+    el.dataset.empty = '1';
+    return;
+  }
+  delete el.dataset.empty;
   genericDock(el, ctx, {
     exclude: mapped,
-    lead: mapped.size
-      ? h('p', { class: 'dock-note' }, ctx.game === 'chess'
-        ? '点击或拖拽棋子走子；底线兵自动弹出升变选择。'
-        : '点击己方棋子，再点击目标交叉点落子。')
-      : null,
-    after: extra.length || mapped.size ? allActionsDetails(ctx) : null,
   });
 }
 

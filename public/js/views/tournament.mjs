@@ -1,7 +1,7 @@
 // 赛事：真实 /api/tournaments 服务。报名（真人或带策略的 Bot）→ /start 补齐 Bot → /next 生成子局 →
 // 真人在对局页亲自打完 / 全 Bot 子局自动推进 → /settle 由服务端读取权威终态 → 积分榜与冠军。
 // 赛事凭据按赛事保存在本机；重新打开页面即可续赛，/replay 把每个子局登记进对局记录以便复盘。
-import { h, icon, toast, segmented, fmtNum, fmtTime, shortHash, setChildren } from '../dom.mjs';
+import { h, icon, toast, segmented, fmtNum, fmtTime, shortHash, setChildren, emptyState } from '../dom.mjs';
 import { createLibrary } from '../strategy.mjs';
 import { playToEnd } from '../runner.mjs';
 import { tournamentLimits, ruleLines } from '../catalog.mjs';
@@ -141,8 +141,10 @@ export function mount(root, app, params) {
   root.append(h('section', { class: 'tour' },
     h('header', { class: 'page-head' },
       h('h1', { class: 'display-sm' }, '经典棋牌赛事'),
-      h('p', { class: 'lede' }, '报名、补 Bot、逐局真实对战，名次由本地赛事服务按权威终态结算。'),
-      h('a', { class: 'back-link', href: '/examples/gomoku-cup.html' }, '回看完整示例赛 · 五子棋三席循环赛')),
+      h('p', { class: 'lede' }, app.demoMode
+        ? '报名、补 Bot、逐局对弈，静态预览支持体验单桌锦标赛与全 Bot 演示赛流程。'
+        : '报名、补 Bot、逐局真实对战，名次由本地赛事服务按权威终态结算。'),
+      h('a', { class: 'back-link', href: 'examples/gomoku-cup.html' }, '回看完整示例赛 · 五子棋三席循环赛')),
     host));
 
   const id = params.query.get('id');
@@ -214,11 +216,12 @@ export function mount(root, app, params) {
       ruleLines(g.ruleSummary).length ? h('details', { class: 'rules-details' }, h('summary', null, `${g.title} 规则要点`),
         h('ul', { class: 'rules-list' }, ruleLines(g.ruleSummary).map((l) => h('li', null, l.label ? h('strong', null, `${l.label}：`) : null, l.text)))) : null,
       h('h3', { class: 'mini-h' }, `指定策略的 Bot 选手（${form.bots.length}）`),
-      h('ol', { class: 'entrants' }, botRows),
-      h('button', {
-        type: 'button', class: 'btn btn-quiet', disabled: form.bots.length >= lim.max - (form.mode === 'pve' ? 1 : 0),
-        onClick: () => { form.bots.push({ name: `Bot ${String.fromCharCode(65 + form.bots.length)}`, strategyId: '' }); drawForm(); },
-      }, icon('plus'), '添加 Bot 选手'),
+      botRows.length ? h('ol', { class: 'entrants' }, botRows) : null,
+      h('div', { class: 'form-actions' },
+        h('button', {
+          type: 'button', class: 'btn btn-quiet', disabled: form.bots.length >= lim.max - (form.mode === 'pve' ? 1 : 0),
+          onClick: () => { form.bots.push({ name: `Bot ${String.fromCharCode(65 + form.bots.length)}`, strategyId: '' }); drawForm(); },
+        }, icon('plus'), '添加 Bot 选手')),
       err,
       h('div', { class: 'form-actions' },
         h('button', { type: 'submit', class: 'btn btn-primary btn-lg', disabled: !g.ready || busy }, icon('trophy'), '创建并报名'),
@@ -272,7 +275,7 @@ export function mount(root, app, params) {
         h('div', { class: 'tour-saved-head' },
           h('h2', { class: 'section-h' }, '我的赛事'),
           h('button', { type: 'button', class: 'btn btn-primary', onClick: demo }, icon('bot'), '一键全 Bot 演示赛')),
-        h('p', { class: 'muted' }, '演示赛：3 名内置 Bot 单循环（含轮空），自动打完 3 局并结算，每局都能在对局记录里复盘。'),
+        h('p', { class: 'muted' }, '演示赛：3 名内置 Bot 单循环，自动打完 3 局并结算，每局都能在对局记录里复盘。'),
         list.length ? h('ul', { class: 'match-list', role: 'list' }, list.map((r) => {
           const g = app.game(r.game);
           return h('li', { class: 'match-row' },
@@ -289,7 +292,7 @@ export function mount(root, app, params) {
                   drawList();
                 },
               }, icon('trash'))));
-        })) : h('p', { class: 'muted' }, '还没有赛事。')));
+        })) : emptyState('还没有赛事', '在下方新建一场赛事，或点击右上角运行全 Bot 演示赛。', null, { iconName: 'trophy', compact: true })));
     }
 
     host.replaceChildren(listHost, formHost);
@@ -454,7 +457,7 @@ export function mount(root, app, params) {
         h('h2', { class: 'section-h' }, poker ? `第 ${p.id} 手 · 盲注 ${fmtNum(p.options.smallBlind)} / ${fmtNum(p.options.bigBlind)}`
           : `第 ${p.id} 场${p.round != null ? ` · 第 ${p.round} 轮` : ''}`),
         Array.isArray(p.seats) ? h('ol', { class: 'seat-rows' }, p.seats.map((pid, s) => h('li', { class: 'seat-row', style: { '--seat-color': `var(--seat-${s % 6})` } },
-          h('span', { class: 'seat-badge', 'aria-hidden': 'true' }, String(s)),
+          h('span', { class: 'seat-badge', 'aria-hidden': 'true' }, String(s + 1)),
           h('span', { class: 'seat-who' }, nameOf(t, playerId(pid))),
           h('span', { class: 'muted' }, child && child.humanSeat === s ? '你' : '')))) : null,
         child ? h('p', { class: 'muted' }, child.outcome ? '子局已结束，正在结算…' : `子局进行中 · 序号 ${child.sequence ?? 0}`) : null,
@@ -513,7 +516,7 @@ export function mount(root, app, params) {
               const rec = r.matchId ? app.store.match(r.matchId) : null;
               return h('tr', null,
                 h('td', null, String(r.fixtureId ?? '–')),
-                h('td', null, Array.isArray(r.seats) ? r.seats.map((pid, s) => `${s} 号 ${nameOf(t, playerId(pid))}`).join('，') : '–'),
+                h('td', null, Array.isArray(r.seats) ? r.seats.map((pid, s) => `${s + 1} 号 ${nameOf(t, playerId(pid))}`).join('，') : '–'),
                 h('td', { class: 'wrap' }, outcomeText(t, r)),
                 h('td', null, rec && rec.token
                   ? h('span', { class: 'cell-links' }, h('a', { href: `#/analysis/${encodeURIComponent(r.matchId)}` }, '分析'), ' · ', h('a', { href: `#/replay/${encodeURIComponent(r.matchId)}` }, '回放'))

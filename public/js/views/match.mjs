@@ -3,13 +3,14 @@ import { h, icon, segmented, toast, fmtNum, copyText, shortHash, errorPanel, isT
 import { isMuted, toggleMute, playSfx } from '../sfx.mjs';
 import { createRunner } from '../runner.mjs';
 import { rendererFor, rendererName } from '../render/index.mjs';
-import { genericDock } from '../render/dock.mjs';
+import { genericDock, allActionsDetails } from '../render/dock.mjs';
 import { seatCountOf, mySeatOf, seatName, displaySeat, describeEvent, outcomeSummary, turnText, num } from '../models/common.mjs';
 import { rankedSnapshot } from '../models/ranked-seats.mjs';
 import { startMatch } from './setup.mjs';
 import { enterTournamentHand, tournamentToken } from './tournament.mjs';
 
 const BOARD_RESIGN_GAMES = new Set(['go', 'gomoku', 'chess', 'xiangqi']);
+const REALTIME_UPGRADE_GAMES = new Set(['tanks', 'tetris']);
 
 const SPEEDS = { slow: 900, normal: 420, fast: 120, instant: 0 };
 const SPEED_OPTIONS = [
@@ -68,6 +69,7 @@ export function mount(root, app, { id, query }) {
   const dock = h('div', { class: 'dock', role: 'region', 'aria-label': '行动区' });
   const seatsBox = h('ol', { class: 'seat-list' });
   const logBox = h('ol', { class: 'log', 'aria-label': '对局事件' });
+  const legalBox = h('div', { class: 'inspector-legal' });
   const fairBox = h('div', { class: 'fair' });
   const outcomeBox = h('section', { class: 'outcome', hidden: true, 'aria-labelledby': 'outcome-title' });
   const controls = h('div', { class: 'match-controls' });
@@ -93,6 +95,7 @@ export function mount(root, app, { id, query }) {
       h('button', { type: 'button', class: 'icon-pill', 'aria-label': '收起侧栏', onClick: () => setInspector(false) }, icon('close'))),
     h('section', { class: 'side-block' }, h('h3', { class: 'side-h' }, '事件记录'), logBox),
     h('section', { class: 'side-block' }, h('h3', { class: 'side-h' }, '座位'), seatsBox),
+    legalBox,
     h('details', { class: 'side-block fair-details' },
       h('summary', { class: 'side-h' }, '详细信息与审计'),
       fairBox,
@@ -184,7 +187,9 @@ export function mount(root, app, { id, query }) {
     const canResign = Boolean(isPvePractice && BOARD_RESIGN_GAMES.has(gameId));
     const nativeResign = snapshot?.legal?.find((a) => a && a.id === 'resign');
     const muted = isMuted();
+    const showRtSwitch = REALTIME_UPGRADE_GAMES.has(gameId) && !app.demoMode;
     setChildren(controls,
+      showRtSwitch ? h('a', { class: 'btn btn-quiet btn-sm match-rt-switch', href: `#/play/${encodeURIComponent(gameId)}` }, '60Hz 即时版') : null,
       segmented({
         name: 'match-speed', legend: 'Bot 速度', hideLegend: true, compact: true, options: SPEED_OPTIONS, value: speed,
         onChange: (v) => { speed = v; app.store.set('speed', v); },
@@ -259,12 +264,31 @@ export function mount(root, app, { id, query }) {
 
   function drawDock() {
     if (!ctx) return;
+    delete dock.dataset.empty;
     const active = document.activeElement;
     const focusId = active && dock.contains(active) && active.dataset ? active.dataset.actionId : null;
     (renderer.dock || genericDock)(dock, ctx);
     if (focusId) {
       const again = [...dock.querySelectorAll('[data-action-id]')].find((b) => b.dataset.actionId === focusId);
       if (again && !again.disabled) again.focus({ preventScroll: true });
+    }
+  }
+
+  function drawInspectorLegal() {
+    const items = [];
+    if (rstate.mjRuleBadge) {
+      items.push(h('p', { class: 'muted' }, [rstate.mjRuleBadge, rstate.mjDeadWall > 0 ? `王牌 ${rstate.mjDeadWall}` : null].filter(Boolean).join(' · ')));
+    }
+    if (ctx && ctx.legal.length) {
+      const det = allActionsDetails(ctx);
+      if (det) items.push(det);
+    }
+    if (items.length) {
+      legalBox.hidden = false;
+      legalBox.replaceChildren(h('section', { class: 'side-block' }, h('h3', { class: 'side-h' }, '规则与动作'), ...items));
+    } else {
+      legalBox.hidden = true;
+      legalBox.replaceChildren();
     }
   }
 
@@ -444,12 +468,23 @@ export function mount(root, app, { id, query }) {
     drawStatus();
     drawSeats(s);
     drawLog(s);
+    drawInspectorLegal();
     drawFair(s);
     drawOutcome(s, recordedOutcome);
     const nextCtrlKey = `${s.mode}:${s.sequence > 0 ? 1 : 0}:${s.outcome ? 1 : 0}`;
     if (controlsMode !== nextCtrlKey) { controlsMode = nextCtrlKey; drawControls(); }
     scheduleHeld();
     document.body.dataset.captureReady = '1';
+  }
+
+  let themeObs = null;
+  if (typeof MutationObserver === 'function' && typeof document !== 'undefined') {
+    themeObs = new MutationObserver(() => {
+      if (alive && ctx) {
+        try { renderer.render(stage, ctx); } catch { /* ignore */ }
+      }
+    });
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
   function onKeyDown(e) {
@@ -477,6 +512,7 @@ export function mount(root, app, { id, query }) {
     alive = false;
     runner.stop();
     clearTimeout(heldTimer);
+    if (themeObs) themeObs.disconnect();
     document.removeEventListener('keydown', onKeyDown);
     document.removeEventListener('keyup', onKeyUp);
     if (renderer.destroy) renderer.destroy(rstate);

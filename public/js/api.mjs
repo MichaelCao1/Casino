@@ -172,6 +172,12 @@ export function createApi({ base = '', fetchImpl } = {}) {
       }),
     developerReplayAll: (id, token, password, seat, { limit = 128 } = {}) =>
       collectReplay((from, lim) => api.developerReplay(id, token, password, seat, { from, limit: lim }), { limit }),
+
+    // 公开排名联赛
+    league: (path, { body, token, dev } = {}) => {
+      const headers = dev ? { 'X-Arena-Developer': dev } : {};
+      return request(body === undefined ? 'GET' : 'POST', `/api/league/${path}`, { token, body, headers });
+    },
   };
   return api;
 }

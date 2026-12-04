@@ -143,11 +143,17 @@
   margin-right: 0.5rem;
 }
 
+.mj-head-alert {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
 /* ---------- 牌桌 ---------- */
 
 .mj-table {
   position: relative;
-  width: min(100%, max(17.5rem, calc(100dvh - var(--mj-chrome, 24.5rem))), 30rem);
+  width: min(100%, max(17.5rem, calc(100dvh - var(--mj-chrome, 20.5rem))), 31.5rem);
   aspect-ratio: 1 / 1;
   container: mjtable / inline-size;
   border-radius: 16px;
@@ -174,21 +180,36 @@
 }
 
 /* 座位层：整层绕牌桌中心旋转，本家在下，下家在右，对家在上，上家在左 */
-.mj-seat,
-.mj-edge {
+.mj-seat {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-.mj .mj-rel-1 { transform: rotate(-90deg); }
-.mj .mj-rel-2 { transform: rotate(180deg); }
-.mj .mj-rel-3 { transform: rotate(90deg); }
+.mj .mj-seat.mj-rel-1 { transform: rotate(-90deg); }
+.mj .mj-seat.mj-rel-2 { transform: rotate(180deg); }
+.mj .mj-seat.mj-rel-3 { transform: rotate(90deg); }
 
-/* 对家牌面翻正，便于阅读 */
+/* 对家牌面翻正；左右两家名牌也翻正并贴近角落，屏幕阅读无需歪头 */
 .mj-seat.mj-rel-2 .mj-face,
 .mj-seat.mj-rel-2 .mj-tag {
   transform: rotate(180deg);
+}
+.mj-seat.mj-rel-1 .mj-tag {
+  position: absolute;
+  left: 3cqi;
+  bottom: 12cqi;
+  transform: rotate(90deg);
+  transform-origin: center;
+  z-index: 4;
+}
+.mj-seat.mj-rel-3 .mj-tag {
+  position: absolute;
+  left: 3cqi;
+  bottom: 12cqi;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  z-index: 4;
 }
 
 /* ---------- 牌张 ---------- */
@@ -356,11 +377,11 @@
 /* ---------- 牌河 ---------- */
 
 .mj-river {
-  --rw: min(4.15cqi, calc(19.4cqi / var(--rows, 3) / 1.34));
+  --rw: min(3.7cqi, calc(16.2cqi / var(--rows, 3) / 1.34));
   --w: var(--rw);
   --g: 0.3cqi;
   position: absolute;
-  top: 64.5%;
+  top: 68.2%;
   left: 50%;
   width: calc(6 * var(--rw) + 5 * var(--g) + 0.4 * var(--rw));
   transform: translateX(-50%);
@@ -515,87 +536,96 @@
 
 .mj-seat.is-out .mj-concealed { opacity: 0.55; }
 
-/* ---------- 中控面板 ---------- */
+/* ---------- 中控面板（正向 2×2 网格，零倒置文字） ---------- */
 
 .mj-plaque {
   position: absolute;
-  left: 36%;
-  top: 36%;
-  width: 28%;
-  height: 28%;
+  left: 33.5%;
+  top: 33.5%;
+  width: 33%;
+  height: 33%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto repeat(2, minmax(0, 1fr));
+  gap: 0.6cqi;
+  padding: 1.0cqi;
   border-radius: 12px;
   color: var(--mj-on-dark);
-  background: rgba(20, 20, 22, 0.9);
+  background: rgba(24, 24, 26, 0.92);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 6px 20px rgba(0, 0, 0, 0.42);
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    0 8px 24px rgba(0, 0, 0, 0.42);
 }
 
-.mj-edge-band {
-  position: absolute;
-  left: 15%;
-  right: 15%;
-  bottom: 4%;
-  height: 18%;
+.mj-plaque .mj-edge {
+  position: relative;
+  inset: auto;
+  transform: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8cqi;
+  min-width: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.25cqi 0.35cqi;
+}
+.mj-plaque .mj-edge.mj-rel-2 { grid-column: 1; grid-row: 2; }
+.mj-plaque .mj-edge.mj-rel-3 { grid-column: 2; grid-row: 2; }
+.mj-plaque .mj-edge.mj-rel-0 { grid-column: 1; grid-row: 3; }
+.mj-plaque .mj-edge.mj-rel-1 { grid-column: 2; grid-row: 3; }
+
+.mj-edge-band {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4cqi;
   white-space: nowrap;
+  min-width: 0;
 }
 
 .mj-edge-wind {
   font-family: var(--mj-glyph);
-  font-size: 3.4cqi;
+  font-size: 2.0cqi;
   line-height: 1;
   color: var(--seat-color);
+  flex: none;
 }
 
 .mj-edge.is-dealer .mj-edge-wind {
   color: #fff;
   background: var(--mj-red);
-  border-radius: 0.5cqi;
-  padding: 0.15cqi 0.35cqi;
+  border-radius: 0.45cqi;
+  padding: 0.18cqi 0.32cqi;
 }
 
 .mj-edge-score {
-  font-size: max(0.8125rem, 2.3cqi);
+  font-size: max(0.625rem, 1.75cqi);
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .mj-edge-score.is-up { color: var(--mj-up); }
 .mj-edge-score.is-down { color: var(--mj-down); }
 
-.mj-edge.is-turn .mj-edge-band::after {
-  content: "";
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: -0.5cqi;
-  height: 0.45cqi;
-  border-radius: 1cqi;
-  background: var(--mj-led);
-  box-shadow: 0 0 1.4cqi var(--mj-led);
+.mj-plaque .mj-edge.is-turn {
+  background: rgba(10, 132, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(10, 132, 255, 0.65);
 }
-
-.mj-edge.is-won .mj-edge-band::after {
-  content: "";
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: -0.5cqi;
-  height: 0.45cqi;
-  border-radius: 1cqi;
-  background: var(--mj-gold);
+.mj-plaque .mj-edge.is-won {
+  background: rgba(255, 214, 10, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 214, 10, 0.7);
 }
 
 /* 立直棒 */
 .mj-stick {
   position: absolute;
-  left: 30%;
-  right: 30%;
-  bottom: 25%;
-  height: 0.8cqi;
+  left: 22%;
+  right: 22%;
+  bottom: 0.35cqi;
+  height: 0.55cqi;
   border-radius: 0.4cqi;
   background: #f7f3e8;
   box-shadow: 0 0.15cqi 0.3cqi rgba(0, 0, 0, 0.5);
@@ -606,77 +636,81 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 0.7cqi;
-  height: 0.7cqi;
+  width: 0.55cqi;
+  height: 0.55cqi;
   border-radius: 50%;
   background: var(--mj-red);
   transform: translate(-50%, -50%);
 }
 
 .mj-core {
-  position: absolute;
-  inset: 22%;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  position: static;
+  inset: auto;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5cqi;
+  gap: 0.3cqi 0.75cqi;
+  padding-bottom: 0.45cqi;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.12);
   text-align: center;
 }
 
 .mj-core-label {
-  font-size: max(0.8125rem, 2.1cqi);
+  font-size: max(0.65rem, 1.8cqi);
+  font-weight: 600;
   line-height: 1.15;
   color: var(--mj-on-dark-muted);
 }
 
 .mj-led {
-  display: flex;
+  display: inline-flex;
   align-items: baseline;
-  gap: 0.4cqi;
-  font-size: 5.4cqi;
+  gap: 0.3cqi;
+  font-size: max(0.8125rem, 2.75cqi);
   font-weight: 800;
   line-height: 1;
   color: var(--mj-led);
-  text-shadow: 0 0 1.2cqi rgba(255, 181, 71, 0.5);
 }
 
 .mj-led small {
-  font-size: max(0.8125rem, 1.9cqi);
+  font-size: max(0.65rem, 1.65cqi);
   font-weight: 600;
   color: var(--mj-on-dark-muted);
-  text-shadow: none;
 }
 
 .mj-led.is-result {
   font-family: var(--mj-glyph);
-  font-size: 4.4cqi;
+  font-size: 3.1cqi;
   color: #fff;
   background: var(--mj-red);
-  padding: 0.4cqi 1.2cqi;
-  border-radius: 0.8cqi;
-  text-shadow: none;
-  box-shadow: inset 0 0 0 0.25cqi rgba(255, 255, 255, 0.55);
+  padding: 0.25cqi 0.85cqi;
+  border-radius: 0.6cqi;
 }
 
 .mj-ind {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 0.4cqi 0.9cqi;
+  gap: 0.35cqi 0.8cqi;
 }
 
 .mj-ind-group {
-  --w: 2.5cqi;
-  display: flex;
+  --w: 2.0cqi;
+  display: inline-flex;
   align-items: center;
-  gap: 0.25cqi;
+  gap: 0.45cqi;
 }
 
 .mj-ind-k {
-  font-size: max(0.8125rem, 1.8cqi);
+  font-size: max(0.65rem, 1.65cqi);
+  font-weight: 600;
   color: var(--mj-brass-hi);
-  margin-right: 0.2cqi;
+  margin-right: 0.15cqi;
 }
 
 .mj-dice { display: flex; gap: 0.6cqi; }
@@ -914,18 +948,91 @@ button.mj-htile:focus-visible {
 
 .mj-hint-toggle {
   font-size: 0.75rem;
-  padding: 0.14rem 0.5rem;
+  font-weight: 600;
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 214, 160, 0.35);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--mj-on-dark);
+  border: 0.5px solid var(--line-strong, rgba(255, 255, 255, 0.2));
+  background: var(--fill, rgba(255, 255, 255, 0.08));
+  color: var(--text, var(--mj-on-dark));
   cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .mj-hint-toggle.is-on {
-  background: rgba(125, 227, 156, 0.2);
-  border-color: #7de39c;
-  color: #c8f7d6;
+  background: #30d158;
+  border-color: #30d158;
+  color: #ffffff;
+}
+:root[data-theme="light"] .mj-hint-toggle.is-on {
+  background: #34c759;
+  border-color: #34c759;
+  color: #ffffff;
+}
+
+/* 浅色外观麻将牌桌：清新翠绿桌面 + 浅灰外框 + 白色正向中控与名牌 */
+:root[data-theme="light"] .mj {
+  --mj-jade-hi: #429773;
+  --mj-jade: #368262;
+  --mj-jade-lo: #2b6f52;
+  --mj-wood-hi: #ececf1;
+  --mj-wood: #dedee4;
+  --mj-wood-lo: #d1d1d8;
+  --mj-brass: rgba(255, 255, 255, 0.32);
+  --mj-brass-hi: #6e6e73;
+  --mj-led: #0071e3;
+}
+:root[data-theme="light"] .mj-table {
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 12px 30px rgba(0, 0, 0, 0.12);
+}
+:root[data-theme="light"] .mj-felt {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    inset 0 0 4cqi rgba(0, 0, 0, 0.14);
+}
+:root[data-theme="light"] .mj-plaque {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1d1d1f;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(0, 0, 0, 0.1),
+    0 6px 18px rgba(0, 0, 0, 0.14);
+}
+:root[data-theme="light"] .mj-core {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+:root[data-theme="light"] .mj-core-label,
+:root[data-theme="light"] .mj-led small {
+  color: #6e6e73;
+}
+:root[data-theme="light"] .mj-plaque .mj-edge {
+  background: rgba(0, 0, 0, 0.045);
+}
+:root[data-theme="light"] .mj-plaque .mj-edge.is-turn {
+  background: rgba(0, 113, 227, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(0, 113, 227, 0.55);
+}
+:root[data-theme="light"] .mj-tag {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #1d1d1f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+:root[data-theme="light"] .mj-tag-st {
+  color: #6e6e73;
+}
+:root[data-theme="light"] .mj-seen-chip {
+  background: rgba(0, 113, 227, 0.12);
+  color: #0071e3;
+  border-color: rgba(0, 113, 227, 0.25);
+}
+:root[data-theme="light"] .mj-waits-bar {
+  background: rgba(52, 199, 89, 0.1);
+  border-color: rgba(52, 199, 89, 0.35);
+  color: #1d1d1f;
+}
+:root[data-theme="light"] .mj-wait-left {
+  color: #248a3d;
 }
 
 .mj-waits-bar {

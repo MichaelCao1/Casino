@@ -10,7 +10,7 @@ export function mount(root, app) {
     if (!list.length) {
       host.replaceChildren(
         h('header', { class: 'page-head' }, h('h1', { class: 'display-sm' }, '对局记录')),
-        emptyState('还没有对局', '在大厅选一款游戏开局，记录和复盘入口会出现在这里。', { label: '去大厅', href: '#/' }));
+        emptyState('还没有对局', '在大厅选一款游戏开局，对局记录与复盘入口会出现在这里。', { label: '去大厅', href: '#/' }, { iconName: 'clock' }));
       return;
     }
     host.replaceChildren(

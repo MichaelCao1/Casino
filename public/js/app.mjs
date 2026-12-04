@@ -164,7 +164,7 @@ function route() {
   document.body.classList.toggle('is-match-view', isMatchView);
   const found = routes.find((r) => r.re.test(path));
   for (const a of document.querySelectorAll('[data-nav]')) {
-    if (found && a.dataset.nav === found.nav) a.setAttribute('aria-current', 'page');
+    if (!isMatchView && found && a.dataset.nav === found.nav) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
   if (!found) {

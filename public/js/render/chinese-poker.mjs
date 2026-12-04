@@ -898,7 +898,7 @@ export function render(el, ctx) {
     'data-game': 'chinese-poker',
   },
   h('div', { class: 'cp-felt', role: 'group', 'aria-label': `十三水牌桌，${m.seatCount || m.players.length} 人` }, parts),
-  m.message ? h('p', { class: 'ct-msg' }, m.message) : null));
+  !m.editable && m.message ? h('p', { class: 'ct-msg' }, m.message) : null));
 
   const board = el.querySelector('.cp-board.is-edit');
   if (board && st.cp) {
@@ -1151,8 +1151,6 @@ export function dock(el, ctx) {
     }),
     cmdButton('载入到牌桌', 'import', importNow, { disabled: off || busy }),
     cp.importMsg ? h('p', { class: ['cp-io-msg', cp.importOk ? 'is-ok' : 'is-err'], role: 'status' }, cp.importMsg) : null));
-
-  wrap.append(h('p', { class: 'dock-hint' }, '拖动或点选两张牌交换；键盘：方向键移动，空格选中，1/2/3 放入头/中/尾墩，0 放回，Shift+方向键墩内换位。'));
 }
 
 export { waitingText };

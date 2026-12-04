@@ -106,9 +106,9 @@ function draw(st) {
   const canvas = st.canvas;
   if (!m || !canvas || !canvas.isConnected) return;
   const frame = canvas.parentElement;
-  const avail = Math.max(200, frame.clientWidth - 2);
-  const maxH = Math.max(240, window.innerHeight * 0.64);
-  const cell = Math.max(10, Math.floor(Math.min(avail / m.width, maxH / m.height)));
+  const availW = Math.max(240, frame.clientWidth - 4);
+  const maxH = Math.max(280, Math.min(540, window.innerHeight - 210));
+  const cell = Math.max(12, Math.floor(Math.min(availW / m.width, maxH / m.height)));
   const w = cell * m.width;
   const hgt = cell * m.height;
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -121,9 +121,10 @@ function draw(st) {
   const g = canvas.getContext('2d');
   if (!g) return;
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.fillStyle = '#16302a';
+  const isLight = typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light';
+  g.fillStyle = isLight ? '#234a3e' : '#16302a';
   g.fillRect(0, 0, w, hgt);
-  g.strokeStyle = 'rgba(255,255,255,0.06)';
+  g.strokeStyle = isLight ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.06)';
   g.lineWidth = 1;
   g.beginPath();
   for (let x = 0; x <= m.width; x++) { g.moveTo(x * cell + 0.5, 0); g.lineTo(x * cell + 0.5, hgt); }
@@ -170,9 +171,6 @@ export function render(el, ctx) {
     st.hud = h('div', { class: 'arena-hud' });
     st.sr = h('ul', { class: 'sr-only' });
     el.replaceChildren(h('div', { class: 'arena-wrap' },
-      h('div', { class: 'tet-v2-tip' },
-        h('span', null, '当前为经典回合制坦克回放/模式。'),
-        h('a', { class: 'btn btn-sm btn-primary', href: '#/play/tanks' }, '切换 60Hz 即时全向坦克 V2')),
       h('div', { class: 'arena-frame' }, st.canvas), st.hud, st.sr));
     if (st.ro) st.ro.disconnect();
     if (typeof ResizeObserver === 'function') {
@@ -197,8 +195,7 @@ export function render(el, ctx) {
         h('span', { class: 'hud-name' }, seatName(ctx.snapshot, t.seat, t.name)),
         pct != null ? h('span', { class: 'hud-bar', role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': t.maxHp, 'aria-valuenow': t.hp, 'aria-label': '生命' }, h('span', { style: { width: `${pct}%` } })) : null,
         h('span', { class: 'hud-val' }, [t.hp != null ? `生命 ${t.hp}` : null, t.score != null ? `击毁 ${t.score}` : null, t.alive ? null : '已击毁'].filter(Boolean).join(' · ')));
-    })),
-    m.message ? h('p', { class: 'hud-msg' }, m.message) : null);
+    })));
   st.sr.replaceChildren(...m.tanks.map((t) => h('li', null, `${displaySeat(ctx.snapshot, t.seat)} 号坦克 第 ${t.y + 1} 行第 ${t.x + 1} 列 ${DIR_TEXT[t.dir]} ${t.alive ? '' : '已击毁'}`)));
 }
 
@@ -208,7 +205,7 @@ export function destroy(st) {
 }
 
 export function dock(el, ctx) {
-  if (!ctx.legal.length) return genericDock(el, ctx, { idle: h('p', { class: 'dock-hint' }, '方向键或 WASD 移动，空格开火，X 原地待命。') });
+  if (!ctx.legal.length) return genericDock(el, ctx, { idle: h('p', { class: 'dock-hint' }, 'WASD / 方向键移动 · 空格 开火 · X 待命') });
   const used = new Set();
   const pad = (tags, label, key, cls) => {
     const a = pickTankAction(ctx.legal, new Set(tags));
@@ -240,8 +237,12 @@ export function dock(el, ctx) {
   const fire = pad(['fire'], '开火', 'Space J', 'pad-fire');
   genericDock(el, ctx, {
     exclude: used,
-    lead: h('div', { class: 'tank-controls' }, ...pads, fire,
-      h('p', { class: 'dock-hint' }, '方向键或 WASD 移动，空格开火，X 待命；按住方向键可连续出帧。')),
+    lead: h('div', { class: 'tank-dock-inner' },
+      h('div', { class: 'tank-controls tank-touch-only' }, ...pads, fire),
+      h('div', { class: 'tank-kbd-bar' },
+        h('span', null, h('kbd', null, 'W A S D'), ' / ', h('kbd', null, '↑ ↓ ← →'), ' 移动'),
+        h('span', null, h('kbd', null, '空格'), ' 开火'),
+        h('span', null, h('kbd', null, 'X'), ' 待命'))),
   });
 }
 

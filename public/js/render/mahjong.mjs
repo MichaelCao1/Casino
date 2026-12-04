@@ -1283,21 +1283,18 @@ export function render(el, ctx) {
   const active = typeof document !== 'undefined' ? document.activeElement : null;
   const rackHadFocus = Boolean(active && el.contains && el.contains(active) && active.closest && active.closest('.mj-rack'));
 
-  const phaseText = m.phase === 'setup' ? SETUP_CN[m.setupId] || PHASE_CN.setup : PHASE_CN[m.phase] || '';
   const ruleBadge = VARIANT_RULE_BADGE[m.gameId];
-  const head = h('div', { class: 'mj-head' },
-    h('strong', { class: 'mj-title' }, m.title),
-    ruleBadge ? h('span', { class: 'mj-rule-badge' }, ruleBadge) : null,
-    m.deadWall > 0 ? h('span', { class: 'mj-deadwall-chip' }, `王牌 ${m.deadWall}`) : null,
-    m.me && m.me.furiten ? h('span', { class: 'mj-alert-badge' }, '振听 · 仅可自摸') : null,
-    phaseText ? h('span', { class: 'mj-phase' }, phaseText) : null,
-    m.message && !m.ended ? h('span', { class: 'mj-msg' }, m.message) : null);
+  st.mjRuleBadge = ruleBadge || null;
+  st.mjDeadWall = m.deadWall || 0;
+  const alertPill = m.me && m.me.furiten
+    ? h('div', { class: 'mj-head-alert' }, h('span', { class: 'mj-alert-badge' }, '振听 · 仅可自摸'))
+    : null;
 
   const root = h('div', {
     class: ['mj', m.gameId && `mj-v-${m.gameId}`, m.ended && 'is-ended', live && m.acts.byTile.size && 'is-acting', isCapture() && 'is-capture'],
     'data-variant': m.gameId || null,
     'data-phase': m.phase || null,
-  }, h('div', { class: 'mj-stage' }, head, tableEl(m, st), rackEl(m, ctx, st), resultEl(m)));
+  }, h('div', { class: 'mj-stage' }, alertPill, tableEl(m, st), rackEl(m, ctx, st), resultEl(m)));
 
   el.replaceChildren(root);
   if (st.mjSel != null) {
@@ -1539,14 +1536,10 @@ export function dock(el, ctx) {
     if (row.length) rows.push(row);
     for (const a of A.discards) used.add(String(a.id));
     for (const a of A.riichi) used.add(String(a.id));
-    const riichiTip = A.riichi.length && !(entry && entry.riichi) ? `可立直：带「立」标记的 ${A.riichi.length} 张牌。` : '';
+    const riichiTip = A.riichi.length && !(entry && entry.riichi) ? ` · 可立直 ${A.riichi.length} 张` : '';
     live.textContent = t
-      ? `已选 ${t.label}，再点一次或按回车打出。${riichiTip}`
-      : `点选高亮的手牌，再点一次打出；也可用 ← → 选择、回车确认。${riichiTip}`;
-    keys.push('← → 选牌', '回车 打出', 'Esc 取消');
-    if (A.riichi.length) keys.push('R 立直');
-    if (A.wins.length && !A.claimish) keys.push('H 自摸');
-    if (A.kongs.length && !A.claimish) keys.push('K 杠');
+      ? `已选 ${t.label}，再点一次或按回车打出${riichiTip}`
+      : `点选高亮手牌，再点一次打出${riichiTip}`;
   }
 
   // 其他尚未出现在行动区的合法动作（例如起手胡、九种九牌、海底等变体动作）
@@ -1555,8 +1548,6 @@ export function dock(el, ctx) {
 
   wrap.prepend(live);
   for (const r of rows) if (r.length) wrap.append(h('div', { class: ['action-row', 'mj-acts'] }, r));
-  wrap.append(allActionsDetails(ctx, legal));
-  if (keys.length) wrap.append(h('p', { class: ['dock-hint', 'mj-keys'] }, `快捷键：${keys.join(' · ')}；数字键按按钮顺序。`));
 }
 
 export function onKey(e, ctx) {
